@@ -13,6 +13,8 @@ import { join, dirname } from 'node:path';
 
 const CACHE = join(process.env.PIPELINE_DATA || join(process.cwd(), '.data'), 'afisha-urls.json');
 const PAGE_BUDGET = Number(process.env.AFISHA_PAGES || 40);
+const PLACE_BUDGET = Number(process.env.AFISHA_PLACES || 12);
+const PLACE_EVENTS = Number(process.env.AFISHA_PLACE_EVENTS || 10);
 const CACHE_DAYS = 7;
 const CITY = '/saint-petersburg/';
 
@@ -24,22 +26,62 @@ const CATEGORY_BY_PATH = [
 ];
 
 export async function collect() {
-    const urls = await index();
+    const { urls, places } = await index();
     if (!urls.length) return [];
+
+    const events = [];
+    const seen = new Set();
+
+    // 1. Прямые карточки событий — по курсору.
     const cursor = loadCursor();
     const slice = Array.from({ length: Math.min(PAGE_BUDGET, urls.length) }, (_, offset) => urls[(cursor + offset) % urls.length]);
     saveCursor((cursor + slice.length) % urls.length);
 
-    const events = [];
     for (const url of slice) {
         try {
             const { text: html } = await fetchText(url, { gap: 900, timeout: 20000, retries: 1 });
             const event = parse(html, url);
-            if (event) events.push(event);
+            if (event) { events.push(event); seen.add(url); }
         } catch {
             // страница не открылась — остальные важнее
         }
     }
+
+    // 2. Страницы площадок: каждый зал отдаёт сразу список своих событий.
+    //    Так покрытие растёт в разы быстрее, чем обходом карточек по одной.
+    if (Array.isArray(places) && places.length) {
+        const placeCursor = loadPlaceCursor();
+        const placeSlice = Array.from({ length: Math.min(PLACE_BUDGET, places.length) },
+            (_, offset) => places[(placeCursor + offset) % places.length]);
+        savePlaceCursor((placeCursor + placeSlice.length) % places.length);
+
+        const found = [];
+        for (const place of placeSlice) {
+            try {
+                const { text: html } = await fetchText(place, { gap: 900, timeout: 20000, retries: 1 });
+                for (const [, href] of html.matchAll(/href="(\/saint-petersburg\/[a-z-]+\/[a-z0-9-]+\/)"/g)) {
+                    const url = 'https://afisha.yandex.ru' + href;
+                    if (seen.has(url)) continue;
+                    if (/\/places\/|\/selections\//.test(url)) continue;
+                    if (!CATEGORY_BY_PATH.some(([path]) => url.includes(path))) continue;
+                    found.push(url);
+                }
+            } catch {
+                // площадка не открылась — идём дальше
+            }
+        }
+
+        for (const url of [...new Set(found)].slice(0, PLACE_EVENTS)) {
+            try {
+                const { text: html } = await fetchText(url, { gap: 900, timeout: 20000, retries: 1 });
+                const event = parse(html, url);
+                if (event) events.push(event);
+            } catch {
+                // пропускаем карточку
+            }
+        }
+    }
+
     return events;
 }
 
@@ -48,7 +90,9 @@ async function index() {
         try {
             const cached = JSON.parse(readFileSync(CACHE, 'utf8'));
             const age = (Date.now() - Date.parse(cached.fetched)) / 864e5;
-            if (Array.isArray(cached.urls) && age < CACHE_DAYS) return shuffle(cached.urls);
+            if (Array.isArray(cached.urls) && age < CACHE_DAYS) {
+                return { urls: shuffle(cached.urls), places: shuffle(cached.places || []) };
+            }
         } catch {
             // битый кэш — пересоберём
         }
@@ -56,12 +100,14 @@ async function index() {
     const indexResponse = await fetchText('https://afisha.yandex.ru/sitemap.xml', { gap: 1000, timeout: 20000 });
     const files = [...indexResponse.text.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1]).slice(0, 6);
     const urls = new Set();
+    const places = new Set();
     for (const file of files) {
         try {
             const { text } = await fetchText(file, { gap: 1500, timeout: 40000 });
             for (const [, url] of text.matchAll(/<loc>([^<]+)<\/loc>/g)) {
                 if (!url.includes(CITY)) continue;
                 if (/\/selections\//.test(url)) continue;
+                if (/\/places\//.test(url)) { places.add(url); continue; }
                 if (!CATEGORY_BY_PATH.some(([path]) => url.includes(path))) continue;
                 urls.add(url);
             }
@@ -70,17 +116,27 @@ async function index() {
         }
     }
     const list = shuffle([...urls]);
+    const placeList = shuffle([...places]);
     mkdirSync(dirname(CACHE), { recursive: true });
     try {
-        writeFileSync(CACHE, JSON.stringify({ fetched: new Date().toISOString(), urls: list }), 'utf8');
+        writeFileSync(CACHE, JSON.stringify({ fetched: new Date().toISOString(), urls: list, places: placeList }), 'utf8');
     } catch {
         // кэш не критичен
     }
-    return list;
+    return { urls: list, places: placeList };
 }
 
 function loadCursor() {
     return Number(db.prepare("SELECT value FROM prefs WHERE key='afisha_cursor'").get()?.value || 0);
+}
+
+function loadPlaceCursor() {
+    return Number(db.prepare("SELECT value FROM prefs WHERE key='afisha_place_cursor'").get()?.value || 0);
+}
+
+function savePlaceCursor(value) {
+    db.prepare("INSERT INTO prefs (key, value) VALUES ('afisha_place_cursor', ?) ON CONFLICT(key) DO UPDATE SET value=excluded.value")
+        .run(String(value));
 }
 
 function saveCursor(value) {
