@@ -16,7 +16,7 @@ GPT в ежедневной цепи **не участвует**: события
 node collect.mjs        # обойти источники, обновить .data/pipeline.sqlite
 node site.mjs           # docs/index.html + docs/events.json
 node build.mjs          # выпуск в out/ (черновик)
-node build.mjs --publish  # то же, но с отправкой в MAX
+node publish.mjs out/digest-<дата>-1.txt --image out/digest-<дата>.png
 pwsh -File run-daily.ps1            # весь цикл, черновик
 pwsh -File run-daily.ps1 -Publish   # весь цикл с публикацией
 ```

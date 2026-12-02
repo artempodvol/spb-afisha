@@ -3,6 +3,7 @@
 import { readFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { uploadImage, sendMessage, whoAmI } from './lib/max.mjs';
+import { markShown } from './lib/db.mjs';
 
 const args = process.argv.slice(2);
 const imageIndex = args.indexOf('--image');
@@ -32,6 +33,18 @@ for (let index = 0; index < textPaths.length; index++) {
         imageToken: index === 0 ? imageToken : null,
     });
     console.log(`Опубликовано: ${mid}`);
+}
+
+// Запоминаем, что показали: следующий выпуск не должен повторять ту же афишу.
+const stamp = /digest-(\d{4}-\d{2}-\d{2})-\d+\.txt$/.exec(textPaths[0])?.[1];
+if (stamp) {
+    try {
+        const digest = JSON.parse(readFileSync(`out/digest-${stamp}.json`, 'utf8'));
+        markShown(digest.selected.map(event => event.id), stamp);
+        console.log(`Запомнено событий: ${digest.selected.length}`);
+    } catch (error) {
+        console.log(`Не удалось записать память выпуска: ${error.message}`);
+    }
 }
 
 // Токен читается из DPAPI-хранилища, которое использует Send-MaxWeekendPost.ps1.

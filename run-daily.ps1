@@ -14,6 +14,13 @@ param(
 
 $ErrorActionPreference = 'Stop'
 Set-Location -LiteralPath $PSScriptRoot
+# Без этого вывод node (UTF-8) превращается в кракозябры в логе.
+$OutputEncoding = [System.Text.UTF8Encoding]::new()
+[Console]::OutputEncoding = [System.Text.UTF8Encoding]::new()
+# Планировщик запускает задачу в другом окружении: путь к node не гарантирован.
+$node = (Get-Command node -ErrorAction SilentlyContinue).Source
+if (-not $node -and (Test-Path 'C:\Program Files\nodejs\node.exe')) { $node = 'C:\Program Files\nodejs\node.exe' }
+if (-not $node) { throw 'Не найден node.exe' }
 $stamp = Get-Date -Format 'yyyy-MM-dd'
 $logDirectory = Join-Path $PSScriptRoot 'logs'
 New-Item -ItemType Directory -Path $logDirectory -Force | Out-Null

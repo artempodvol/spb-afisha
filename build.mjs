@@ -1,10 +1,9 @@
 // Сборка выпуска: берём события из базы, отбираем, рендерим, сохраняем в out/.
-//   node build.mjs                 — только показать и сохранить
-//   node build.mjs --publish       — ещё и отправить в MAX
+//   node build.mjs — только показать и сохранить
+// Отправку делает publish.mjs (его вызывает run-daily.ps1).
 import { mkdirSync, writeFileSync } from 'node:fs';
-import { spawnSync } from 'node:child_process';
 import { join } from 'node:path';
-import { db, savePost } from './lib/db.mjs';
+import { db, savePost, shownRecently } from './lib/db.mjs';
 import { select, render, weekWindow } from './lib/digest.mjs';
 
 const now = new Date();
@@ -20,7 +19,9 @@ const events = rows.map(row => ({
     tags: JSON.parse(row.tags || '[]'),
     free: Boolean(row.is_free),
 }));
-const selected = select(events, { limit: Number(process.env.DIGEST_LIMIT || 6), now });
+
+const recent = shownRecently(Number(process.env.DIGEST_MEMORY_DAYS || 3));
+const selected = select(events, { limit: Number(process.env.DIGEST_LIMIT || 6), now, recent });
 
 if (!selected.length) {
     console.error('Нет подходящих событий. Сначала: node collect.mjs');
@@ -38,17 +39,3 @@ writeFileSync(join('out', `digest-${stamp}.json`), JSON.stringify({ stamp, selec
 
 console.log(parts.join('\n\n──────\n\n'));
 console.error(`\nФайлов: ${parts.length}, символов: ${parts.map(part => part.length).join('/')}, событий: ${selected.length}`);
-
-if (process.argv.includes('--publish')) {
-    for (let index = 0; index < parts.length; index++) {
-        const result = spawnSync('pwsh', [
-            '-NoProfile', '-File', 'Send-MaxWeekendPost.ps1',
-            '-TextPath', join('out', `digest-${stamp}-${index + 1}.txt`),
-        ], { encoding: 'utf8' });
-        if (result.status !== 0) {
-            console.error(result.stderr || result.stdout);
-            process.exit(1);
-        }
-        console.error(`Опубликована часть ${index + 1}: ${result.stdout.trim()}`);
-    }
-}
