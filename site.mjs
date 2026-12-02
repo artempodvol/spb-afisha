@@ -4,6 +4,7 @@ import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { db } from './lib/db.mjs';
 import { CATEGORY_LABELS } from './lib/candidate.mjs';
+import { dedupeEvents } from './lib/dedupe.mjs';
 
 const now = new Date();
 const from = new Date(now.getTime() - 12 * 3600e3).toISOString();
@@ -32,7 +33,9 @@ const fresh = rows.map(row => ({
 // Если сбор в этот раз ничего не дал (чужая сеть, блокировка площадки),
 // страница не должна опустеть: подмешиваем прошлый снимок. Но когда свежих
 // событий достаточно, показываем только их — иначе страница копит снятые.
-const events = fresh.length >= 20 ? fresh : mergeWithPrevious(fresh, from, to);
+const merged = fresh.length >= 20 ? fresh : mergeWithPrevious(fresh, from, to);
+const { events, merged: duplicates } = dedupeEvents(merged);
+if (duplicates) console.log(`Дублей склеено: ${duplicates}`);
 if (fresh.length < 20) console.log(`Свежих событий мало (${fresh.length}) — подмешиваю прошлый снимок.`);
 
 function mergeWithPrevious(current, fromIso, toIso) {
