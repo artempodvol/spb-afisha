@@ -28,6 +28,7 @@ const SOURCES = [
     { name: 'vk', module: vk, enabled: Boolean(process.env.VK_TOKEN) },
 ];
 
+const SOURCE_TIMEOUT = Number(process.env.SOURCE_TIMEOUT_MS || 120000);
 const checked = new Date().toISOString();
 const horizonFrom = new Date(Date.now() - 14 * 864e5).toISOString();
 const horizonTo = new Date(Date.now() + 30 * 864e5).toISOString();
@@ -38,7 +39,13 @@ for (const source of SOURCES.filter(item => item.enabled)) {
     let raw = [];
     let status = 'ok';
     try {
-        raw = await source.module.collect();
+        // Жёсткий потолок: один зависший сокет не должен стопорить весь выпуск.
+        raw = await Promise.race([
+            source.module.collect(),
+            new Promise((_, reject) => setTimeout(
+                () => reject(new Error(`таймаут источника ${SOURCE_TIMEOUT / 1000} с`)),
+                SOURCE_TIMEOUT).unref()),
+        ]);
     } catch (error) {
         status = error.message || error.name;
     }
