@@ -13,6 +13,7 @@
 | [`handoff/OPERATIONS.md`](handoff/OPERATIONS.md) | команды, секреты, планировщик, восстановление |
 | [`handoff/DECISIONS.md`](handoff/DECISIONS.md) | почему сделано именно так (ADR) |
 | [`handoff/SOURCES.md`](handoff/SOURCES.md) | источники: что дают, как парсятся, где лимиты |
+| [`handoff/CONNECT-SOCIAL.md`](handoff/CONNECT-SOCIAL.md) | как подключить VK и Telegram |
 | [`handoff/BACKLOG.md`](handoff/BACKLOG.md) | что делать дальше, по приоритетам |
 | [`API-RESEARCH.md`](API-RESEARCH.md) | разбор API площадок и цен |
 | [`WORKLOG.md`](WORKLOG.md) | хронология по раундам |

@@ -67,6 +67,7 @@ pwsh -File run-daily.ps1 -Publish   # весь цикл с публикацие�
 | `lib/max.mjs`, `publish.mjs` | публикация в MAX |
 | `run-daily.ps1` | ежедневный сценарий для планировщика |
 | `WORKLOG.md` | хронология решений по раундам |
+| `handoff/CONNECT-SOCIAL.md` | как подключить VK и Telegram |
 | `API-RESEARCH.md` | разбор API площадок: что доступно, что нет |
 
 ## Чего в проекте нет (чтобы не искать)

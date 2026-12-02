@@ -22,6 +22,15 @@ $node = (Get-Command node -ErrorAction SilentlyContinue).Source
 if (-not $node -and (Test-Path 'C:\Program Files\nodejs\node.exe')) { $node = 'C:\Program Files\nodejs\node.exe' }
 if (-not $node) { throw 'Не найден node.exe' }
 
+# Токен VK (сервисный ключ): окружение или DPAPI.
+if (-not $env:VK_TOKEN) {
+    $vkSecret = Join-Path $env:LOCALAPPDATA 'MaxChatPublisher/vk.dpapi'
+    if (Test-Path -LiteralPath $vkSecret) {
+        $secureVk = (Get-Content -LiteralPath $vkSecret -Raw).Trim() | ConvertTo-SecureString
+        $env:VK_TOKEN = [System.Net.NetworkCredential]::new('', $secureVk).Password
+    }
+}
+
 # Ключ API Поиска по организациям Яндекса (еда рядом): окружение или DPAPI.
 if (-not $env:YANDEX_MAPS_KEY) {
     $mapsSecret = Join-Path $env:LOCALAPPDATA 'MaxChatPublisher/ymaps.dpapi'
