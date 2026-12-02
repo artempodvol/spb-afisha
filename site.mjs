@@ -1,6 +1,6 @@
 // Статическая афиша для GitHub Pages: всё, что собрали, по датам.
 //   node site.mjs → docs/index.html + docs/events.json
-import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { db } from './lib/db.mjs';
 import { CATEGORY_LABELS } from './lib/candidate.mjs';
@@ -11,7 +11,7 @@ const to = new Date(now.getTime() + 30 * 864e5).toISOString();
 
 const rows = db.prepare(`SELECT * FROM events WHERE start >= ? AND start <= ?
     ORDER BY start`).all(from, to);
-const events = rows.map(row => ({
+const fresh = rows.map(row => ({
     id: row.id,
     title: row.title,
     category: row.category,
@@ -27,6 +27,28 @@ const events = rows.map(row => ({
     booking: row.booking,
     source: row.source,
 }));
+
+// Если сбор в этот раз ничего не дал (чужая сеть, блокировка площадки),
+// страница не должна опустеть: подмешиваем прошлый снимок.
+const events = mergeWithPrevious(fresh, from, to);
+if (fresh.length === 0) console.log('Свежих событий нет — оставляю прошлый снимок страницы.');
+
+function mergeWithPrevious(current, fromIso, toIso) {
+    const file = join('docs', 'events.json');
+    if (!existsSync(file)) return current;
+    try {
+        const previous = JSON.parse(readFileSync(file, 'utf8')).events || [];
+        const byId = new Map(previous.map(event => [event.id, event]));
+        for (const event of current) byId.set(event.id, event);
+        return [...byId.values()]
+            .filter(event => event.start >= fromIso && event.start <= toIso)
+            // 5–20 ₽ в разметке — заглушка, а не билет; такие суммы не показываем
+            .filter(event => event.free || event.priceMin == null || event.priceMin >= 30)
+            .sort((a, b) => a.start.localeCompare(b.start));
+    } catch {
+        return current;
+    }
+}
 
 mkdirSync('docs', { recursive: true });
 writeFileSync(join('docs', 'events.json'), JSON.stringify({ generated: now.toISOString(), events }, null, 1), 'utf8');

@@ -61,7 +61,8 @@ function parseEvent(html, url, category) {
     const venue = venueBlock ? oneLine(venueBlock[1]) : null;
     const address = html.match(/class="addressItem[^"]*"[^>]*>([^<]+)</)?.[1];
     const price = Number(node.offers?.price);
-    const priceKnown = Number.isFinite(price) && price >= 0 && price < 100000;
+    // 5 ₽ в разметке — это заглушка, а не билет: слишком мелкие суммы не берём.
+    const priceKnown = Number.isFinite(price) && price >= 30 && price < 100000;
 
     return {
         source: 'KudaGo',
