@@ -90,6 +90,22 @@ try {
         exit 0
     }
 
+    # Публикуем страницу афиши: коммитим только docs/ и пушим.
+    try {
+        $env:GIT_TERMINAL_PROMPT = '0'
+        git add docs | Out-Null
+        $changes = git status --porcelain docs
+        if ($changes) {
+            git -c user.name="Афиша-бот" -c user.email="afisha@local" commit -q -m "Афиша: $stamp" | Out-Null
+            git push origin main 2>&1 | ForEach-Object { Write-Log $_ }
+            Write-Log 'Страница афиши отправлена на GitHub'
+        } else {
+            Write-Log 'Страница афиши не изменилась'
+        }
+    } catch {
+        Write-Log "Не удалось обновить страницу на GitHub: $($_.Exception.Message)"
+    }
+
     $secret = Join-Path $env:LOCALAPPDATA 'MaxChatPublisher/token.dpapi'
     if (-not $env:MAX_BOT_TOKEN -and (Test-Path -LiteralPath $secret)) {
         $secure = (Get-Content -LiteralPath $secret -Raw).Trim() | ConvertTo-SecureString
