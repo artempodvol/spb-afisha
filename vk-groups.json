@@ -1,6 +1,7 @@
-// Стены сообществ VK, которые читаем регулярно (wall.get, сервисный ключ).
-// domain — короткое имя из ссылки vk.com/<domain>.
-[
-  { "domain": "casaspb", "category": "dance", "venue": "Casa Latina", "enabled": true },
-  { "domain": "spb_muzcomedy", "category": "musical", "venue": "Театр музыкальной комедии", "enabled": true }
-]
+{
+  "comment": "Стены сообществ VK для wall.get. domain — короткое имя из ссылки vk.com/<domain>.",
+  "groups": [
+    { "domain": "casaspb", "category": "dance", "venue": "Casa Latina", "enabled": true },
+    { "domain": "spb_muzcomedy", "category": "musical", "venue": "Театр музыкальной комедии", "enabled": true }
+  ]
+}
