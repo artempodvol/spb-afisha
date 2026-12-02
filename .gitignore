@@ -12,3 +12,4 @@ token.dpapi
 
 # служебное
 node_modules/
+probe-*.mjs
