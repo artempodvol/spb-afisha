@@ -10,11 +10,13 @@ import * as casalatina from './sources/casalatina.mjs';
 import * as kudago from './sources/kudago.mjs';
 import * as telegram from './sources/telegram.mjs';
 import * as vk from './sources/vk.mjs';
+import * as afisha from './sources/afisha.mjs';
 
 const SOURCES = [
     { name: 'muzcomedy', module: muzcomedy, enabled: true },
     { name: 'avrora', module: avrora, enabled: true },
     { name: 'casalatina', module: casalatina, enabled: true },
+    { name: 'afisha', module: afisha, enabled: process.env.AFISHA !== 'off' },
     { name: 'kudago', module: kudago, enabled: process.env.KUDAGO !== 'off' },
     { name: 'telegram', module: telegram, enabled: process.env.TELEGRAM !== 'off' },
     { name: 'vk', module: vk, enabled: Boolean(process.env.VK_TOKEN) },
