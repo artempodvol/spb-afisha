@@ -212,3 +212,19 @@ schtasks /Create /TN "MAX digest" /SC DAILY /ST 16:40 /TR "pwsh -NoProfile -File
 - Грабли: `Get-Content -Raw` возвращает строку с переводом строки, и
   `ConvertTo-SecureString` на ней падает с «input string was not in a correct
   format». Теперь содержимое DPAPI-файлов обрезается через `.Trim()`.
+
+## Публикация страницы (раунд 4)
+- Репозиторий: https://github.com/artempodvol/spb-afisha (публичный — бесплатный
+  Pages работает только с публичными репозиториями).
+- Страница: https://artempodvol.github.io/spb-afisha/
+- Авторизация нашлась в Windows Credential Manager (`git:https://github.com`,
+  PAT пользователя artempodvol со scope `repo`, `workflow`).
+- Перед публикацией вынес личные координаты дома и работы из `lib/geo.mjs`
+  в `config.local.mjs` (в .gitignore): иначе публичный репозиторий раскрывал бы
+  адрес дома. Без файла берётся центр города — выпуск соберётся, дорога будет
+  приблизительной.
+- `pages.yml` больше не собирает события: CI с зарубежных IP может не достучаться
+  до площадок и заменить полную афишу частичной. Теперь workflow только деплоит
+  готовый `docs/`, а собирает и пушит локальная машина в 08:00 (`run-daily.ps1`).
+- Проверено: workflow зелёный, страница отдаёт 124 события, неинтерактивный
+  `git push` проходит (важно для задачи планировщика).
