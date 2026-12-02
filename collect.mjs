@@ -52,13 +52,15 @@ for (const source of SOURCES.filter(item => item.enabled)) {
         source: source.name, status, found: raw.length, kept: events.length,
         seconds: Math.round((Date.now() - started) / 100) / 10,
         categories: [...new Set(events.map(event => event.category))],
+        savedSources: [...new Set(events.map(event => event.source))],
     });
 }
 
-// Снимаем с афиши только то, что точно исчезло: если хоть один источник
-// в этот раз не ответил, его события не трогаем — иначе сбой сети выкосит выпуск.
+// Снимаем с афиши только то, что точно исчезло: и только у источников,
+// которые в этот раз отдали хоть одно событие.
+const savedSources = [...new Set(report.flatMap(row => row.savedSources || []))];
 const allSourcesOk = report.every(row => row.status === 'ok');
-if (allSourcesOk) pruneStale(checked);
+if (allSourcesOk && savedSources.length) pruneStale(checked, savedSources);
 else console.error('Не все источники ответили — устаревшие события не удаляю.');
 pruneOld(horizonFrom);
 const total = db.prepare('SELECT COUNT(*) AS n FROM events').get().n;

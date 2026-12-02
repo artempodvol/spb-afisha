@@ -30,9 +30,10 @@ const fresh = rows.map(row => ({
 }));
 
 // Если сбор в этот раз ничего не дал (чужая сеть, блокировка площадки),
-// страница не должна опустеть: подмешиваем прошлый снимок.
-const events = mergeWithPrevious(fresh, from, to);
-if (fresh.length === 0) console.log('Свежих событий нет — оставляю прошлый снимок страницы.');
+// страница не должна опустеть: подмешиваем прошлый снимок. Но когда свежих
+// событий достаточно, показываем только их — иначе страница копит снятые.
+const events = fresh.length >= 20 ? fresh : mergeWithPrevious(fresh, from, to);
+if (fresh.length < 20) console.log(`Свежих событий мало (${fresh.length}) — подмешиваю прошлый снимок.`);
 
 function mergeWithPrevious(current, fromIso, toIso) {
     const file = join('docs', 'events.json');

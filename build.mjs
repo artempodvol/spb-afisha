@@ -36,6 +36,18 @@ if (!selected.length) {
     process.exit(2);
 }
 
+// Еда рядом: один запрос в Overpass на все площадки, дальше — кэш.
+try {
+    const { findFood } = await import('./lib/food.mjs');
+    const food = await findFood(selected.map(event => ({ id: event.id, lat: event.lat, lon: event.lon })));
+    for (const event of selected) {
+        const place = food.get(event.id);
+        if (place) event.food = place;
+    }
+} catch (error) {
+    console.error('Еда рядом не подтянулась:', error.message);
+}
+
 const parts = render(selected, { now });
 mkdirSync('out', { recursive: true });
 const stamp = window.day;
