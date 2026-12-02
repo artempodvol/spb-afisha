@@ -22,6 +22,15 @@ $node = (Get-Command node -ErrorAction SilentlyContinue).Source
 if (-not $node -and (Test-Path 'C:\Program Files\nodejs\node.exe')) { $node = 'C:\Program Files\nodejs\node.exe' }
 if (-not $node) { throw 'Не найден node.exe' }
 
+# Ключ API Поиска по организациям Яндекса (еда рядом): окружение или DPAPI.
+if (-not $env:YANDEX_MAPS_KEY) {
+    $mapsSecret = Join-Path $env:LOCALAPPDATA 'MaxChatPublisher/ymaps.dpapi'
+    if (Test-Path -LiteralPath $mapsSecret) {
+        $secureMaps = (Get-Content -LiteralPath $mapsSecret -Raw).Trim() | ConvertTo-SecureString
+        $env:YANDEX_MAPS_KEY = [System.Net.NetworkCredential]::new('', $secureMaps).Password
+    }
+}
+
 # Токен Timepad: переменная окружения или DPAPI-хранилище рядом с токеном MAX.
 if (-not $env:TIMEPAD_TOKEN) {
     $timepadSecret = Join-Path $env:LOCALAPPDATA 'MaxChatPublisher/timepad.dpapi'
