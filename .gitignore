@@ -1,0 +1,14 @@
+# данные и артефакты прогонов
+.data/
+out/
+logs/
+candidates.json
+sources.registry.json
+
+# секреты
+*.dpapi
+token.dpapi
+.env
+
+# служебное
+node_modules/

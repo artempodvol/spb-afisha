@@ -1,0 +1,47 @@
+name: Афиша → GitHub Pages
+on:
+  push:
+    branches: [main]
+    paths: ['docs/**', 'site.mjs', 'collect.mjs', 'lib/**', 'sources/**']
+  workflow_dispatch:
+  schedule:
+    - cron: '40 13 * * *'
+      timezone: Europe/Moscow
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Собрать события
+        run: node collect.mjs
+        continue-on-error: true
+      - name: Сгенерировать страницу
+        run: node site.mjs
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

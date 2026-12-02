@@ -1,0 +1,7 @@
+[
+  { "name": "spb_kuda", "category": "theatre", "enabled": false, "note": "проверить: мост отдаёт 429/403" },
+  { "name": "afisha_spb", "category": "concert", "enabled": false, "note": "проверить" },
+  { "name": "piter_afisha", "category": "theatre", "enabled": false, "note": "проверить" },
+  { "name": "kudavspb", "category": "museum", "enabled": false, "note": "проверить" },
+  { "name": "teatr_spb", "category": "theatre", "enabled": false, "note": "проверить" }
+]

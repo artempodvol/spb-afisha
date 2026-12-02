@@ -1,0 +1,80 @@
+#requires -Version 7.0
+<#
+    Ежедневный прогон: собрать → отобрать → нарисовать картинку → (по флагу) опубликовать.
+    Токен MAX берётся из DPAPI-хранилища и передаётся в Node через переменную окружения.
+    Публикация — через Node (lib/max.mjs): локальный curl на Windows не умеет
+    цепочку сертификатов Минцифры и падает с SEC_E_NO_CREDENTIALS.
+#>
+[CmdletBinding()]
+param(
+    [switch] $Publish,
+    [switch] $NoImage,
+    [int] $Limit = 6
+)
+
+$ErrorActionPreference = 'Stop'
+Set-Location -LiteralPath $PSScriptRoot
+$stamp = Get-Date -Format 'yyyy-MM-dd'
+$logDirectory = Join-Path $PSScriptRoot 'logs'
+New-Item -ItemType Directory -Path $logDirectory -Force | Out-Null
+$logPath = Join-Path $logDirectory "$stamp.log"
+
+function Write-Log([string] $message) {
+    $line = '[{0}] {1}' -f (Get-Date -Format 'HH:mm:ss'), $message
+    Write-Host $line
+    Add-Content -LiteralPath $logPath -Value $line -Encoding utf8
+}
+
+try {
+    Write-Log 'Сбор событий'
+    node collect.mjs 2>&1 | Out-File -LiteralPath (Join-Path $logDirectory "$stamp-collect.json") -Encoding utf8
+    if ($LASTEXITCODE -ne 0) { throw "collect.mjs завершился с кодом $LASTEXITCODE" }
+
+    Write-Log 'Сборка выпуска'
+    $env:DIGEST_LIMIT = $Limit
+    node build.mjs 2>&1 | ForEach-Object { Write-Log $_ }
+    if ($LASTEXITCODE -ne 0) { throw "build.mjs завершился с кодом $LASTEXITCODE" }
+
+    Write-Log 'Обновление страницы афиши'
+    node site.mjs 2>&1 | ForEach-Object { Write-Log $_ }
+
+    $json = Get-ChildItem -LiteralPath (Join-Path $PSScriptRoot 'out') -Filter "digest-$stamp.json" |
+        Sort-Object LastWriteTime -Descending | Select-Object -First 1
+    if (-not $json) { throw 'Файл выпуска не найден.' }
+
+    $image = $null
+    if (-not $NoImage) {
+        try {
+            $image = & (Join-Path $PSScriptRoot 'New-DigestImage.ps1') -JsonPath $json.FullName
+            Write-Log "Картинка: $image"
+        } catch {
+            Write-Log "Картинку нарисовать не удалось: $($_.Exception.Message)"
+        }
+    }
+
+    $parts = @(Get-ChildItem -LiteralPath (Join-Path $PSScriptRoot 'out') -Filter "digest-$stamp-*.txt" | Sort-Object Name)
+    if (-not $parts.Count) { throw 'Текстовые части выпуска не найдены.' }
+    Write-Log ('Частей: {0}' -f $parts.Count)
+
+    if (-not $Publish) {
+        Write-Log 'Черновик: в канал ничего не отправлено (нужен флаг -Publish).'
+        exit 0
+    }
+
+    $secret = Join-Path $env:LOCALAPPDATA 'MaxChatPublisher/token.dpapi'
+    if (-not $env:MAX_BOT_TOKEN -and (Test-Path -LiteralPath $secret)) {
+        $secure = Get-Content -LiteralPath $secret -Raw | ConvertTo-SecureString
+        $env:MAX_BOT_TOKEN = [System.Net.NetworkCredential]::new('', $secure).Password
+    }
+    if (-not $env:MAX_BOT_TOKEN) { throw 'Нет токена MAX (переменная MAX_BOT_TOKEN или token.dpapi).' }
+
+    $arguments = @($parts | ForEach-Object { $_.FullName })
+    if ($image) { $arguments += @('--image', $image) }
+    $output = node publish.mjs @arguments 2>&1
+    $output | ForEach-Object { Write-Log $_ }
+    if ($LASTEXITCODE -ne 0) { throw "publish.mjs завершился с кодом $LASTEXITCODE" }
+    exit 0
+} catch {
+    Write-Log "ОШИБКА: $($_.Exception.Message)"
+    exit 1
+}

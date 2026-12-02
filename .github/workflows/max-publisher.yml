@@ -1,0 +1,30 @@
+name: GPT → MAX
+
+on:
+  workflow_dispatch:
+    inputs:
+      question:
+        description: Вопрос для GPT. Пустое поле запускает подборку на выходные.
+        required: false
+        type: string
+  schedule:
+    - cron: '17 15 * * 4'
+      timezone: Europe/Moscow
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      QUESTION: ${{ inputs.question }}
+      OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+      MAX_BOT_TOKEN: ${{ secrets.MAX_BOT_TOKEN }}
+      MAX_CHAT_ID: ${{ vars.MAX_CHAT_ID }}
+      OPENAI_MODEL: ${{ vars.OPENAI_MODEL }}
+      OPENAI_IMAGE_MODEL: ${{ vars.OPENAI_IMAGE_MODEL }}
+    steps:
+      - uses: actions/checkout@v5
+      - run: node publish-max.mjs

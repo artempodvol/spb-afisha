@@ -1,0 +1,201 @@
+// Статическая афиша для GitHub Pages: всё, что собрали, по датам.
+//   node site.mjs → docs/index.html + docs/events.json
+import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { join } from 'node:path';
+import { db } from './lib/db.mjs';
+import { CATEGORY_LABELS } from './lib/candidate.mjs';
+
+const now = new Date();
+const from = new Date(now.getTime() - 12 * 3600e3).toISOString();
+const to = new Date(now.getTime() + 30 * 864e5).toISOString();
+
+const rows = db.prepare(`SELECT * FROM events WHERE start >= ? AND start <= ?
+    ORDER BY start`).all(from, to);
+const events = rows.map(row => ({
+    id: row.id,
+    title: row.title,
+    category: row.category,
+    categoryLabel: CATEGORY_LABELS[row.category] || row.category,
+    venue: row.venue,
+    address: row.address ? row.address.replace(/^Санкт-Петербург,\s*/i, '') : null,
+    start: row.start,
+    finish: row.finish,
+    priceMin: row.price_min,
+    priceMax: row.price_max,
+    free: Boolean(row.is_free),
+    url: row.url,
+    booking: row.booking,
+    source: row.source,
+}));
+
+mkdirSync('docs', { recursive: true });
+writeFileSync(join('docs', 'events.json'), JSON.stringify({ generated: now.toISOString(), events }, null, 1), 'utf8');
+writeFileSync(join('docs', 'index.html'), page(events), 'utf8');
+console.log(`docs/index.html: ${events.length} событий`);
+
+function page(items) {
+    const data = JSON.stringify(items).replace(/</g, '\\u003c');
+    const generated = now.toISOString();
+    return `<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Афиша · Санкт-Петербург</title>
+<style>
+  :root { --bg:#0e1418; --card:#16202a; --ink:#f2ead9; --muted:#8fa6a0; --accent:#2e8f7d; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink);
+         font:16px/1.45 -apple-system, "Segoe UI", Roboto, sans-serif; }
+  header { padding:28px 20px 12px; max-width:980px; margin:0 auto; }
+  h1 { margin:0 0 4px; font-size:34px; letter-spacing:-0.02em; }
+  .sub { color:var(--muted); font-size:15px; }
+  .filters { position:sticky; top:0; z-index:5; background:rgba(14,20,24,.94);
+             backdrop-filter:blur(8px); border-bottom:1px solid #22303a; }
+  .filters > div { max-width:980px; margin:0 auto; padding:10px 20px; display:flex;
+                   gap:8px; overflow-x:auto; }
+  .chip { border:1px solid #2b3a45; background:transparent; color:var(--ink);
+          border-radius:999px; padding:7px 13px; font-size:14px; white-space:nowrap; cursor:pointer; }
+  .chip[aria-pressed="true"] { background:var(--accent); border-color:var(--accent); }
+  input[type=search] { width:100%; margin-top:8px; padding:10px 14px; border-radius:10px;
+          border:1px solid #2b3a45; background:#111a21; color:var(--ink); font-size:15px; }
+  main { max-width:980px; margin:0 auto; padding:16px 20px 60px; }
+  .day { margin:26px 0 8px; font-size:14px; text-transform:uppercase; letter-spacing:.08em;
+         color:var(--muted); }
+  article { background:var(--card); border-radius:14px; padding:16px 18px; margin-bottom:10px; }
+  .row { display:flex; justify-content:space-between; gap:12px; align-items:baseline; }
+  h2 { margin:0; font-size:19px; line-height:1.3; }
+  .time { color:var(--ink); font-variant-numeric:tabular-nums; font-size:16px; white-space:nowrap; }
+  .meta { color:var(--muted); font-size:14px; margin-top:6px; }
+  .badge { display:inline-block; font-size:12px; padding:3px 9px; border-radius:999px;
+           border:1px solid #2b3a45; color:var(--muted); margin-right:6px; }
+  .links { margin-top:10px; display:flex; gap:14px; flex-wrap:wrap; }
+  a { color:#7fd6c2; text-decoration:none; font-size:14px; }
+  a:hover { text-decoration:underline; }
+  .empty { color:var(--muted); padding:40px 0; }
+  footer { color:#5d6f6a; font-size:13px; text-align:center; padding:28px 20px 40px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Афиша Петербурга</h1>
+  <div class="sub" id="sub"></div>
+</header>
+<div class="filters">
+  <div>
+    <button class="chip" data-range="today">Сегодня</button>
+    <button class="chip" data-range="week" aria-pressed="true">7 дней</button>
+    <button class="chip" data-range="all">Всё</button>
+    <button class="chip" data-cat="all" aria-pressed="true">Все категории</button>
+  </div>
+  <div style="display:block">
+    <input type="search" id="q" placeholder="Поиск по названию, месту, адресу">
+  </div>
+</div>
+<main id="list"></main>
+<footer>Собрано автоматически. Время и цены — по данным площадок; перед выходом сверяйтесь со ссылкой.</footer>
+<script>
+const EVENTS = ${data};
+const GENERATED = ${JSON.stringify(generated)};
+const CAT_LABELS = ${JSON.stringify(CATEGORY_LABELS)};
+const list = document.getElementById('list');
+const q = document.getElementById('q');
+const state = { range: 'week', cat: 'all', text: '' };
+
+const msk = iso => new Date(iso);
+const dayKey = d => new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Moscow' }).format(d);
+const dayLabel = d => new Intl.DateTimeFormat('ru-RU', { timeZone: 'Europe/Moscow',
+  weekday: 'long', day: 'numeric', month: 'long' }).format(d);
+const timeLabel = d => new Intl.DateTimeFormat('ru-RU', { timeZone: 'Europe/Moscow',
+  hour: '2-digit', minute: '2-digit' }).format(d);
+const money = v => new Intl.NumberFormat('ru-RU').format(v) + ' ₽';
+
+function priceText(e) {
+  if (e.free) return 'бесплатно';
+  if (e.priceMin == null) return 'цена по ссылке';
+  const min = e.priceMin * 2, max = (e.priceMax ?? e.priceMin) * 2;
+  return (min === max ? money(min) : money(min) + '–' + money(max)) + ' на двоих';
+}
+
+function visible() {
+  const now = Date.now();
+  const today = dayKey(new Date());
+  const week = new Date(now + 7 * 864e5);
+  return EVENTS.filter(e => {
+    const start = msk(e.start);
+    if (state.range === 'today' && dayKey(start) !== today) return false;
+    if (state.range === 'week' && start > week) return false;
+    if (state.cat !== 'all' && e.category !== state.cat) return false;
+    if (state.text) {
+      const hay = [e.title, e.venue, e.address, e.categoryLabel].filter(Boolean).join(' ').toLowerCase();
+      if (!hay.includes(state.text)) return false;
+    }
+    return true;
+  });
+}
+
+function render() {
+  const items = visible();
+  const groups = new Map();
+  for (const e of items) {
+    const key = dayKey(msk(e.start));
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key).push(e);
+  }
+  document.getElementById('sub').textContent =
+    items.length + ' событий · обновлено ' + new Date(GENERATED).toLocaleString('ru-RU');
+  if (!items.length) {
+    list.innerHTML = '<div class="empty">Ничего не нашлось. Сбросьте фильтры.</div>';
+    return;
+  }
+  list.innerHTML = [...groups].map(([key, list_]) => {
+    const head = '<div class="day">' + dayLabel(msk(list_[0].start)) + '</div>';
+    return head + list_.map(e => {
+      const when = e.finish ? 'до ' + new Intl.DateTimeFormat('ru-RU', { day: 'numeric', month: 'long' }).format(msk(e.finish))
+                            : timeLabel(msk(e.start));
+      const place = [e.venue, e.address].filter(Boolean).join(', ');
+      return '<article>' +
+        '<div class="row"><h2>' + esc(e.title) + '</h2><div class="time">' + esc(when) + '</div></div>' +
+        '<div class="meta"><span class="badge">' + esc(e.categoryLabel) + '</span>' +
+        (place ? esc(place) + ' · ' : '') + esc(priceText(e)) + '</div>' +
+        '<div class="links">' +
+        (e.url ? '<a href="' + esc(e.url) + '" target="_blank" rel="noopener">Подробнее</a>' : '') +
+        (e.booking ? '<a href="' + esc(e.booking) + '" target="_blank" rel="noopener">Билеты</a>' : '') +
+        '<span class="badge">' + esc(e.source) + '</span>' +
+        '</div></article>';
+    }).join('');
+  }).join('');
+}
+
+function esc(value) {
+  return String(value ?? '').replace(/[&<>"]/g, ch => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;' }[ch]));
+}
+
+document.querySelectorAll('[data-range]').forEach(button => button.onclick = () => {
+  document.querySelectorAll('[data-range]').forEach(other => other.setAttribute('aria-pressed', 'false'));
+  button.setAttribute('aria-pressed', 'true');
+  state.range = button.dataset.range; render();
+});
+const cats = ['all', ...new Set(EVENTS.map(e => e.category))];
+const catBar = document.querySelector('[data-cat]').parentElement;
+catBar.innerHTML = '';
+for (const cat of cats) {
+  const button = document.createElement('button');
+  button.className = 'chip';
+  button.textContent = cat === 'all' ? 'Все категории' : (CAT_LABELS[cat] || cat);
+  button.setAttribute('aria-pressed', String(cat === state.cat));
+  button.onclick = () => {
+    state.cat = cat;
+    [...catBar.children].forEach(child => child.setAttribute('aria-pressed', 'false'));
+    button.setAttribute('aria-pressed', 'true');
+    render();
+  };
+  catBar.append(button);
+}
+q.oninput = () => { state.text = q.value.trim().toLowerCase(); render(); };
+render();
+</script>
+</body>
+</html>`;
+}
+

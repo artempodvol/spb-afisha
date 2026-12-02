@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Афиша · Санкт-Петербург</title>
+<style>
+  :root { --bg:#0e1418; --card:#16202a; --ink:#f2ead9; --muted:#8fa6a0; --accent:#2e8f7d; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink);
+         font:16px/1.45 -apple-system, "Segoe UI", Roboto, sans-serif; }
+  header { padding:28px 20px 12px; max-width:980px; margin:0 auto; }
+  h1 { margin:0 0 4px; font-size:34px; letter-spacing:-0.02em; }
+  .sub { color:var(--muted); font-size:15px; }
+  .filters { position:sticky; top:0; z-index:5; background:rgba(14,20,24,.94);
+             backdrop-filter:blur(8px); border-bottom:1px solid #22303a; }
+  .filters > div { max-width:980px; margin:0 auto; padding:10px 20px; display:flex;
+                   gap:8px; overflow-x:auto; }
+  .chip { border:1px solid #2b3a45; background:transparent; color:var(--ink);
+          border-radius:999px; padding:7px 13px; font-size:14px; white-space:nowrap; cursor:pointer; }
+  .chip[aria-pressed="true"] { background:var(--accent); border-color:var(--accent); }
+  input[type=search] { width:100%; margin-top:8px; padding:10px 14px; border-radius:10px;
+          border:1px solid #2b3a45; background:#111a21; color:var(--ink); font-size:15px; }
+  main { max-width:980px; margin:0 auto; padding:16px 20px 60px; }
+  .day { margin:26px 0 8px; font-size:14px; text-transform:uppercase; letter-spacing:.08em;
+         color:var(--muted); }
+  article { background:var(--card); border-radius:14px; padding:16px 18px; margin-bottom:10px; }
+  .row { display:flex; justify-content:space-between; gap:12px; align-items:baseline; }
+  h2 { margin:0; font-size:19px; line-height:1.3; }
+  .time { color:var(--ink); font-variant-numeric:tabular-nums; font-size:16px; white-space:nowrap; }
+  .meta { color:var(--muted); font-size:14px; margin-top:6px; }
+  .badge { display:inline-block; font-size:12px; padding:3px 9px; border-radius:999px;
+           border:1px solid #2b3a45; color:var(--muted); margin-right:6px; }
+  .links { margin-top:10px; display:flex; gap:14px; flex-wrap:wrap; }
+  a { color:#7fd6c2; text-decoration:none; font-size:14px; }
+  a:hover { text-decoration:underline; }
+  .empty { color:var(--muted); padding:40px 0; }
+  footer { color:#5d6f6a; font-size:13px; text-align:center; padding:28px 20px 40px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Афиша Петербурга</h1>
+  <div class="sub" id="sub"></div>
+</header>
+<div class="filters">
+  <div>
+    <button class="chip" data-range="today">Сегодня</button>
+    <button class="chip" data-range="week" aria-pressed="true">7 дней</button>
+    <button class="chip" data-range="all">Всё</button>
+    <button class="chip" data-cat="all" aria-pressed="true">Все категории</button>
+  </div>
+  <div style="display:block">
+    <input type="search" id="q" placeholder="Поиск по названию, месту, адресу">
+  </div>
+</div>
+<main id="list"></main>
+<footer>Собрано автоматически. Время и цены — по данным площадок; перед выходом сверяйтесь со ссылкой.</footer>
+<script>
+const EVENTS = [{"id":"de9b6b97324c6e7a","title":"Экскурсии в музее МАФ","category":"museum","categoryLabel":"Выставка","venue":"«Музея МАФ»","address":"Наб. Обводного канала, д. 118С, Vokzal 1853","start":"2026-12-02T14:48:36.705Z","finish":"2027-05-31T19:00:00.000Z","priceMin":5,"priceMax":5,"free":false,"url":"https://kudago.com/spb/event/vyistavka-ekskursii-v-muzee-art-i-faktyi/","booking":null,"source":"KudaGo"},{"id":"d96d8be7105b6ff7","title":"Психологические выставки в галерее «Путь»","category":"museum","categoryLabel":"Выставка","venue":"галереи «ПУТЬ»","address":"ул. Гороховая, д. 49, лит. Б","start":"2026-12-02T14:48:38.905Z","finish":"2026-12-13T18:00:00.000Z","priceMin":1000,"priceMax":1000,"free":false,"url":"https://kudago.com/spb/event/psihologicheskie-vyistavki/","booking":null,"source":"KudaGo"},{"id":"d13d3c3451dcecc8","title":"Новогодняя ярмарка / маркет «СВЕТСКИЙ ВИНТАЖ»","category":"museum","categoryLabel":"Выставка","venue":"фуд-пространства VOKZAL 1853","address":"наб. Обводного канала, д. 118","start":"2026-12-02T14:48:41.127Z","finish":"2026-12-13T18:00:00.000Z","priceMin":0,"priceMax":0,"free":true,"url":"https://kudago.com/spb/event/festival-svetskij-vintazh/","booking":null,"source":"KudaGo"},{"id":"991255ed6b22cb39","title":"Выставка «Harley-Davidson. Дух свободы»","category":"museum","categoryLabel":"Выставка","venue":"музея современного искусства Эрарта","address":"29-я линия В. О., д. 2","start":"2026-12-02T14:48:43.310Z","finish":"2027-01-24T21:00:00.000Z","priceMin":6,"priceMax":6,"free":false,"url":"https://kudago.com/spb/event/vyistavka-harley-davidson-duh-svobodyi/","booking":null,"source":"KudaGo"},{"id":"a32c8efb4a05853b","title":"Иммерсивная инсталляция «Пропавшие в кинохронике»","category":"museum","categoryLabel":"Выставка","venue":"киностудии «Ленфильм»","address":"просп. Каменноостровский, д. 10","start":"2026-12-02T14:48:45.519Z","finish":"2026-12-31T21:00:00.000Z","priceMin":550,"priceMax":550,"free":false,"url":"https://kudago.com/spb/event/vyistavka-propavshie-v-kinohronike/","booking":null,"source":"KudaGo"},{"id":"6cd89c9641904ffc","title":"Зимний отдых на всесезонном курорте «Охта Парк»","category":"active","categoryLabel":"Активный отдых","venue":"всесезонного курорта «Охта Парк»","address":"обл. Ленинградская, р-н Всеволожский, дер. Мистолово, ул. Людмилы Кедриной","start":"2026-12-02T14:48:47.713Z","finish":"2027-02-14T21:00:00.000Z","priceMin":null,"priceMax":null,"free":false,"url":"https://kudago.com/spb/event/prazdnik-novogodnie-prazdniki-v-ohta-parke/","booking":null,"source":"KudaGo"},{"id":"ec345bebac0f7f8c","title":"Мотофристайл-представление «ЗБС шоу»","category":"active","categoryLabel":"Активный отдых","venue":"СКА Арены","address":"просп. Юрия Гагарина, д. 8","start":"2026-12-02T14:48:49.922Z","finish":"2027-01-09T17:00:00.000Z","priceMin":1400,"priceMax":1400,"free":false,"url":"https://kudago.com/spb/event/recreation-zbs-shou/","booking":null,"source":"KudaGo"},{"id":"c59236acce347fdc","title":"Семейное путешествие «Всей семьёй в Новый год!» в Ленинградской области","category":"active","categoryLabel":"Активный отдых","venue":"базы отдыха «Радуга»","address":"Ленинградская обл., пос. Мичуринское ул. Льва Кириллова, д. 5","start":"2026-12-02T14:48:52.128Z","finish":"2027-01-03T21:00:00.000Z","priceMin":36400,"priceMax":36400,"free":false,"url":"https://kudago.com/spb/event/prazdnik-vsej-semyoj-v-novyij-god/","booking":null,"source":"KudaGo"},{"id":"cd4827d271ebf50f","title":"Рождественская ярмарка","category":"games","categoryLabel":"Игры","venue":null,"address":null,"start":"2026-12-02T14:48:54.339Z","finish":"2027-01-10T21:00:00.000Z","priceMin":0,"priceMax":0,"free":true,"url":"https://kudago.com/spb/event/prazdnik-rozhdestvenskaya-yarmarka-na-manezhnoj-ploschadi/","booking":null,"source":"KudaGo"},{"id":"3cb46bed2fb78843","title":"Симфоническое шоу «Легендарные рок-хиты»","category":"games","categoryLabel":"Игры","venue":"клуба А2","address":"просп. Медиков, д. 3","start":"2026-12-02T14:48:56.539Z","finish":"2026-12-30T16:00:00.000Z","priceMin":2500,"priceMax":2500,"free":false,"url":"https://kudago.com/spb/event/kontsert-legendarnyie-rok-hityi/","booking":null,"source":"KudaGo"},{"id":"c03d64aa9327d20a","title":"Новогодняя программа «ЗИМНИЙ ШИК» от бурлеск-кабаре «Мадам Бум»","category":"games","categoryLabel":"Игры","venue":null,"address":null,"start":"2026-12-02T14:48:58.744Z","finish":"2026-12-30T17:30:00.000Z","priceMin":5000,"priceMax":5000,"free":false,"url":"https://kudago.com/spb/event/kontsert-madam-boom/","booking":null,"source":"KudaGo"},{"id":"ceb563141617c8a1","title":"Голодные игры: Рассвет Жатвы","category":"cinema","categoryLabel":"Кино","venue":"Кинотеатр «Аврора»","address":"Невский пр., 60","start":"2026-12-02T14:50:00.000Z","finish":null,"priceMin":500,"priceMax":500,"free":false,"url":"https://burocultura.ru/cinemas/avrora","booking":null,"source":"Аврора"},{"id":"f3261edc924d8ec2","title":"Петр I","category":"musical","categoryLabel":"Мюзикл","venue":"Театр музыкальной комедии","address":"ул. Итальянская, 13","start":"2026-12-02T16:00:00.000Z","finish":null,"priceMin":null,"priceMax":null,"free":false,"url":"https://muzcomedy.ru/playbill/playbill/2026/december/2/peter_the_great2/","booking":"https://tickets.muzcomedy.ru/ru/performance/4059/","source":"Театр музыкальной комедии"},{"id":"22f01701ef157cc2","title":"Дива","category":"cinema","categoryLabel":"Кино","venue":"Кинотеатр «Аврора»","address":"Невский пр., 60","start":"2026-12-02T16:00:00.000Z","finish":null,"priceMin":550,"priceMax":550,"free":false,"url":"https://burocultura.ru/cinemas/avrora","booking":null,"source":"Аврора"},{"id":"fce38a417b1b72b5","title":"Увидеть все","category":"cinema","categoryLabel":"Кино","venue":"Кинотеатр «Аврора»","address":"Невский пр., 60","start":"2026-12-02T17:50:00.000Z","finish":null,"priceMin":500,"priceMax":500,"free":false,"url":"https://burocultura.ru/cinemas/avrora","booking":null,"source":"Аврора"},{"id":"870e20ee8279c843","title":"Плетеный муж","category":"cinema","categoryLabel":"Кино","venue":"Кинотеатр «Аврора»","address":"Невский пр., 60","start":"2026-12-02T18:50:00.000Z","finish":null,"priceMin":500,"priceMax":500,"free":false,"url":"https://burocultura.ru/cinemas/avrora","booking":null,"source":"Аврора"},{"id":"e486c0964143393c","title":"Петр I","category":"musical","categoryLabel":"Мюзикл","venue":"Театр музыкальной комедии","address":"ул. Итальянская, 13","start":"2026-12-03T16:00:00.000Z","finish":null,"priceMin":null,"priceMax":null,"free":false,"url":"https://muzcomedy.ru/playbill/playbill/2026/december/3/peter_the_great3/","booking":"https://tickets.muzcomedy.ru/ru/performance/4060/","source":"Театр музыкальной комедии"},{"id":"836c35fb5c842cc1","title":"Граф Люксембург","category":"musical","categoryLabel":"Мюзикл","venue":"Театр музыкальной комедии","address":"ул. Итальянская, 13","start":"2026-12-04T16:00:00.000Z","finish":null,"priceMin":null,"priceMax":null,"free":false,"url":"https://muzcomedy.ru/playbill/playbill/2026/december/4/luxembourg1/","booking":"https://tickets.muzcomedy.ru/ru/performance/4072/","source":"Театр музыкальной комедии"},{"id":"b6bce59be497c33b","title":"«Обыкновенное чудо» (Театр на Юго-Западе)","category":"musical","categoryLabel":"Мюзикл","venue":"Театр музыкальной комедии","address":"ул. Итальянская, 13","start":"2026-12-04T16:00:00.000Z","finish":null,"priceMin":null,"priceMax":null,"free":false,"url":"https://muzcomedy.ru/playbill/playbill/2026/december/4/obyknovennoe_chudo_teatr_na_yugozapade/","booking":"https://tickets.muzcomedy.ru/ru/performance/4127/","source":"Театр музыкальной комедии"},{"id":"80fec4c9094d8cd8","title":"Вечеринка Милонга/Сальса","category":"dance","categoryLabel":"Танцы","venue":"Casa Latina","address":"ул. Садовая, 28/30 к","start":"2026-12-04T18:00:00.000Z","finish":null,"priceMin":600,"priceMax":600,"free":false,"url":"https://casalatindance.com/parties/milonga-salsa","booking":null,"source":"Casa Latina"},{"id":"057dd01844657297","title":"Два капитана","category":"musical","categoryLabel":"Мюзикл","venue":"Театр музыкальной комедии","address":"ул. Итальянская, 13","start":"2026-12-05T16:00:00.000Z","finish":null,"priceMin":null,"priceMax":null,"free":false,"url":"https://muzcomedy.ru/playbill/playbill/2026/december/5/two_captains4/","booking":"https://tickets.muzcomedy.ru/ru/performance/4069/","source":"Театр музыкальной комедии"},{"id":"e43cfcab8d26c914","title":"Вечеринка Сальса/Свинг","category":"dance","categoryLabel":"Танцы","venue":"Casa Latina","address":"ул. Садовая, 28/30 к","start":"2026-12-05T18:00:00.000Z","finish":null,"priceMin":600,"priceMax":600,"free":false,"url":"https://casalatindance.com/parties/salsa-swing","booking":null,"source":"Casa Latina"},{"id":"da6b57bc4486013f","title":"Два капитана","category":"musical","categoryLabel":"Мюзикл","venue":"Театр музыкальной комедии","address":"ул. Итальянская, 13","start":"2026-12-06T10:00:00.000Z","finish":null,"priceMin":null,"priceMax":null,"free":false,"url":"https://muzcomedy.ru/playbill/playbill/2026/december/6/two_captains5/","booking":"https://tickets.muzcomedy.ru/ru/performance/4071/","source":"Театр музыкальной комедии"},{"id":"44ee88e334155f2b","title":"Два капитана","category":"musical","categoryLabel":"Мюзикл","venue":"Театр музыкальной комедии","address":"ул. Итальянская, 13","start":"2026-12-06T16:00:00.000Z","finish":null,"priceMin":null,"priceMax":null,"free":false,"url":"https://muzcomedy.ru/playbill/playbill/2026/december/6/two_captains6/","booking":"https://tickets.muzcomedy.ru/ru/performance/4070/","source":"Театр музыкальной комедии"},{"id":"9dba9f0978f3229d","title":"Практика-милонга","category":"dance","categoryLabel":"Танцы","venue":"Casa Latina","address":"ул. Садовая, 28/30 к","start":"2026-12-06T17:00:00.000Z","finish":null,"priceMin":600,"priceMax":600,"free":false,"url":"https://casalatindance.com/parties/milonga-praktika","booking":null,"source":"Casa Latina"},{"id":"cf45d6f88f75f495","title":"FRIENDLY PARTY","category":"dance","categoryLabel":"Танцы","venue":"Casa Latina","address":"ул. Садовая, 28/30 к","start":"2026-12-06T17:00:00.000Z","finish":null,"priceMin":null,"priceMax":null,"free":false,"url":"https://casalatindance.com/parties/friendly-party","booking":null,"source":"Casa Latina"},{"id":"3d6b71a61b428a12","title":"Принцесса цирка","category":"musical","categoryLabel":"Мюзикл","venue":"Театр музыкальной комедии","address":"ул. Итальянская, 13","start":"2026-12-08T16:00:00.000Z","finish":null,"priceMin":null,"priceMax":null,"free":false,"url":"https://muzcomedy.ru/playbill/playbill/2026/december/8/princessa_cirka1/","booking":"https://tickets.muzcomedy.ru/ru/performance/4063/","source":"Театр музыкальной комедии"},{"id":"e4a27c8c2e117461","title":"Летучая мышь","category":"musical","categoryLabel":"Мюзикл","venue":"Театр музыкальной комедии","address":"ул. Итальянская, 13","start":"2026-12-09T16:00:00.000Z","finish":null,"priceMin":null,"priceMax":null,"free":false,"url":"https://muzcomedy.ru/playbill/playbill/2026/december/9/the_bat1/","booking":"https://tickets.muzcomedy.ru/ru/performance/4073/","source":"Театр музыкальной комедии"},{"id":"565c3611ad7379ef","title":"Кабаре для гурманов","category":"musical","categoryLabel":"Мюзикл","venue":"Театр музыкальной комедии","address":"ул. Итальянская, 13","start":"2026-12-11T16:00:00.000Z","finish":null,"priceMin":null,"priceMax":null,"free":false,"url":"https://muzcomedy.ru/playbill/playbill/2026/december/11/kabare1/","booking":"https://tickets.muzcomedy.ru/ru/performance/4052/","source":"Театр музыкальной комедии"},{"id":"f949d360cc8f1e05","title":"Лето любви","category":"musical","categoryLabel":"Мюзикл","venue":"Театр музыкальной комедии","address":"ул. Итальянская, 13","start":"2026-12-12T16:00:00.000Z","finish":null,"priceMin":null,"priceMax":null,"free":false,"url":"https://muzcomedy.ru/playbill/playbill/2026/december/12/summer_of_love1/","booking":"https://tickets.muzcomedy.ru/ru/performance/4053/","source":"Театр музыкальной комедии"},{"id":"4ec55d961526cbf1","title":"Баронесса Лили","category":"musical","categoryLabel":"Мюзикл","venue":"Театр музыкальной комедии","address":"ул. Итальянская, 13","start":"2026-12-13T16:00:00.000Z","finish":null,"priceMin":null,"priceMax":null,"free":false,"url":"https://muzcomedy.ru/playbill/playbill/2026/december/13/baroness_lili1/","booking":"https://tickets.muzcomedy.ru/ru/performance/4054/","source":"Театр музыкальной комедии"},{"id":"4ceafe868cf56972","title":"Мюнхгаузен. Русская игра","category":"musical","categoryLabel":"Мюзикл","venue":"Театр музыкальной комедии","address":"ул. Итальянская, 13","start":"2026-12-18T16:00:00.000Z","finish":null,"priceMin":null,"priceMax":null,"free":false,"url":"https://muzcomedy.ru/playbill/playbill/2026/december/18/myunhgauzen_russkaya_igra/","booking":"https://tickets.muzcomedy.ru/ru/performance/4077/","source":"Театр музыкальной комедии"},{"id":"bad3e206b9d15368","title":"Мюнхгаузен. Русская игра","category":"musical","categoryLabel":"Мюзикл","venue":"Театр музыкальной комедии","address":"ул. Итальянская, 13","start":"2026-12-19T10:00:00.000Z","finish":null,"priceMin":null,"priceMax":null,"free":false,"url":"https://muzcomedy.ru/playbill/playbill/2026/december/19/myunhgauzen_russkaya_igra1/","booking":"https://tickets.muzcomedy.ru/ru/performance/4080/","source":"Театр музыкальной комедии"},{"id":"3885b3f22f5eff20","title":"Мюнхгаузен. Русская игра","category":"musical","categoryLabel":"Мюзикл","venue":"Театр музыкальной комедии","address":"ул. Итальянская, 13","start":"2026-12-19T16:00:00.000Z","finish":null,"priceMin":null,"priceMax":null,"free":false,"url":"https://muzcomedy.ru/playbill/playbill/2026/december/19/myunhgauzen_russkaya_igra2/","booking":"https://tickets.muzcomedy.ru/ru/performance/4078/","source":"Театр музыкальной комедии"},{"id":"22a988a0263ad463","title":"Мюнхгаузен. Русская игра","category":"musical","categoryLabel":"Мюзикл","venue":"Театр музыкальной комедии","address":"ул. Итальянская, 13","start":"2026-12-20T10:00:00.000Z","finish":null,"priceMin":null,"priceMax":null,"free":false,"url":"https://muzcomedy.ru/playbill/playbill/2026/december/20/myunhgauzen_russkaya_igra3/","booking":"https://tickets.muzcomedy.ru/ru/performance/4081/","source":"Театр музыкальной комедии"},{"id":"dce1d5bc082dc9cc","title":"Мюнхгаузен. Русская игра","category":"musical","categoryLabel":"Мюзикл","venue":"Театр музыкальной комедии","address":"ул. Итальянская, 13","start":"2026-12-20T16:00:00.000Z","finish":null,"priceMin":null,"priceMax":null,"free":false,"url":"https://muzcomedy.ru/playbill/playbill/2026/december/20/myunhgauzen_russkaya_igra4/","booking":"https://tickets.muzcomedy.ru/ru/performance/4079/","source":"Театр музыкальной комедии"},{"id":"fe2f4f69bfb606b5","title":"Капитанская дочка","category":"musical","categoryLabel":"Мюзикл","venue":"Театр музыкальной комедии","address":"ул. Итальянская, 13","start":"2026-12-22T16:00:00.000Z","finish":null,"priceMin":null,"priceMax":null,"free":false,"url":"https://muzcomedy.ru/playbill/playbill/2026/december/22/kapitanskaya_dochka5/","booking":"https://tickets.muzcomedy.ru/ru/performance/4061/","source":"Театр музыкальной комедии"},{"id":"dbbaf31c99e4435a","title":"Капитанская дочка","category":"musical","categoryLabel":"Мюзикл","venue":"Театр музыкальной комедии","address":"ул. Итальянская, 13","start":"2026-12-23T16:00:00.000Z","finish":null,"priceMin":null,"priceMax":null,"free":false,"url":"https://muzcomedy.ru/playbill/playbill/2026/december/23/kapitanskaya_dochka6/","booking":"https://tickets.muzcomedy.ru/ru/performance/4062/","source":"Театр музыкальной комедии"},{"id":"2a1c7dcc37e458a4","title":"Княгиня чардаша (Сильва)","category":"musical","categoryLabel":"Мюзикл","venue":"Театр музыкальной комедии","address":"ул. Итальянская, 13","start":"2026-12-24T16:00:00.000Z","finish":null,"priceMin":null,"priceMax":null,"free":false,"url":"https://muzcomedy.ru/playbill/playbill/2026/december/24/the_csardas_princess1/","booking":"https://tickets.muzcomedy.ru/ru/performance/4075/","source":"Театр музыкальной комедии"},{"id":"c80d04bf17596c8d","title":"Хозяйка Медной горы","category":"musical","categoryLabel":"Мюзикл","venue":"Театр музыкальной комедии","address":"ул. Итальянская, 13","start":"2026-12-25T16:00:00.000Z","finish":null,"priceMin":null,"priceMax":null,"free":false,"url":"https://muzcomedy.ru/playbill/playbill/2026/december/25/hozyajka_mednoj_gory1/","booking":"https://tickets.muzcomedy.ru/ru/performance/4064/","source":"Театр музыкальной комедии"},{"id":"3861575743919e3e","title":"Хозяйка Медной горы","category":"musical","categoryLabel":"Мюзикл","venue":"Театр музыкальной комедии","address":"ул. Итальянская, 13","start":"2026-12-26T10:00:00.000Z","finish":null,"priceMin":null,"priceMax":null,"free":false,"url":"https://muzcomedy.ru/playbill/playbill/2026/december/26/hozyajka_mednoj_gory2/","booking":"https://tickets.muzcomedy.ru/ru/performance/4067/","source":"Театр музыкальной комедии"},{"id":"9942a7e407da0092","title":"Хозяйка Медной горы","category":"musical","categoryLabel":"Мюзикл","venue":"Театр музыкальной комедии","address":"ул. Итальянская, 13","start":"2026-12-26T16:00:00.000Z","finish":null,"priceMin":null,"priceMax":null,"free":false,"url":"https://muzcomedy.ru/playbill/playbill/2026/december/26/hozyajka_mednoj_gory3/","booking":"https://tickets.muzcomedy.ru/ru/performance/4065/","source":"Театр музыкальной комедии"},{"id":"ecac0da2e2847518","title":"Хозяйка Медной горы","category":"musical","categoryLabel":"Мюзикл","venue":"Театр музыкальной комедии","address":"ул. Итальянская, 13","start":"2026-12-27T10:00:00.000Z","finish":null,"priceMin":null,"priceMax":null,"free":false,"url":"https://muzcomedy.ru/playbill/playbill/2026/december/27/hozyajka_mednoj_gory4/","booking":"https://tickets.muzcomedy.ru/ru/performance/4068/","source":"Театр музыкальной комедии"},{"id":"54144b6239d3085b","title":"Хозяйка Медной горы","category":"musical","categoryLabel":"Мюзикл","venue":"Театр музыкальной комедии","address":"ул. Итальянская, 13","start":"2026-12-27T16:00:00.000Z","finish":null,"priceMin":null,"priceMax":null,"free":false,"url":"https://muzcomedy.ru/playbill/playbill/2026/december/27/hozyajka_mednoj_gory5/","booking":"https://tickets.muzcomedy.ru/ru/performance/4066/","source":"Театр музыкальной комедии"},{"id":"7f98db382e51c5e6","title":"Стойкий оловянный солдатик","category":"musical","categoryLabel":"Мюзикл","venue":"Театр музыкальной комедии","address":"ул. Итальянская, 13","start":"2026-12-29T12:00:00.000Z","finish":null,"priceMin":null,"priceMax":null,"free":false,"url":"https://muzcomedy.ru/playbill/playbill/2026/december/29/stojkij_olovyannyj_soldatik1/","booking":"https://tickets.muzcomedy.ru/ru/performance/4055/","source":"Театр музыкальной комедии"},{"id":"74932e07ca73cbbb","title":"Графиня Марица","category":"musical","categoryLabel":"Мюзикл","venue":"Театр музыкальной комедии","address":"ул. Итальянская, 13","start":"2026-12-29T16:00:00.000Z","finish":null,"priceMin":null,"priceMax":null,"free":false,"url":"https://muzcomedy.ru/playbill/playbill/2026/december/29/marica1/","booking":"https://tickets.muzcomedy.ru/ru/performance/4076/","source":"Театр музыкальной комедии"},{"id":"3dfd99549674726b","title":"Стойкий оловянный солдатик","category":"musical","categoryLabel":"Мюзикл","venue":"Театр музыкальной комедии","address":"ул. Итальянская, 13","start":"2026-12-30T09:00:00.000Z","finish":null,"priceMin":null,"priceMax":null,"free":false,"url":"https://muzcomedy.ru/playbill/playbill/2026/december/30/stojkij_olovyannyj_soldatik2/","booking":"https://tickets.muzcomedy.ru/ru/performance/4057/","source":"Театр музыкальной комедии"},{"id":"e3dfe39324784d0e","title":"Стойкий оловянный солдатик","category":"musical","categoryLabel":"Мюзикл","venue":"Театр музыкальной комедии","address":"ул. Итальянская, 13","start":"2026-12-30T12:00:00.000Z","finish":null,"priceMin":null,"priceMax":null,"free":false,"url":"https://muzcomedy.ru/playbill/playbill/2026/december/30/stojkij_olovyannyj_soldatik1/","booking":"https://tickets.muzcomedy.ru/ru/performance/4056/","source":"Театр музыкальной комедии"},{"id":"3407db0455379152","title":"Летучая мышь","category":"musical","categoryLabel":"Мюзикл","venue":"Театр музыкальной комедии","address":"ул. Итальянская, 13","start":"2026-12-30T16:00:00.000Z","finish":null,"priceMin":null,"priceMax":null,"free":false,"url":"https://muzcomedy.ru/playbill/playbill/2026/december/30/the_bat2/","booking":"https://tickets.muzcomedy.ru/ru/performance/4074/","source":"Театр музыкальной комедии"},{"id":"546d8deb1a221c0e","title":"Магия новогодней ночи","category":"musical","categoryLabel":"Мюзикл","venue":"Театр музыкальной комедии","address":"ул. Итальянская, 13","start":"2026-12-31T10:00:00.000Z","finish":null,"priceMin":null,"priceMax":null,"free":false,"url":"https://muzcomedy.ru/playbill/playbill/2026/december/31/magiya_novogodnej_nochi/","booking":"https://tickets.muzcomedy.ru/ru/performance/4082/","source":"Театр музыкальной комедии"},{"id":"e612055f65f0b716","title":"Магия новогодней ночи","category":"musical","categoryLabel":"Мюзикл","venue":"Театр музыкальной комедии","address":"ул. Итальянская, 13","start":"2026-12-31T13:00:00.000Z","finish":null,"priceMin":null,"priceMax":null,"free":false,"url":"https://muzcomedy.ru/playbill/playbill/2026/december/31/magiya_novogodnej_nochi1/","booking":"https://tickets.muzcomedy.ru/ru/performance/4083/","source":"Театр музыкальной комедии"},{"id":"c7ae2944409751d1","title":"Магия новогодней ночи","category":"musical","categoryLabel":"Мюзикл","venue":"Театр музыкальной комедии","address":"ул. Итальянская, 13","start":"2026-12-31T16:00:00.000Z","finish":null,"priceMin":null,"priceMax":null,"free":false,"url":"https://muzcomedy.ru/playbill/playbill/2026/december/31/magiya_novogodnej_nochi2/","booking":"https://tickets.muzcomedy.ru/ru/performance/4084/","source":"Театр музыкальной комедии"}];
+const GENERATED = "2026-12-02T14:59:01.009Z";
+const CAT_LABELS = {"dance":"Танцы","musical":"Мюзикл","cinema":"Кино","theatre":"Театр","concert":"Живая музыка","active":"Активный отдых","craft":"Мастер-класс","lecture":"Лекция","museum":"Выставка","food":"Еда","games":"Игры"};
+const list = document.getElementById('list');
+const q = document.getElementById('q');
+const state = { range: 'week', cat: 'all', text: '' };
+
+const msk = iso => new Date(iso);
+const dayKey = d => new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Moscow' }).format(d);
+const dayLabel = d => new Intl.DateTimeFormat('ru-RU', { timeZone: 'Europe/Moscow',
+  weekday: 'long', day: 'numeric', month: 'long' }).format(d);
+const timeLabel = d => new Intl.DateTimeFormat('ru-RU', { timeZone: 'Europe/Moscow',
+  hour: '2-digit', minute: '2-digit' }).format(d);
+const money = v => new Intl.NumberFormat('ru-RU').format(v) + ' ₽';
+
+function priceText(e) {
+  if (e.free) return 'бесплатно';
+  if (e.priceMin == null) return 'цена по ссылке';
+  const min = e.priceMin * 2, max = (e.priceMax ?? e.priceMin) * 2;
+  return (min === max ? money(min) : money(min) + '–' + money(max)) + ' на двоих';
+}
+
+function visible() {
+  const now = Date.now();
+  const today = dayKey(new Date());
+  const week = new Date(now + 7 * 864e5);
+  return EVENTS.filter(e => {
+    const start = msk(e.start);
+    if (state.range === 'today' && dayKey(start) !== today) return false;
+    if (state.range === 'week' && start > week) return false;
+    if (state.cat !== 'all' && e.category !== state.cat) return false;
+    if (state.text) {
+      const hay = [e.title, e.venue, e.address, e.categoryLabel].filter(Boolean).join(' ').toLowerCase();
+      if (!hay.includes(state.text)) return false;
+    }
+    return true;
+  });
+}
+
+function render() {
+  const items = visible();
+  const groups = new Map();
+  for (const e of items) {
+    const key = dayKey(msk(e.start));
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key).push(e);
+  }
+  document.getElementById('sub').textContent =
+    items.length + ' событий · обновлено ' + new Date(GENERATED).toLocaleString('ru-RU');
+  if (!items.length) {
+    list.innerHTML = '<div class="empty">Ничего не нашлось. Сбросьте фильтры.</div>';
+    return;
+  }
+  list.innerHTML = [...groups].map(([key, list_]) => {
+    const head = '<div class="day">' + dayLabel(msk(list_[0].start)) + '</div>';
+    return head + list_.map(e => {
+      const when = e.finish ? 'до ' + new Intl.DateTimeFormat('ru-RU', { day: 'numeric', month: 'long' }).format(msk(e.finish))
+                            : timeLabel(msk(e.start));
+      const place = [e.venue, e.address].filter(Boolean).join(', ');
+      return '<article>' +
+        '<div class="row"><h2>' + esc(e.title) + '</h2><div class="time">' + esc(when) + '</div></div>' +
+        '<div class="meta"><span class="badge">' + esc(e.categoryLabel) + '</span>' +
+        (place ? esc(place) + ' · ' : '') + esc(priceText(e)) + '</div>' +
+        '<div class="links">' +
+        (e.url ? '<a href="' + esc(e.url) + '" target="_blank" rel="noopener">Подробнее</a>' : '') +
+        (e.booking ? '<a href="' + esc(e.booking) + '" target="_blank" rel="noopener">Билеты</a>' : '') +
+        '<span class="badge">' + esc(e.source) + '</span>' +
+        '</div></article>';
+    }).join('');
+  }).join('');
+}
+
+function esc(value) {
+  return String(value ?? '').replace(/[&<>"]/g, ch => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;' }[ch]));
+}
+
+document.querySelectorAll('[data-range]').forEach(button => button.onclick = () => {
+  document.querySelectorAll('[data-range]').forEach(other => other.setAttribute('aria-pressed', 'false'));
+  button.setAttribute('aria-pressed', 'true');
+  state.range = button.dataset.range; render();
+});
+const cats = ['all', ...new Set(EVENTS.map(e => e.category))];
+const catBar = document.querySelector('[data-cat]').parentElement;
+catBar.innerHTML = '';
+for (const cat of cats) {
+  const button = document.createElement('button');
+  button.className = 'chip';
+  button.textContent = cat === 'all' ? 'Все категории' : (CAT_LABELS[cat] || cat);
+  button.setAttribute('aria-pressed', String(cat === state.cat));
+  button.onclick = () => {
+    state.cat = cat;
+    [...catBar.children].forEach(child => child.setAttribute('aria-pressed', 'false'));
+    button.setAttribute('aria-pressed', 'true');
+    render();
+  };
+  catBar.append(button);
+}
+q.oninput = () => { state.text = q.value.trim().toLowerCase(); render(); };
+render();
+</script>
+</body>
+</html>
