@@ -11,12 +11,16 @@ import * as kudago from './sources/kudago.mjs';
 import * as telegram from './sources/telegram.mjs';
 import * as vk from './sources/vk.mjs';
 import * as afisha from './sources/afisha.mjs';
+import * as artmuza from './sources/artmuza.mjs';
+import * as timepad from './sources/timepad.mjs';
 
 const SOURCES = [
     { name: 'muzcomedy', module: muzcomedy, enabled: true },
     { name: 'avrora', module: avrora, enabled: true },
     { name: 'casalatina', module: casalatina, enabled: true },
     { name: 'afisha', module: afisha, enabled: process.env.AFISHA !== 'off' },
+    { name: 'artmuza', module: artmuza, enabled: process.env.ARTMUZA !== 'off' },
+    { name: 'timepad', module: timepad, enabled: Boolean(process.env.TIMEPAD_TOKEN) },
     { name: 'kudago', module: kudago, enabled: process.env.KUDAGO !== 'off' },
     { name: 'telegram', module: telegram, enabled: process.env.TELEGRAM !== 'off' },
     { name: 'vk', module: vk, enabled: Boolean(process.env.VK_TOKEN) },
