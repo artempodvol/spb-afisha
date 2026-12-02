@@ -49,10 +49,23 @@ try {
         Sort-Object LastWriteTime -Descending | Select-Object -First 1
     if (-not $json) { throw 'Файл выпуска не найден.' }
 
+    # Фото события для шапки: первое, у которого нашлась картинка.
+    $hero = $null
+    if (-not $NoImage) {
+        try {
+            $hero = (& $node (Join-Path $PSScriptRoot 'hero.mjs') $json.FullName (Join-Path $PSScriptRoot 'out/hero.jpg') 2>$null | Select-Object -Last 1)
+            if ($hero) { $hero = $hero.Trim(); Write-Log "Фото шапки: $hero" }
+        } catch {
+            $hero = $null
+        }
+    }
+
     $image = $null
     if (-not $NoImage) {
         try {
-            $image = & (Join-Path $PSScriptRoot 'New-DigestImage.ps1') -JsonPath $json.FullName
+            $imageArgs = @{ JsonPath = $json.FullName }
+            if ($hero -and (Test-Path -LiteralPath $hero)) { $imageArgs.HeroPath = $hero }
+            $image = & (Join-Path $PSScriptRoot 'New-DigestImage.ps1') @imageArgs
             Write-Log "Картинка: $image"
         } catch {
             Write-Log "Картинку нарисовать не удалось: $($_.Exception.Message)"

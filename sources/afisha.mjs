@@ -7,6 +7,7 @@
 import { fetchText } from '../lib/http.mjs';
 import { db } from '../lib/db.mjs';
 import { oneLine } from '../lib/text.mjs';
+import { pickImage } from '../lib/candidate.mjs';
 import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 
@@ -121,6 +122,7 @@ function parse(html, url) {
         priceMax: known ? Math.round(Number.isFinite(high) && high >= low ? high : low) : null,
         free: false,
         url,
+        image: pickImage(block.image),
         summary: block.description ? oneLine(block.description).slice(0, 240) : null,
         tags: ['afisha'],
     };

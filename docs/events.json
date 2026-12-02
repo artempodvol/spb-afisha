@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-02T15:28:20.821Z",
+ "generated": "2026-12-02T15:33:11.149Z",
  "events": [
   {
    "id": "d96d8be7105b6ff7",
@@ -1074,6 +1074,380 @@
    "source": "Яндекс Афиша"
   },
   {
+   "id": "f7234a425ff2bc01",
+   "title": "Экскурсии в музее МАФ",
+   "category": "museum",
+   "categoryLabel": "Выставка",
+   "venue": "«Музея МАФ»",
+   "address": "Наб. Обводного канала, д. 118С, Vokzal 1853",
+   "start": "2026-12-02T15:30:31.536Z",
+   "finish": "2027-05-31T19:00:00.000Z",
+   "priceMin": null,
+   "priceMax": null,
+   "free": false,
+   "url": "https://kudago.com/spb/event/vyistavka-ekskursii-v-muzee-art-i-faktyi/",
+   "booking": null,
+   "source": "KudaGo",
+   "image": "https://media.kudago.com/images/event/55/7e/557e1cd9d8ea7bdcd6a7197c64af85fe.jpg"
+  },
+  {
+   "id": "08f0fc7887c9f5d7",
+   "title": "Психологические выставки в галерее «Путь»",
+   "category": "museum",
+   "categoryLabel": "Выставка",
+   "venue": "галереи «ПУТЬ»",
+   "address": "ул. Гороховая, д. 49, лит. Б",
+   "start": "2026-12-02T15:30:33.739Z",
+   "finish": "2026-12-13T18:00:00.000Z",
+   "priceMin": 1000,
+   "priceMax": 1000,
+   "free": false,
+   "url": "https://kudago.com/spb/event/psihologicheskie-vyistavki/",
+   "booking": null,
+   "source": "KudaGo",
+   "image": "https://media.kudago.com/images/event/92/4a/924a7c8d623696bb2b0f06d3da449e06.jpg"
+  },
+  {
+   "id": "1ddef51cb8567e87",
+   "title": "Новогодняя ярмарка / маркет «СВЕТСКИЙ ВИНТАЖ»",
+   "category": "museum",
+   "categoryLabel": "Выставка",
+   "venue": "фуд-пространства VOKZAL 1853",
+   "address": "наб. Обводного канала, д. 118",
+   "start": "2026-12-02T15:30:35.951Z",
+   "finish": "2026-12-13T18:00:00.000Z",
+   "priceMin": null,
+   "priceMax": null,
+   "free": false,
+   "url": "https://kudago.com/spb/event/festival-svetskij-vintazh/",
+   "booking": null,
+   "source": "KudaGo",
+   "image": "https://media.kudago.com/images/event/2f/0c/2f0c1ed6f112105bbd2b812f6529896d.jpg"
+  },
+  {
+   "id": "005fea0cf37b4640",
+   "title": "Выставка «Harley-Davidson. Дух свободы»",
+   "category": "museum",
+   "categoryLabel": "Выставка",
+   "venue": "музея современного искусства Эрарта",
+   "address": "29-я линия В. О., д. 2",
+   "start": "2026-12-02T15:30:38.157Z",
+   "finish": "2027-01-24T21:00:00.000Z",
+   "priceMin": null,
+   "priceMax": null,
+   "free": false,
+   "url": "https://kudago.com/spb/event/vyistavka-harley-davidson-duh-svobodyi/",
+   "booking": null,
+   "source": "KudaGo",
+   "image": "https://media.kudago.com/images/event/f4/0c/f40c206f4fac0337e31975b6685d71d7.jpg"
+  },
+  {
+   "id": "8d305cab03850514",
+   "title": "Иммерсивная инсталляция «Пропавшие в кинохронике»",
+   "category": "museum",
+   "categoryLabel": "Выставка",
+   "venue": "киностудии «Ленфильм»",
+   "address": "просп. Каменноостровский, д. 10",
+   "start": "2026-12-02T15:30:40.363Z",
+   "finish": "2026-12-31T21:00:00.000Z",
+   "priceMin": 550,
+   "priceMax": 550,
+   "free": false,
+   "url": "https://kudago.com/spb/event/vyistavka-propavshie-v-kinohronike/",
+   "booking": null,
+   "source": "KudaGo",
+   "image": "https://media.kudago.com/images/event/f4/c3/f4c39c85f67e8ef2a5e164c97dd74751.jpg"
+  },
+  {
+   "id": "8c527e9763ec74e6",
+   "title": "Зимний отдых на всесезонном курорте «Охта Парк»",
+   "category": "active",
+   "categoryLabel": "Активный отдых",
+   "venue": "всесезонного курорта «Охта Парк»",
+   "address": "обл. Ленинградская, р-н Всеволожский, дер. Мистолово, ул. Людмилы Кедриной",
+   "start": "2026-12-02T15:30:42.591Z",
+   "finish": "2027-02-14T21:00:00.000Z",
+   "priceMin": null,
+   "priceMax": null,
+   "free": false,
+   "url": "https://kudago.com/spb/event/prazdnik-novogodnie-prazdniki-v-ohta-parke/",
+   "booking": null,
+   "source": "KudaGo",
+   "image": "https://media.kudago.com/images/event/74/86/74867fe02e736af2547b3ce10e58850e.jpg"
+  },
+  {
+   "id": "f5c253788de78526",
+   "title": "Мотофристайл-представление «ЗБС шоу»",
+   "category": "active",
+   "categoryLabel": "Активный отдых",
+   "venue": "СКА Арены",
+   "address": "просп. Юрия Гагарина, д. 8",
+   "start": "2026-12-02T15:30:44.821Z",
+   "finish": "2027-01-09T17:00:00.000Z",
+   "priceMin": 1400,
+   "priceMax": 1400,
+   "free": false,
+   "url": "https://kudago.com/spb/event/recreation-zbs-shou/",
+   "booking": null,
+   "source": "KudaGo",
+   "image": "https://media.kudago.com/images/event/a1/92/a19274ed834ebd9fc4f1f039212ac3ed.jpg"
+  },
+  {
+   "id": "c1b65ca6d16d469a",
+   "title": "Семейное путешествие «Всей семьёй в Новый год!» в Ленинградской области",
+   "category": "active",
+   "categoryLabel": "Активный отдых",
+   "venue": "базы отдыха «Радуга»",
+   "address": "Ленинградская обл., пос. Мичуринское ул. Льва Кириллова, д. 5",
+   "start": "2026-12-02T15:30:47.005Z",
+   "finish": "2027-01-03T21:00:00.000Z",
+   "priceMin": 36400,
+   "priceMax": 36400,
+   "free": false,
+   "url": "https://kudago.com/spb/event/prazdnik-vsej-semyoj-v-novyij-god/",
+   "booking": null,
+   "source": "KudaGo",
+   "image": "https://media.kudago.com/images/event/81/2c/812c4a3d046b14d8adb0cbee85caae65.png"
+  },
+  {
+   "id": "bc2f0db3eaf2929b",
+   "title": "Рождественская ярмарка",
+   "category": "games",
+   "categoryLabel": "Игры",
+   "venue": null,
+   "address": null,
+   "start": "2026-12-02T15:30:49.235Z",
+   "finish": "2027-01-10T21:00:00.000Z",
+   "priceMin": null,
+   "priceMax": null,
+   "free": false,
+   "url": "https://kudago.com/spb/event/prazdnik-rozhdestvenskaya-yarmarka-na-manezhnoj-ploschadi/",
+   "booking": null,
+   "source": "KudaGo",
+   "image": "https://media.kudago.com/images/event/4d/30/4d30ea696ee39c6d3fd922be8d6cc018.jpg"
+  },
+  {
+   "id": "55f1b405b399d0c0",
+   "title": "Симфоническое шоу «Легендарные рок-хиты»",
+   "category": "games",
+   "categoryLabel": "Игры",
+   "venue": "клуба А2",
+   "address": "просп. Медиков, д. 3",
+   "start": "2026-12-02T15:30:51.448Z",
+   "finish": "2026-12-30T16:00:00.000Z",
+   "priceMin": 2500,
+   "priceMax": 2500,
+   "free": false,
+   "url": "https://kudago.com/spb/event/kontsert-legendarnyie-rok-hityi/",
+   "booking": null,
+   "source": "KudaGo",
+   "image": "https://media.kudago.com/images/event/07/61/0761fef75519b24b9ec2f8d7090c0097.jpg"
+  },
+  {
+   "id": "78f02c6bc5e15279",
+   "title": "Новогодняя программа «ЗИМНИЙ ШИК» от бурлеск-кабаре «Мадам Бум»",
+   "category": "games",
+   "categoryLabel": "Игры",
+   "venue": null,
+   "address": null,
+   "start": "2026-12-02T15:30:53.627Z",
+   "finish": "2026-12-30T17:30:00.000Z",
+   "priceMin": 5000,
+   "priceMax": 5000,
+   "free": false,
+   "url": "https://kudago.com/spb/event/kontsert-madam-boom/",
+   "booking": null,
+   "source": "KudaGo",
+   "image": "https://media.kudago.com/images/event/66/62/6662232c9f402af6519ad97e339c944f.png"
+  },
+  {
+   "id": "a0647aba367bc68c",
+   "title": "Экскурсии в музее МАФ",
+   "category": "museum",
+   "categoryLabel": "Выставка",
+   "venue": "«Музея МАФ»",
+   "address": "Наб. Обводного канала, д. 118С, Vokzal 1853",
+   "start": "2026-12-02T15:32:48.503Z",
+   "finish": "2027-05-31T19:00:00.000Z",
+   "priceMin": null,
+   "priceMax": null,
+   "free": false,
+   "url": "https://kudago.com/spb/event/vyistavka-ekskursii-v-muzee-art-i-faktyi/",
+   "booking": null,
+   "source": "KudaGo",
+   "image": "https://media.kudago.com/images/event/55/7e/557e1cd9d8ea7bdcd6a7197c64af85fe.jpg"
+  },
+  {
+   "id": "397ffe062dd93704",
+   "title": "Психологические выставки в галерее «Путь»",
+   "category": "museum",
+   "categoryLabel": "Выставка",
+   "venue": "галереи «ПУТЬ»",
+   "address": "ул. Гороховая, д. 49, лит. Б",
+   "start": "2026-12-02T15:32:50.710Z",
+   "finish": "2026-12-13T18:00:00.000Z",
+   "priceMin": 1000,
+   "priceMax": 1000,
+   "free": false,
+   "url": "https://kudago.com/spb/event/psihologicheskie-vyistavki/",
+   "booking": null,
+   "source": "KudaGo",
+   "image": "https://media.kudago.com/images/event/92/4a/924a7c8d623696bb2b0f06d3da449e06.jpg"
+  },
+  {
+   "id": "e75578fb89892cec",
+   "title": "Новогодняя ярмарка / маркет «СВЕТСКИЙ ВИНТАЖ»",
+   "category": "museum",
+   "categoryLabel": "Выставка",
+   "venue": "фуд-пространства VOKZAL 1853",
+   "address": "наб. Обводного канала, д. 118",
+   "start": "2026-12-02T15:32:52.911Z",
+   "finish": "2026-12-13T18:00:00.000Z",
+   "priceMin": null,
+   "priceMax": null,
+   "free": false,
+   "url": "https://kudago.com/spb/event/festival-svetskij-vintazh/",
+   "booking": null,
+   "source": "KudaGo",
+   "image": "https://media.kudago.com/images/event/2f/0c/2f0c1ed6f112105bbd2b812f6529896d.jpg"
+  },
+  {
+   "id": "8b142e734d13fb16",
+   "title": "Выставка «Harley-Davidson. Дух свободы»",
+   "category": "museum",
+   "categoryLabel": "Выставка",
+   "venue": "музея современного искусства Эрарта",
+   "address": "29-я линия В. О., д. 2",
+   "start": "2026-12-02T15:32:55.128Z",
+   "finish": "2027-01-24T21:00:00.000Z",
+   "priceMin": null,
+   "priceMax": null,
+   "free": false,
+   "url": "https://kudago.com/spb/event/vyistavka-harley-davidson-duh-svobodyi/",
+   "booking": null,
+   "source": "KudaGo",
+   "image": "https://media.kudago.com/images/event/f4/0c/f40c206f4fac0337e31975b6685d71d7.jpg"
+  },
+  {
+   "id": "f6f5cc15514c6780",
+   "title": "Иммерсивная инсталляция «Пропавшие в кинохронике»",
+   "category": "museum",
+   "categoryLabel": "Выставка",
+   "venue": "киностудии «Ленфильм»",
+   "address": "просп. Каменноостровский, д. 10",
+   "start": "2026-12-02T15:32:57.362Z",
+   "finish": "2026-12-31T21:00:00.000Z",
+   "priceMin": 550,
+   "priceMax": 550,
+   "free": false,
+   "url": "https://kudago.com/spb/event/vyistavka-propavshie-v-kinohronike/",
+   "booking": null,
+   "source": "KudaGo",
+   "image": "https://media.kudago.com/images/event/f4/c3/f4c39c85f67e8ef2a5e164c97dd74751.jpg"
+  },
+  {
+   "id": "07e6cc6e759c7208",
+   "title": "Зимний отдых на всесезонном курорте «Охта Парк»",
+   "category": "active",
+   "categoryLabel": "Активный отдых",
+   "venue": "всесезонного курорта «Охта Парк»",
+   "address": "обл. Ленинградская, р-н Всеволожский, дер. Мистолово, ул. Людмилы Кедриной",
+   "start": "2026-12-02T15:32:59.602Z",
+   "finish": "2027-02-14T21:00:00.000Z",
+   "priceMin": null,
+   "priceMax": null,
+   "free": false,
+   "url": "https://kudago.com/spb/event/prazdnik-novogodnie-prazdniki-v-ohta-parke/",
+   "booking": null,
+   "source": "KudaGo",
+   "image": "https://media.kudago.com/images/event/74/86/74867fe02e736af2547b3ce10e58850e.jpg"
+  },
+  {
+   "id": "da4a21a894256917",
+   "title": "Мотофристайл-представление «ЗБС шоу»",
+   "category": "active",
+   "categoryLabel": "Активный отдых",
+   "venue": "СКА Арены",
+   "address": "просп. Юрия Гагарина, д. 8",
+   "start": "2026-12-02T15:33:01.782Z",
+   "finish": "2027-01-09T17:00:00.000Z",
+   "priceMin": 1400,
+   "priceMax": 1400,
+   "free": false,
+   "url": "https://kudago.com/spb/event/recreation-zbs-shou/",
+   "booking": null,
+   "source": "KudaGo",
+   "image": "https://media.kudago.com/images/event/a1/92/a19274ed834ebd9fc4f1f039212ac3ed.jpg"
+  },
+  {
+   "id": "e3188e5434f0acdf",
+   "title": "Семейное путешествие «Всей семьёй в Новый год!» в Ленинградской области",
+   "category": "active",
+   "categoryLabel": "Активный отдых",
+   "venue": "базы отдыха «Радуга»",
+   "address": "Ленинградская обл., пос. Мичуринское ул. Льва Кириллова, д. 5",
+   "start": "2026-12-02T15:33:04.003Z",
+   "finish": "2027-01-03T21:00:00.000Z",
+   "priceMin": 36400,
+   "priceMax": 36400,
+   "free": false,
+   "url": "https://kudago.com/spb/event/prazdnik-vsej-semyoj-v-novyij-god/",
+   "booking": null,
+   "source": "KudaGo",
+   "image": "https://media.kudago.com/images/event/81/2c/812c4a3d046b14d8adb0cbee85caae65.png"
+  },
+  {
+   "id": "ab60752dc6a9cbb6",
+   "title": "Рождественская ярмарка",
+   "category": "games",
+   "categoryLabel": "Игры",
+   "venue": null,
+   "address": null,
+   "start": "2026-12-02T15:33:06.190Z",
+   "finish": "2027-01-10T21:00:00.000Z",
+   "priceMin": null,
+   "priceMax": null,
+   "free": false,
+   "url": "https://kudago.com/spb/event/prazdnik-rozhdestvenskaya-yarmarka-na-manezhnoj-ploschadi/",
+   "booking": null,
+   "source": "KudaGo",
+   "image": "https://media.kudago.com/images/event/4d/30/4d30ea696ee39c6d3fd922be8d6cc018.jpg"
+  },
+  {
+   "id": "a96326e44eee365e",
+   "title": "Симфоническое шоу «Легендарные рок-хиты»",
+   "category": "games",
+   "categoryLabel": "Игры",
+   "venue": "клуба А2",
+   "address": "просп. Медиков, д. 3",
+   "start": "2026-12-02T15:33:08.414Z",
+   "finish": "2026-12-30T16:00:00.000Z",
+   "priceMin": 2500,
+   "priceMax": 2500,
+   "free": false,
+   "url": "https://kudago.com/spb/event/kontsert-legendarnyie-rok-hityi/",
+   "booking": null,
+   "source": "KudaGo",
+   "image": "https://media.kudago.com/images/event/07/61/0761fef75519b24b9ec2f8d7090c0097.jpg"
+  },
+  {
+   "id": "61d7aece09689fe9",
+   "title": "Новогодняя программа «ЗИМНИЙ ШИК» от бурлеск-кабаре «Мадам Бум»",
+   "category": "games",
+   "categoryLabel": "Игры",
+   "venue": null,
+   "address": null,
+   "start": "2026-12-02T15:33:10.618Z",
+   "finish": "2026-12-30T17:30:00.000Z",
+   "priceMin": 5000,
+   "priceMax": 5000,
+   "free": false,
+   "url": "https://kudago.com/spb/event/kontsert-madam-boom/",
+   "booking": null,
+   "source": "KudaGo",
+   "image": "https://media.kudago.com/images/event/66/62/6662232c9f402af6519ad97e339c944f.png"
+  },
+  {
    "id": "cce9ed29554cc28a",
    "title": "Стендап-клуб на Грибоедова",
    "category": "concert",
@@ -1103,7 +1477,8 @@
    "free": false,
    "url": "https://muzcomedy.ru/playbill/playbill/2026/december/2/peter_the_great2/",
    "booking": "https://tickets.muzcomedy.ru/ru/performance/4059/",
-   "source": "Театр музыкальной комедии"
+   "source": "Театр музыкальной комедии",
+   "image": null
   },
   {
    "id": "22f01701ef157cc2",
@@ -1119,7 +1494,8 @@
    "free": false,
    "url": "https://burocultura.ru/cinemas/avrora",
    "booking": null,
-   "source": "Аврора"
+   "source": "Аврора",
+   "image": "https://kassa.rambler.ru/s/StaticContent/P/Aimg/2611/17/261117183037631.jpg"
   },
   {
    "id": "1445cf5494231fb9",
@@ -1218,6 +1594,23 @@
    "source": "Яндекс Афиша"
   },
   {
+   "id": "59914dd28c2633f9",
+   "title": "Элитный стендап",
+   "category": "concert",
+   "categoryLabel": "Живая музыка",
+   "venue": "Антресоль и перец",
+   "address": "ул. Марата, 1/71",
+   "start": "2026-12-02T17:30:00.000Z",
+   "finish": null,
+   "priceMin": 670,
+   "priceMax": 3000,
+   "free": false,
+   "url": "https://afisha.yandex.ru/saint-petersburg/standup/elitnyi-stand-up-spb",
+   "booking": null,
+   "source": "Яндекс Афиша",
+   "image": "https://avatars.mds.yandex.net/get-afishanew/5098259/3970c2681ab7d267b963158e3827e87e/orig"
+  },
+  {
    "id": "fce38a417b1b72b5",
    "title": "Увидеть все",
    "category": "cinema",
@@ -1231,7 +1624,8 @@
    "free": false,
    "url": "https://burocultura.ru/cinemas/avrora",
    "booking": null,
-   "source": "Аврора"
+   "source": "Аврора",
+   "image": "https://kassa.rambler.ru/s/StaticContent/P/Aimg/2610/30/261030081707258.jpg"
   },
   {
    "id": "0d315d9f40de3568",
@@ -1327,7 +1721,25 @@
    "free": false,
    "url": "https://burocultura.ru/cinemas/avrora",
    "booking": null,
-   "source": "Аврора"
+   "source": "Аврора",
+   "image": "https://cdn.burocultura.ru/movies/pletenyy-muzh-2026/poster-original-e147caaa.webp"
+  },
+  {
+   "id": "4b65e0ccde1d47c8",
+   "title": "Любимые песни нашего детства",
+   "category": "concert",
+   "categoryLabel": "Живая музыка",
+   "venue": "Теплоход «Акватория звука» (Сенатская пристань)",
+   "address": "Английская наб., 2, Сенатская пристань",
+   "start": "2026-12-03T13:00:00.000Z",
+   "finish": null,
+   "priceMin": 900,
+   "priceMax": 3000,
+   "free": false,
+   "url": "https://afisha.yandex.ru/saint-petersburg/concert/liubimye-pesni-nashego-detstva",
+   "booking": null,
+   "source": "Яндекс Афиша",
+   "image": "https://avatars.mds.yandex.net/get-afishanew/5098259/065e95a348e5805a44f080b2b037f3ac/orig"
   },
   {
    "id": "e486c0964143393c",
@@ -1343,7 +1755,8 @@
    "free": false,
    "url": "https://muzcomedy.ru/playbill/playbill/2026/december/3/peter_the_great3/",
    "booking": "https://tickets.muzcomedy.ru/ru/performance/4060/",
-   "source": "Театр музыкальной комедии"
+   "source": "Театр музыкальной комедии",
+   "image": null
   },
   {
    "id": "ce3c390d687f65b5",
@@ -1455,7 +1868,8 @@
    "free": false,
    "url": "https://muzcomedy.ru/playbill/playbill/2026/december/4/luxembourg1/",
    "booking": "https://tickets.muzcomedy.ru/ru/performance/4072/",
-   "source": "Театр музыкальной комедии"
+   "source": "Театр музыкальной комедии",
+   "image": null
   },
   {
    "id": "b6bce59be497c33b",
@@ -1471,7 +1885,8 @@
    "free": false,
    "url": "https://muzcomedy.ru/playbill/playbill/2026/december/4/obyknovennoe_chudo_teatr_na_yugozapade/",
    "booking": "https://tickets.muzcomedy.ru/ru/performance/4127/",
-   "source": "Театр музыкальной комедии"
+   "source": "Театр музыкальной комедии",
+   "image": null
   },
   {
    "id": "1ef9447fcd17b92a",
@@ -1519,7 +1934,8 @@
    "free": false,
    "url": "https://casalatindance.com/parties/milonga-salsa",
    "booking": null,
-   "source": "Casa Latina"
+   "source": "Casa Latina",
+   "image": "https://casalatindance.com/uploads/parties/nVV4gMRJ2brZ3PzWmKFYXuUMiuWyKmrxp-7cgPaQ9u2_3Z8yKedPjn3dNw9ZwGfiRp_Fkrgse7kHSYm2-RAB5Ni0.jpg"
   },
   {
    "id": "3a2a15901ce34513",
@@ -1554,6 +1970,40 @@
    "source": "Яндекс Афиша"
   },
   {
+   "id": "958d6bb372cb270d",
+   "title": "Четыре века органной музыки",
+   "category": "concert",
+   "categoryLabel": "Живая музыка",
+   "venue": "Храм Святого Станислава",
+   "address": "ул. Союза Печатников, 22",
+   "start": "2026-12-04T18:00:00.000Z",
+   "finish": null,
+   "priceMin": 1000,
+   "priceMax": 1000,
+   "free": false,
+   "url": "https://afisha.yandex.ru/saint-petersburg/concert/4-veka-organnoi-muzyki-2026-12-05",
+   "booking": null,
+   "source": "Яндекс Афиша",
+   "image": "https://avatars.mds.yandex.net/get-afishanew/14837015/bcad0563af0e28cee0f3f158dd0bd96c/orig"
+  },
+  {
+   "id": "c96a4e10254aaf09",
+   "title": "Тангомания",
+   "category": "concert",
+   "categoryLabel": "Живая музыка",
+   "venue": "Петербургские серенады. Дом Теппера (Пушкин)",
+   "address": "г. Пушкин, ул. Средняя, 4/2",
+   "start": "2026-12-04T18:00:00.000Z",
+   "finish": null,
+   "priceMin": null,
+   "priceMax": null,
+   "free": false,
+   "url": "https://afisha.yandex.ru/saint-petersburg/concert/tangomaniia-2023-11-03",
+   "booking": null,
+   "source": "Яндекс Афиша",
+   "image": "https://avatars.mds.yandex.net/get-afishanew/31447/43bfdddd836fa99b009d44ac6f2d0ec8/orig"
+  },
+  {
    "id": "057dd01844657297",
    "title": "Два капитана",
    "category": "musical",
@@ -1567,7 +2017,8 @@
    "free": false,
    "url": "https://muzcomedy.ru/playbill/playbill/2026/december/5/two_captains4/",
    "booking": "https://tickets.muzcomedy.ru/ru/performance/4069/",
-   "source": "Театр музыкальной комедии"
+   "source": "Театр музыкальной комедии",
+   "image": null
   },
   {
    "id": "e43cfcab8d26c914",
@@ -1583,7 +2034,8 @@
    "free": false,
    "url": "https://casalatindance.com/parties/salsa-swing",
    "booking": null,
-   "source": "Casa Latina"
+   "source": "Casa Latina",
+   "image": "https://casalatindance.com/uploads/contacts-video.jpg"
   },
   {
    "id": "c85899c2d1ee4af3",
@@ -1618,6 +2070,57 @@
    "source": "Яндекс Афиша"
   },
   {
+   "id": "cde6e48b98538f40",
+   "title": "Villian",
+   "category": "concert",
+   "categoryLabel": "Живая музыка",
+   "venue": "Sound",
+   "address": "В.О., Кожевенная линия, 40б, Севкабель Порт",
+   "start": "2026-12-05T18:00:00.000Z",
+   "finish": null,
+   "priceMin": 2950,
+   "priceMax": 6550,
+   "free": false,
+   "url": "https://afisha.yandex.ru/saint-petersburg/concert/villian-2026",
+   "booking": null,
+   "source": "Яндекс Афиша",
+   "image": "https://avatars.mds.yandex.net/get-afishanew/5109582/4f6d8ed84e4c2f777a0a5b2fc263984d/orig"
+  },
+  {
+   "id": "ebdd28404c650af4",
+   "title": "Icegergert",
+   "category": "concert",
+   "categoryLabel": "Живая музыка",
+   "venue": "А2",
+   "address": "просп. Медиков, 3",
+   "start": "2026-12-05T18:00:00.000Z",
+   "finish": null,
+   "priceMin": 3500,
+   "priceMax": 7000,
+   "free": false,
+   "url": "https://afisha.yandex.ru/saint-petersburg/concert/icegergert-2026-12-06",
+   "booking": null,
+   "source": "Яндекс Афиша",
+   "image": "https://avatars.mds.yandex.net/get-afishanew/5109582/dd050b603daf2c105e0832959833df2f/orig"
+  },
+  {
+   "id": "efdeaeee60c4d6b5",
+   "title": "Золотые хиты для флейты",
+   "category": "concert",
+   "categoryLabel": "Живая музыка",
+   "venue": "Творческое объединение DavMusic (Духовая академия Воронцова)",
+   "address": "Лермонтовский просп., 1/44",
+   "start": "2026-12-05T18:00:00.000Z",
+   "finish": null,
+   "priceMin": 800,
+   "priceMax": 800,
+   "free": false,
+   "url": "https://afisha.yandex.ru/saint-petersburg/concert/zolotye-khity-dlia-fleity-2026-12-06",
+   "booking": null,
+   "source": "Яндекс Афиша",
+   "image": "https://avatars.mds.yandex.net/get-afishanew/5098259/6e86ba5613743ed35d1a2d43cce358ac/orig"
+  },
+  {
    "id": "da6b57bc4486013f",
    "title": "Два капитана",
    "category": "musical",
@@ -1631,7 +2134,8 @@
    "free": false,
    "url": "https://muzcomedy.ru/playbill/playbill/2026/december/6/two_captains5/",
    "booking": "https://tickets.muzcomedy.ru/ru/performance/4071/",
-   "source": "Театр музыкальной комедии"
+   "source": "Театр музыкальной комедии",
+   "image": null
   },
   {
    "id": "44ee88e334155f2b",
@@ -1647,7 +2151,8 @@
    "free": false,
    "url": "https://muzcomedy.ru/playbill/playbill/2026/december/6/two_captains6/",
    "booking": "https://tickets.muzcomedy.ru/ru/performance/4070/",
-   "source": "Театр музыкальной комедии"
+   "source": "Театр музыкальной комедии",
+   "image": null
   },
   {
    "id": "9dba9f0978f3229d",
@@ -1663,7 +2168,8 @@
    "free": false,
    "url": "https://casalatindance.com/parties/milonga-praktika",
    "booking": null,
-   "source": "Casa Latina"
+   "source": "Casa Latina",
+   "image": "https://casalatindance.com/uploads/parties/milonga_praktika.jpg"
   },
   {
    "id": "cf45d6f88f75f495",
@@ -1679,7 +2185,8 @@
    "free": false,
    "url": "https://casalatindance.com/parties/friendly-party",
    "booking": null,
-   "source": "Casa Latina"
+   "source": "Casa Latina",
+   "image": "https://casalatindance.com/uploads/FriendlyParty/eo285inbj5RQNR4i9Hfxn-cOWg-wo0LOeii8hVdjln5p4hJTmgog1Nfx8AldpDP_voKBGD3op8tN5HKal71OnUnZ.jpg"
   },
   {
    "id": "e6acbc430d6d8f40",
@@ -1711,7 +2218,8 @@
    "free": false,
    "url": "https://muzcomedy.ru/playbill/playbill/2026/december/8/princessa_cirka1/",
    "booking": "https://tickets.muzcomedy.ru/ru/performance/4063/",
-   "source": "Театр музыкальной комедии"
+   "source": "Театр музыкальной комедии",
+   "image": null
   },
   {
    "id": "3e888de4e67c509b",
@@ -1743,7 +2251,8 @@
    "free": false,
    "url": "https://muzcomedy.ru/playbill/playbill/2026/december/9/the_bat1/",
    "booking": "https://tickets.muzcomedy.ru/ru/performance/4073/",
-   "source": "Театр музыкальной комедии"
+   "source": "Театр музыкальной комедии",
+   "image": null
   },
   {
    "id": "a025e37f3330ecec",
@@ -1762,6 +2271,40 @@
    "source": "Яндекс Афиша"
   },
   {
+   "id": "1f564b375a926899",
+   "title": "Магия свечей. Трибьют Adele",
+   "category": "concert",
+   "categoryLabel": "Живая музыка",
+   "venue": "Оранжерея Таврического сада",
+   "address": "ул. Потемкинская, 2г (вход с ул. Шпалерная, 43)",
+   "start": "2026-12-09T18:00:00.000Z",
+   "finish": null,
+   "priceMin": 1500,
+   "priceMax": 4900,
+   "free": false,
+   "url": "https://afisha.yandex.ru/saint-petersburg/concert/magiia-svechei-adele-tribute-oranzhereia",
+   "booking": null,
+   "source": "Яндекс Афиша",
+   "image": "https://avatars.mds.yandex.net/get-afishanew/4487581/4a33990afb8df14910f075f692feb234/orig"
+  },
+  {
+   "id": "7f3dd9220d89ef7c",
+   "title": "Утро",
+   "category": "concert",
+   "categoryLabel": "Живая музыка",
+   "venue": "Ласточка",
+   "address": "Транспортный пер., 10л",
+   "start": "2026-12-10T18:00:00.000Z",
+   "finish": null,
+   "priceMin": 2000,
+   "priceMax": 4000,
+   "free": false,
+   "url": "https://afisha.yandex.ru/saint-petersburg/concert/utro-2026",
+   "booking": null,
+   "source": "Яндекс Афиша",
+   "image": "https://avatars.mds.yandex.net/get-afishanew/5109582/d6a56cebaebec29a03445057cb57ca27/orig"
+  },
+  {
    "id": "565c3611ad7379ef",
    "title": "Кабаре для гурманов",
    "category": "musical",
@@ -1775,7 +2318,42 @@
    "free": false,
    "url": "https://muzcomedy.ru/playbill/playbill/2026/december/11/kabare1/",
    "booking": "https://tickets.muzcomedy.ru/ru/performance/4052/",
-   "source": "Театр музыкальной комедии"
+   "source": "Театр музыкальной комедии",
+   "image": null
+  },
+  {
+   "id": "4efe9c28468aaed3",
+   "title": "Atomic Cellos. Мировые рок-хиты на виолончелях при свечах в оранжерее",
+   "category": "concert",
+   "categoryLabel": "Живая музыка",
+   "venue": "Оранжерея Таврического сада",
+   "address": "ул. Потемкинская, 2г (вход с ул. Шпалерная, 43)",
+   "start": "2026-12-11T16:00:00.000Z",
+   "finish": null,
+   "priceMin": 2500,
+   "priceMax": 2500,
+   "free": false,
+   "url": "https://afisha.yandex.ru/saint-petersburg/concert/atomic-cellos-mirovye-rok-khity-na-violoncheliakh-pri-svechakh-v-oranzheree",
+   "booking": null,
+   "source": "Яндекс Афиша",
+   "image": "https://avatars.mds.yandex.net/get-afishanew/18327892/0b8ff2e0dd4564b79c1e99a395a432a0/orig"
+  },
+  {
+   "id": "6da0bf6f64e2155c",
+   "title": "Валерия Белова: соул и вечные хиты",
+   "category": "concert",
+   "categoryLabel": "Живая музыка",
+   "venue": "Michèle",
+   "address": "ул. Малая Морская, 24",
+   "start": "2026-12-11T18:00:00.000Z",
+   "finish": null,
+   "priceMin": 3000,
+   "priceMax": 3500,
+   "free": false,
+   "url": "https://afisha.yandex.ru/saint-petersburg/concert/valeriia-belova-soul-i-vechnye-khity",
+   "booking": null,
+   "source": "Яндекс Афиша",
+   "image": "https://avatars.mds.yandex.net/get-afishanew/5109582/252817236ba7b536527b94ef2d752dc7/orig"
   },
   {
    "id": "fd0cc55a3cf1a30c",
@@ -1807,7 +2385,42 @@
    "free": false,
    "url": "https://muzcomedy.ru/playbill/playbill/2026/december/12/summer_of_love1/",
    "booking": "https://tickets.muzcomedy.ru/ru/performance/4053/",
-   "source": "Театр музыкальной комедии"
+   "source": "Театр музыкальной комедии",
+   "image": null
+  },
+  {
+   "id": "597fbcc0afed3f0c",
+   "title": "Первый приём психолога",
+   "category": "concert",
+   "categoryLabel": "Живая музыка",
+   "venue": "Стендап-клуб на Грибоедова",
+   "address": "наб. канала Грибоедова, 38",
+   "start": "2026-12-12T18:00:00.000Z",
+   "finish": null,
+   "priceMin": 550,
+   "priceMax": 950,
+   "free": false,
+   "url": "https://afisha.yandex.ru/saint-petersburg/standup/pervyi-priiom",
+   "booking": null,
+   "source": "Яндекс Афиша",
+   "image": "https://avatars.mds.yandex.net/get-afishanew/4768735/30892c712abc95077564e7c946284cd9/orig"
+  },
+  {
+   "id": "8fe67fa26affb612",
+   "title": "Petite Météorite",
+   "category": "concert",
+   "categoryLabel": "Живая музыка",
+   "venue": "Мачты",
+   "address": "В.О., Кожевенная линия, 34а",
+   "start": "2026-12-12T18:00:00.000Z",
+   "finish": null,
+   "priceMin": 1000,
+   "priceMax": 6000,
+   "free": false,
+   "url": "https://afisha.yandex.ru/saint-petersburg/concert/petite-meteorite-2026-12",
+   "booking": null,
+   "source": "Яндекс Афиша",
+   "image": "https://avatars.mds.yandex.net/get-afishanew/4395007/3adab0d954e1dbdc0bae84e482c05c58/orig"
   },
   {
    "id": "703955ad2fd8d56b",
@@ -1839,7 +2452,25 @@
    "free": false,
    "url": "https://muzcomedy.ru/playbill/playbill/2026/december/13/baroness_lili1/",
    "booking": "https://tickets.muzcomedy.ru/ru/performance/4054/",
-   "source": "Театр музыкальной комедии"
+   "source": "Театр музыкальной комедии",
+   "image": null
+  },
+  {
+   "id": "03509dc5c758c4b7",
+   "title": "Магия свечей. Трибьют Уитни Хьюстон",
+   "category": "concert",
+   "categoryLabel": "Живая музыка",
+   "venue": "Дом архитектора",
+   "address": "ул. Большая Морская, 52",
+   "start": "2026-12-14T18:00:00.000Z",
+   "finish": null,
+   "priceMin": 2900,
+   "priceMax": 5900,
+   "free": false,
+   "url": "https://afisha.yandex.ru/saint-petersburg/concert/magiia-svechei-whitney-houston-tribute-dom-arkhitektora",
+   "booking": null,
+   "source": "Яндекс Афиша",
+   "image": "https://avatars.mds.yandex.net/get-afishanew/4768735/eb3ef17381338008dbffc33f1c430169/orig"
   },
   {
    "id": "6d0d4dadf32346ec",
@@ -1887,7 +2518,8 @@
    "free": false,
    "url": "https://muzcomedy.ru/playbill/playbill/2026/december/18/myunhgauzen_russkaya_igra/",
    "booking": "https://tickets.muzcomedy.ru/ru/performance/4077/",
-   "source": "Театр музыкальной комедии"
+   "source": "Театр музыкальной комедии",
+   "image": null
   },
   {
    "id": "76bd5e5c9c86bf00",
@@ -1922,6 +2554,23 @@
    "source": "Яндекс Афиша"
   },
   {
+   "id": "47356e26df97e108",
+   "title": "Музыкальные путешествия во времени",
+   "category": "concert",
+   "categoryLabel": "Живая музыка",
+   "venue": "Петрикирхе",
+   "address": "Невский просп., 22–24",
+   "start": "2026-12-18T18:00:00.000Z",
+   "finish": null,
+   "priceMin": 700,
+   "priceMax": 1500,
+   "free": false,
+   "url": "https://afisha.yandex.ru/saint-petersburg/concert/muzykalnye-puteshestviia-vo-vremeni",
+   "booking": null,
+   "source": "Яндекс Афиша",
+   "image": "https://avatars.mds.yandex.net/get-afishanew/4487581/d674e7737d6ed1efc280d42c9d72bbe7/orig"
+  },
+  {
    "id": "bad3e206b9d15368",
    "title": "Мюнхгаузен. Русская игра",
    "category": "musical",
@@ -1935,7 +2584,8 @@
    "free": false,
    "url": "https://muzcomedy.ru/playbill/playbill/2026/december/19/myunhgauzen_russkaya_igra1/",
    "booking": "https://tickets.muzcomedy.ru/ru/performance/4080/",
-   "source": "Театр музыкальной комедии"
+   "source": "Театр музыкальной комедии",
+   "image": null
   },
   {
    "id": "3885b3f22f5eff20",
@@ -1951,7 +2601,8 @@
    "free": false,
    "url": "https://muzcomedy.ru/playbill/playbill/2026/december/19/myunhgauzen_russkaya_igra2/",
    "booking": "https://tickets.muzcomedy.ru/ru/performance/4078/",
-   "source": "Театр музыкальной комедии"
+   "source": "Театр музыкальной комедии",
+   "image": null
   },
   {
    "id": "5ffe5a98b5f7b0ce",
@@ -1983,7 +2634,8 @@
    "free": false,
    "url": "https://muzcomedy.ru/playbill/playbill/2026/december/20/myunhgauzen_russkaya_igra3/",
    "booking": "https://tickets.muzcomedy.ru/ru/performance/4081/",
-   "source": "Театр музыкальной комедии"
+   "source": "Театр музыкальной комедии",
+   "image": null
   },
   {
    "id": "dce1d5bc082dc9cc",
@@ -1999,7 +2651,8 @@
    "free": false,
    "url": "https://muzcomedy.ru/playbill/playbill/2026/december/20/myunhgauzen_russkaya_igra4/",
    "booking": "https://tickets.muzcomedy.ru/ru/performance/4079/",
-   "source": "Театр музыкальной комедии"
+   "source": "Театр музыкальной комедии",
+   "image": null
   },
   {
    "id": "8b72ef3183f0e16b",
@@ -2031,7 +2684,25 @@
    "free": false,
    "url": "https://muzcomedy.ru/playbill/playbill/2026/december/22/kapitanskaya_dochka5/",
    "booking": "https://tickets.muzcomedy.ru/ru/performance/4061/",
-   "source": "Театр музыкальной комедии"
+   "source": "Театр музыкальной комедии",
+   "image": null
+  },
+  {
+   "id": "ff5c016813d0acf5",
+   "title": "Морозко",
+   "category": "musical",
+   "categoryLabel": "Мюзикл",
+   "venue": "Концертный зал у Финляндского",
+   "address": "Арсенальная наб., 13/1",
+   "start": "2026-12-22T18:00:00.000Z",
+   "finish": null,
+   "priceMin": 500,
+   "priceMax": 2000,
+   "free": false,
+   "url": "https://afisha.yandex.ru/saint-petersburg/musical/morozko-kokin",
+   "booking": null,
+   "source": "Яндекс Афиша",
+   "image": "https://avatars.mds.yandex.net/get-afishanew/4395007/48f0632baa2a5220d84d61321daa8b9d/orig"
   },
   {
    "id": "dbbaf31c99e4435a",
@@ -2047,7 +2718,8 @@
    "free": false,
    "url": "https://muzcomedy.ru/playbill/playbill/2026/december/23/kapitanskaya_dochka6/",
    "booking": "https://tickets.muzcomedy.ru/ru/performance/4062/",
-   "source": "Театр музыкальной комедии"
+   "source": "Театр музыкальной комедии",
+   "image": null
   },
   {
    "id": "2a1c7dcc37e458a4",
@@ -2063,7 +2735,8 @@
    "free": false,
    "url": "https://muzcomedy.ru/playbill/playbill/2026/december/24/the_csardas_princess1/",
    "booking": "https://tickets.muzcomedy.ru/ru/performance/4075/",
-   "source": "Театр музыкальной комедии"
+   "source": "Театр музыкальной комедии",
+   "image": null
   },
   {
    "id": "c80d04bf17596c8d",
@@ -2079,7 +2752,8 @@
    "free": false,
    "url": "https://muzcomedy.ru/playbill/playbill/2026/december/25/hozyajka_mednoj_gory1/",
    "booking": "https://tickets.muzcomedy.ru/ru/performance/4064/",
-   "source": "Театр музыкальной комедии"
+   "source": "Театр музыкальной комедии",
+   "image": null
   },
   {
    "id": "1ceb3d4b2ae1b120",
@@ -2098,6 +2772,23 @@
    "source": "Яндекс Афиша"
   },
   {
+   "id": "203c936cbb924e26",
+   "title": "Щелкунчик. Сказка с песочной анимацией и музыкой Чайковского",
+   "category": "concert",
+   "categoryLabel": "Живая музыка",
+   "venue": "Музей-квартира Пушкина",
+   "address": "наб. реки Мойки, 12",
+   "start": "2026-12-25T21:00:00.000Z",
+   "finish": null,
+   "priceMin": 2200,
+   "priceMax": 2500,
+   "free": false,
+   "url": "https://afisha.yandex.ru/saint-petersburg/concert/shchelkunchik-skazka-s-pesochnoi-animatsiei-i-muzykoi-chaikovskogo",
+   "booking": null,
+   "source": "Яндекс Афиша",
+   "image": "https://avatars.mds.yandex.net/get-afishanew/18327892/1181f995584d5b3bb5cbb07ba1414812/orig"
+  },
+  {
    "id": "3861575743919e3e",
    "title": "Хозяйка Медной горы",
    "category": "musical",
@@ -2111,7 +2802,8 @@
    "free": false,
    "url": "https://muzcomedy.ru/playbill/playbill/2026/december/26/hozyajka_mednoj_gory2/",
    "booking": "https://tickets.muzcomedy.ru/ru/performance/4067/",
-   "source": "Театр музыкальной комедии"
+   "source": "Театр музыкальной комедии",
+   "image": null
   },
   {
    "id": "9942a7e407da0092",
@@ -2127,7 +2819,8 @@
    "free": false,
    "url": "https://muzcomedy.ru/playbill/playbill/2026/december/26/hozyajka_mednoj_gory3/",
    "booking": "https://tickets.muzcomedy.ru/ru/performance/4065/",
-   "source": "Театр музыкальной комедии"
+   "source": "Театр музыкальной комедии",
+   "image": null
   },
   {
    "id": "eef585f802e34351",
@@ -2146,6 +2839,40 @@
    "source": "Яндекс Афиша"
   },
   {
+   "id": "1b06c690ee41a887",
+   "title": "Рождественский орган. Тихая ночь",
+   "category": "concert",
+   "categoryLabel": "Живая музыка",
+   "venue": "Мальтийская капелла",
+   "address": "ул. Садовая, 26д",
+   "start": "2026-12-26T21:00:00.000Z",
+   "finish": null,
+   "priceMin": 1500,
+   "priceMax": 1500,
+   "free": false,
+   "url": "https://afisha.yandex.ru/saint-petersburg/concert/rozhdestvenskii-organ-tikhaia-noch",
+   "booking": null,
+   "source": "Яндекс Афиша",
+   "image": "https://avatars.mds.yandex.net/get-afishanew/5109582/2448c872b1a1872d0c9226218dbd9f39/orig"
+  },
+  {
+   "id": "7ac844561ded8a81",
+   "title": "Мировые кинохиты на рояле в стиле джаз. Концерт новогодних миниатюр",
+   "category": "concert",
+   "categoryLabel": "Живая музыка",
+   "venue": "Музей ностальгии",
+   "address": "Невский просп., 88, 1 этаж, пом. 12-Н (через 2 арки 2 раза налево)",
+   "start": "2026-12-26T21:00:00.000Z",
+   "finish": null,
+   "priceMin": 2990,
+   "priceMax": 2990,
+   "free": false,
+   "url": "https://afisha.yandex.ru/saint-petersburg/concert/mirovye-kinokhity-na-roiale-v-stile-dzhaz-kontsert-novogodnikh-miniatiur",
+   "booking": null,
+   "source": "Яндекс Афиша",
+   "image": "https://avatars.mds.yandex.net/get-afishanew/4768735/891a9775ad69d62e8d05154e29afc1f3/orig"
+  },
+  {
    "id": "ecac0da2e2847518",
    "title": "Хозяйка Медной горы",
    "category": "musical",
@@ -2159,7 +2886,8 @@
    "free": false,
    "url": "https://muzcomedy.ru/playbill/playbill/2026/december/27/hozyajka_mednoj_gory4/",
    "booking": "https://tickets.muzcomedy.ru/ru/performance/4068/",
-   "source": "Театр музыкальной комедии"
+   "source": "Театр музыкальной комедии",
+   "image": null
   },
   {
    "id": "54144b6239d3085b",
@@ -2175,7 +2903,8 @@
    "free": false,
    "url": "https://muzcomedy.ru/playbill/playbill/2026/december/27/hozyajka_mednoj_gory5/",
    "booking": "https://tickets.muzcomedy.ru/ru/performance/4066/",
-   "source": "Театр музыкальной комедии"
+   "source": "Театр музыкальной комедии",
+   "image": null
   },
   {
    "id": "7f98db382e51c5e6",
@@ -2191,7 +2920,8 @@
    "free": false,
    "url": "https://muzcomedy.ru/playbill/playbill/2026/december/29/stojkij_olovyannyj_soldatik1/",
    "booking": "https://tickets.muzcomedy.ru/ru/performance/4055/",
-   "source": "Театр музыкальной комедии"
+   "source": "Театр музыкальной комедии",
+   "image": null
   },
   {
    "id": "74932e07ca73cbbb",
@@ -2207,7 +2937,8 @@
    "free": false,
    "url": "https://muzcomedy.ru/playbill/playbill/2026/december/29/marica1/",
    "booking": "https://tickets.muzcomedy.ru/ru/performance/4076/",
-   "source": "Театр музыкальной комедии"
+   "source": "Театр музыкальной комедии",
+   "image": null
   },
   {
    "id": "3dfd99549674726b",
@@ -2223,7 +2954,8 @@
    "free": false,
    "url": "https://muzcomedy.ru/playbill/playbill/2026/december/30/stojkij_olovyannyj_soldatik2/",
    "booking": "https://tickets.muzcomedy.ru/ru/performance/4057/",
-   "source": "Театр музыкальной комедии"
+   "source": "Театр музыкальной комедии",
+   "image": null
   },
   {
    "id": "e3dfe39324784d0e",
@@ -2239,7 +2971,8 @@
    "free": false,
    "url": "https://muzcomedy.ru/playbill/playbill/2026/december/30/stojkij_olovyannyj_soldatik1/",
    "booking": "https://tickets.muzcomedy.ru/ru/performance/4056/",
-   "source": "Театр музыкальной комедии"
+   "source": "Театр музыкальной комедии",
+   "image": null
   },
   {
    "id": "3407db0455379152",
@@ -2255,7 +2988,8 @@
    "free": false,
    "url": "https://muzcomedy.ru/playbill/playbill/2026/december/30/the_bat2/",
    "booking": "https://tickets.muzcomedy.ru/ru/performance/4074/",
-   "source": "Театр музыкальной комедии"
+   "source": "Театр музыкальной комедии",
+   "image": null
   },
   {
    "id": "273337f99b1c74ba",
@@ -2306,6 +3040,74 @@
    "source": "Яндекс Афиша"
   },
   {
+   "id": "741acb820a5ee7e2",
+   "title": "Зенит. Абонемент «Дисторшн»",
+   "category": "active",
+   "categoryLabel": "Активный отдых",
+   "venue": "КСК «Арена»",
+   "address": "Футбольная аллея, 8",
+   "start": "2026-12-30T21:00:00.000Z",
+   "finish": null,
+   "priceMin": 1400,
+   "priceMax": 23200,
+   "free": false,
+   "url": "https://afisha.yandex.ru/saint-petersburg/sport/zenit-abonement-distorshn",
+   "booking": null,
+   "source": "Яндекс Афиша",
+   "image": "https://avatars.mds.yandex.net/get-afishanew/5109582/2ee364376c3a8615330dc909172812a7/orig"
+  },
+  {
+   "id": "cbd4008025687be0",
+   "title": "От Битлз до Стинга. Новогодний концерт при свечах во дворце",
+   "category": "concert",
+   "categoryLabel": "Живая музыка",
+   "venue": "Дворец Кваренги (ex. Freedom)",
+   "address": "ул. Казанская, 7",
+   "start": "2026-12-30T21:00:00.000Z",
+   "finish": null,
+   "priceMin": 5000,
+   "priceMax": 5000,
+   "free": false,
+   "url": "https://afisha.yandex.ru/saint-petersburg/concert/ot-bitlz-do-stinga-novogodnii-kontsert-pri-svechakh-vo-dvortse",
+   "booking": null,
+   "source": "Яндекс Афиша",
+   "image": "https://avatars.mds.yandex.net/get-afishanew/4487581/fbe187bee94b86a23d971209da24a78f/orig"
+  },
+  {
+   "id": "a61ece5a9ed8fe24",
+   "title": "Новый год от Нью-Йорка до Парижа",
+   "category": "concert",
+   "categoryLabel": "Живая музыка",
+   "venue": "Шведская церковь Святой Екатерины",
+   "address": "ул. Малая Конюшенная, 1–3б",
+   "start": "2026-12-30T21:00:00.000Z",
+   "finish": null,
+   "priceMin": 1600,
+   "priceMax": 1600,
+   "free": false,
+   "url": "https://afisha.yandex.ru/saint-petersburg/concert/novyi-god-ot-niu-iorka-do-parizha",
+   "booking": null,
+   "source": "Яндекс Афиша",
+   "image": "https://avatars.mds.yandex.net/get-afishanew/5109582/49286cc39b86d38284218e444f2478e3/orig"
+  },
+  {
+   "id": "3c58b7a944184cc1",
+   "title": "Оперетта-гала. Новогодний концерт",
+   "category": "concert",
+   "categoryLabel": "Живая музыка",
+   "venue": "Дом журналиста (Дом Сухозанета)",
+   "address": "Невский просп., 70",
+   "start": "2026-12-30T21:00:00.000Z",
+   "finish": null,
+   "priceMin": 1500,
+   "priceMax": 5000,
+   "free": false,
+   "url": "https://afisha.yandex.ru/saint-petersburg/concert/operetta-gala-novogodnii-kontsert",
+   "booking": null,
+   "source": "Яндекс Афиша",
+   "image": "https://avatars.mds.yandex.net/get-afishanew/5098259/3aad7917eb14e038fac01955fa00ec68/orig"
+  },
+  {
    "id": "546d8deb1a221c0e",
    "title": "Магия новогодней ночи",
    "category": "musical",
@@ -2319,7 +3121,8 @@
    "free": false,
    "url": "https://muzcomedy.ru/playbill/playbill/2026/december/31/magiya_novogodnej_nochi/",
    "booking": "https://tickets.muzcomedy.ru/ru/performance/4082/",
-   "source": "Театр музыкальной комедии"
+   "source": "Театр музыкальной комедии",
+   "image": null
   },
   {
    "id": "e612055f65f0b716",
@@ -2335,7 +3138,8 @@
    "free": false,
    "url": "https://muzcomedy.ru/playbill/playbill/2026/december/31/magiya_novogodnej_nochi1/",
    "booking": "https://tickets.muzcomedy.ru/ru/performance/4083/",
-   "source": "Театр музыкальной комедии"
+   "source": "Театр музыкальной комедии",
+   "image": null
   },
   {
    "id": "c7ae2944409751d1",
@@ -2351,7 +3155,8 @@
    "free": false,
    "url": "https://muzcomedy.ru/playbill/playbill/2026/december/31/magiya_novogodnej_nochi2/",
    "booking": "https://tickets.muzcomedy.ru/ru/performance/4084/",
-   "source": "Театр музыкальной комедии"
+   "source": "Театр музыкальной комедии",
+   "image": null
   }
  ]
 }

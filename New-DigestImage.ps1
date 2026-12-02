@@ -6,7 +6,9 @@
 [CmdletBinding()]
 param(
     [Parameter(Mandatory)][string] $JsonPath,
-    [string] $OutPath
+    [string] $OutPath,
+    # Фото события, которое ставим шапкой выпуска.
+    [string] $HeroPath
 )
 
 $ErrorActionPreference = 'Stop'
@@ -27,7 +29,9 @@ $months = 'января','февраля','марта','апреля','мая','
 $width = 1080
 $margin = 64
 $rowHeight = 164
-$headerHeight = 372
+$hasHero = $HeroPath -and (Test-Path -LiteralPath $HeroPath)
+$heroHeight = if ($hasHero) { 760 } else { 0 }
+$headerHeight = if ($hasHero) { $heroHeight } else { 372 }
 $footerHeight = 120
 $height = $headerHeight + $items.Count * ($rowHeight + 18) + $footerHeight
 if (-not $OutPath) { $OutPath = [IO.Path]::ChangeExtension($JsonPath, '.png') }
@@ -94,10 +98,41 @@ function Split-Title([string] $text, $font, [single] $maxWidth, [int] $maxLines)
 $today = Get-Date
 $dateText = ('{0}, {1} {2}' -f $weekdays[$today.ToString('ddd', [cultureinfo]::GetCultureInfo('en-US'))], $today.Day, $months[$today.Month - 1])
 
-$graphics.DrawString('САНКТ-ПЕТЕРБУРГ  /  ' + $dateText.ToUpper(), $fontKicker, $brushMuted, $margin, 56)
-$graphics.DrawString('Что поделать', $fontTitle, $brushPaper, ($margin - 6), 108)
-$graphics.DrawString('на этой неделе', $fontTitle, $brushPaper, ($margin - 6), 200)
-$graphics.DrawString('Выпуск для двоих · ' + $items.Count + ' планов', $fontSubtitle, $brushMuted, $margin, 320)
+$titleTop = 108
+if ($hasHero) {
+    $photo = [System.Drawing.Image]::FromFile((Resolve-Path -LiteralPath $HeroPath))
+    try {
+        $scale = [Math]::Max($width / $photo.Width, $heroHeight / $photo.Height)
+        $drawWidth = [int]($photo.Width * $scale)
+        $drawHeight = [int]($photo.Height * $scale)
+        $graphics.DrawImage($photo, [int](($width - $drawWidth) / 2), [int](($heroHeight - $drawHeight) / 2), $drawWidth, $drawHeight)
+    } finally {
+        $photo.Dispose()
+    }
+    # Затемняем низ фото, чтобы текст читался на любой картинке.
+    $overlay = [System.Drawing.Rectangle]::new(0, 0, $width, $heroHeight)
+    $gradient = [System.Drawing.Drawing2D.LinearGradientBrush]::new(
+        $overlay,
+        [System.Drawing.Color]::FromArgb(30, $background),
+        [System.Drawing.Color]::FromArgb(248, $background),
+        [System.Drawing.Drawing2D.LinearGradientMode]::Vertical)
+    $graphics.FillRectangle($gradient, $overlay)
+    $gradient.Dispose()
+    $topBand = [System.Drawing.Rectangle]::new(0, 0, $width, 220)
+    $topGradient = [System.Drawing.Drawing2D.LinearGradientBrush]::new(
+        $topBand,
+        [System.Drawing.Color]::FromArgb(210, $background),
+        [System.Drawing.Color]::FromArgb(0, $background),
+        [System.Drawing.Drawing2D.LinearGradientMode]::Vertical)
+    $graphics.FillRectangle($topGradient, $topBand)
+    $topGradient.Dispose()
+    $titleTop = 400
+}
+
+$graphics.DrawString('САНКТ-ПЕТЕРБУРГ  /  ' + $dateText.ToUpper(), $fontKicker, $brushPaper, $margin, 56)
+$graphics.DrawString('Что поделать', $fontTitle, $brushPaper, ($margin - 6), $titleTop)
+$graphics.DrawString('на этой неделе', $fontTitle, $brushPaper, ($margin - 6), ($titleTop + 92))
+$graphics.DrawString('Выпуск для двоих · ' + $items.Count + ' планов', $fontSubtitle, $brushPaper, $margin, ($titleTop + 212))
 
 $y = $headerHeight
 foreach ($item in $items) {

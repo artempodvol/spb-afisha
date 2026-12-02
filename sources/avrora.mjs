@@ -2,6 +2,7 @@
 // с точным сеансом и ценой.
 import { fetchText } from '../lib/http.mjs';
 import { oneLine } from '../lib/text.mjs';
+import { pickImage } from '../lib/candidate.mjs';
 
 const SOURCE = 'Аврора';
 
@@ -27,6 +28,7 @@ export async function collect() {
                 priceMax: price,
                 free: price === 0,
                 url: 'https://burocultura.ru/cinemas/avrora',
+                image: pickImage(node.image),
                 summary: node.description ? oneLine(node.description).slice(0, 200) : null,
             });
         }

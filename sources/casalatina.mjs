@@ -34,6 +34,7 @@ export async function collect() {
             priceMax: price ? Number(price[1]) : null,
             free: false,
             url,
+            image: page.match(/<meta[^>]+property="og:image"[^>]+content="([^"]+)"/i)?.[1] || null,
             summary: `Вечеринка до ${time[2]}`,
             tags: ['социальные танцы'],
         };

@@ -6,6 +6,7 @@
 // где честно работает «идёт до <даты>»: выставки, инсталляции, игры, активный отдых.
 import { fetchText } from '../lib/http.mjs';
 import { oneLine } from '../lib/text.mjs';
+import { pickImage } from '../lib/candidate.mjs';
 
 const SECTIONS = [
     { path: 'events/exhibition', category: 'museum' },
@@ -76,6 +77,7 @@ function parseEvent(html, url, category) {
         priceMax: priceKnown ? Math.round(price) : null,
         free: priceKnown && price === 0,
         url,
+        image: pickImage(node.image),
         summary: node.description ? oneLine(node.description).slice(0, 240) : null,
         tags: ['идёт до ' + new Intl.DateTimeFormat('ru-RU', { day: 'numeric', month: 'long' }).format(finish)],
     };

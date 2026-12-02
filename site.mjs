@@ -26,6 +26,7 @@ const fresh = rows.map(row => ({
     url: row.url,
     booking: row.booking,
     source: row.source,
+    image: row.image,
 }));
 
 // Если сбор в этот раз ничего не дал (чужая сеть, блокировка площадки),
@@ -89,6 +90,7 @@ function page(items) {
   h2 { margin:0; font-size:19px; line-height:1.3; }
   .time { color:var(--ink); font-variant-numeric:tabular-nums; font-size:16px; white-space:nowrap; }
   .meta { color:var(--muted); font-size:14px; margin-top:6px; }
+  .thumb { float:right; width:96px; height:96px; object-fit:cover; border-radius:10px; margin:0 0 8px 12px; }
   .badge { display:inline-block; font-size:12px; padding:3px 9px; border-radius:999px;
            border:1px solid #2b3a45; color:var(--muted); margin-right:6px; }
   .links { margin-top:10px; display:flex; gap:14px; flex-wrap:wrap; }
@@ -176,7 +178,10 @@ function render() {
       const when = e.finish ? 'до ' + new Intl.DateTimeFormat('ru-RU', { day: 'numeric', month: 'long' }).format(msk(e.finish))
                             : timeLabel(msk(e.start));
       const place = [e.venue, e.address].filter(Boolean).join(', ');
-      return '<article>' +
+      const thumb = e.image
+        ? '<img class="thumb" src="' + esc(e.image) + '" alt="" loading="lazy" referrerpolicy="no-referrer">'
+        : '';
+      return '<article>' + thumb +
         '<div class="row"><h2>' + esc(e.title) + '</h2><div class="time">' + esc(when) + '</div></div>' +
         '<div class="meta"><span class="badge">' + esc(e.categoryLabel) + '</span>' +
         (place ? esc(place) + ' · ' : '') + esc(priceText(e)) + '</div>' +

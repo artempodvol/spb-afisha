@@ -23,6 +23,14 @@ const events = rows.map(row => ({
 const recent = shownRecently(Number(process.env.DIGEST_MEMORY_DAYS || 3));
 const selected = select(events, { limit: Number(process.env.DIGEST_LIMIT || 6), now, recent });
 
+// У части источников картинки нет в разметке — добираем og:image со страницы.
+const { ogImage } = await import('./lib/photo.mjs');
+const { setEventImage } = await import('./lib/db.mjs');
+for (const event of selected.filter(item => !item.image)) {
+    const image = await ogImage(event.url);
+    if (image) { event.image = image; setEventImage(event.id, image); }
+}
+
 if (!selected.length) {
     console.error('Нет подходящих событий. Сначала: node collect.mjs');
     process.exit(2);
