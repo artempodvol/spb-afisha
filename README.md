@@ -34,8 +34,17 @@ pwsh -File run-daily.ps1 -Publish   # весь цикл с публикацие�
 | `sources/casalatina.mjs` | вечеринки Casa Latina |
 | `sources/kudago.mjs` | выставки, игры, активный отдых (только «идёт до») |
 | `sources/telegram.mjs` | посты каналов через RSS-мост (см. ограничения в WORKLOG) |
+| `sources/vk.mjs` | стены сообществ и поиск по постам с гео (нужен `VK_TOKEN`) |
 
 Добавить площадку = добавить один файл в `sources/` и строку в `collect.mjs`.
+
+## Поиск и соцсети
+
+- `search.mjs` — единый поиск: Yandex Search API v2 → SerpAPI → DuckDuckGo.
+  Проверка окружения: `node search.mjs --check`.
+- `telegram-monitor.py` — выгрузка постов из личной папки Telegram («Афиша»)
+  пользовательской MTProto-сессией; папки ботам недоступны.
+- Подробный разбор доступности и цен — в [API-RESEARCH.md](API-RESEARCH.md).
 
 ## GitHub Pages
 

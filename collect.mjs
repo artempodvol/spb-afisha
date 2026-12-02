@@ -9,6 +9,7 @@ import * as avrora from './sources/avrora.mjs';
 import * as casalatina from './sources/casalatina.mjs';
 import * as kudago from './sources/kudago.mjs';
 import * as telegram from './sources/telegram.mjs';
+import * as vk from './sources/vk.mjs';
 
 const SOURCES = [
     { name: 'muzcomedy', module: muzcomedy, enabled: true },
@@ -16,6 +17,7 @@ const SOURCES = [
     { name: 'casalatina', module: casalatina, enabled: true },
     { name: 'kudago', module: kudago, enabled: process.env.KUDAGO !== 'off' },
     { name: 'telegram', module: telegram, enabled: process.env.TELEGRAM !== 'off' },
+    { name: 'vk', module: vk, enabled: Boolean(process.env.VK_TOKEN) },
 ];
 
 const checked = new Date().toISOString();
@@ -51,7 +53,11 @@ for (const source of SOURCES.filter(item => item.enabled)) {
     });
 }
 
-pruneStale(checked);
+// Снимаем с афиши только то, что точно исчезло: если хоть один источник
+// в этот раз не ответил, его события не трогаем — иначе сбой сети выкосит выпуск.
+const allSourcesOk = report.every(row => row.status === 'ok');
+if (allSourcesOk) pruneStale(checked);
+else console.error('Не все источники ответили — устаревшие события не удаляю.');
 pruneOld(horizonFrom);
 const total = db.prepare('SELECT COUNT(*) AS n FROM events').get().n;
 const byCategory = db.prepare(`SELECT category, COUNT(*) AS n FROM events
