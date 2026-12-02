@@ -13,3 +13,6 @@ token.dpapi
 # служебное
 node_modules/
 probe-*.mjs
+
+# личные точки для расчёта дороги
+config.local.mjs
