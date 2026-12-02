@@ -21,6 +21,15 @@ $OutputEncoding = [System.Text.UTF8Encoding]::new()
 $node = (Get-Command node -ErrorAction SilentlyContinue).Source
 if (-not $node -and (Test-Path 'C:\Program Files\nodejs\node.exe')) { $node = 'C:\Program Files\nodejs\node.exe' }
 if (-not $node) { throw 'Не найден node.exe' }
+
+# Токен Timepad: переменная окружения или DPAPI-хранилище рядом с токеном MAX.
+if (-not $env:TIMEPAD_TOKEN) {
+    $timepadSecret = Join-Path $env:LOCALAPPDATA 'MaxChatPublisher/timepad.dpapi'
+    if (Test-Path -LiteralPath $timepadSecret) {
+        $secureTimepad = (Get-Content -LiteralPath $timepadSecret -Raw).Trim() | ConvertTo-SecureString
+        $env:TIMEPAD_TOKEN = [System.Net.NetworkCredential]::new('', $secureTimepad).Password
+    }
+}
 $stamp = Get-Date -Format 'yyyy-MM-dd'
 $logDirectory = Join-Path $PSScriptRoot 'logs'
 New-Item -ItemType Directory -Path $logDirectory -Force | Out-Null
@@ -83,7 +92,7 @@ try {
 
     $secret = Join-Path $env:LOCALAPPDATA 'MaxChatPublisher/token.dpapi'
     if (-not $env:MAX_BOT_TOKEN -and (Test-Path -LiteralPath $secret)) {
-        $secure = Get-Content -LiteralPath $secret -Raw | ConvertTo-SecureString
+        $secure = (Get-Content -LiteralPath $secret -Raw).Trim() | ConvertTo-SecureString
         $env:MAX_BOT_TOKEN = [System.Net.NetworkCredential]::new('', $secure).Password
     }
     if (-not $env:MAX_BOT_TOKEN) { throw 'Нет токена MAX (переменная MAX_BOT_TOKEN или token.dpapi).' }
