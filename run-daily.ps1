@@ -60,6 +60,14 @@ function Write-Log([string] $message) {
 }
 
 try {
+    Write-Log 'Синхронизация реакций из MAX'
+    try {
+        $syncOutput = & $node (Join-Path $PSScriptRoot 'feedback-sync.mjs') 2>&1
+        $syncOutput | ForEach-Object { Write-Log $_ }
+    } catch {
+        Write-Log "Реакции не синхронизированы: $($_.Exception.Message)"
+    }
+
     Write-Log 'Сбор событий'
     node collect.mjs 2>&1 | Out-File -LiteralPath (Join-Path $logDirectory "$stamp-collect.json") -Encoding utf8
     if ($LASTEXITCODE -ne 0) { throw "collect.mjs завершился с кодом $LASTEXITCODE" }

@@ -6,10 +6,13 @@ import { db } from './lib/db.mjs';
 import { CATEGORY_LABELS } from './lib/candidate.mjs';
 import { dedupeEvents } from './lib/dedupe.mjs';
 import { isLowQuality, isBare, isOutOfCity } from './lib/quality.mjs';
+import { loadProfile } from './lib/preferences.mjs';
 
 const now = new Date();
 const from = new Date(now.getTime() - 12 * 3600e3).toISOString();
 const to = new Date(now.getTime() + 30 * 864e5).toISOString();
+// Профиль вкусов попадает в страницу, чтобы ползунки стартовали с текущих настроек.
+const profile = loadProfile();
 
 const rows = db.prepare(`SELECT * FROM events WHERE start >= ? AND start <= ?
     ORDER BY start`).all(from, to);
@@ -85,6 +88,19 @@ function page(items) {
   header { padding:28px 20px 12px; width:100%; max-width:980px; margin:0 auto; }
   h1 { margin:0 0 4px; font-size:34px; letter-spacing:-0.02em; }
   .sub { color:var(--muted); font-size:15px; }
+  .settings-toggle { margin-top:10px; }
+  #settings { background:#111a21; border-bottom:1px solid #22303a; }
+  .settings-inner { width:100%; max-width:980px; margin:0 auto; padding:16px 20px 20px; }
+  .settings-hint { color:var(--muted); font-size:13px; margin:0 0 14px; }
+  .sliders { display:grid; grid-template-columns:repeat(auto-fill, minmax(300px, 1fr)); gap:10px 26px; }
+  .slider-row { display:flex; align-items:center; gap:8px; font-size:14px; min-width:0; }
+  .slider-row span { flex:0 0 96px; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .slider-row input[type=range] { flex:1 1 auto; min-width:0; accent-color:var(--accent); }
+  .slider-row output { flex:0 0 20px; text-align:right; font-variant-numeric:tabular-nums; }
+  .settings-row { display:flex; flex-wrap:wrap; gap:20px; margin-top:16px; font-size:14px; color:var(--muted); }
+  .settings-row label { display:flex; align-items:center; gap:10px; }
+  .settings-row input[type=range] { width:150px; accent-color:var(--accent); }
+  .settings-actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:16px; }
   .filters { position:sticky; top:0; z-index:5; background:rgba(14,20,24,.94);
              backdrop-filter:blur(8px); border-bottom:1px solid #22303a; }
   .filters > div { width:100%; min-width:0; max-width:980px; margin:0 auto; padding:10px 20px; display:flex;
@@ -118,7 +134,25 @@ function page(items) {
 <header>
   <h1>Афиша Петербурга</h1>
   <div class="sub" id="sub"></div>
+  <button class="chip settings-toggle" id="settingsToggle" aria-expanded="false">⚙ Настроить вкусы</button>
 </header>
+<section id="settings" hidden>
+  <div class="settings-inner">
+    <p class="settings-hint">Ползунки меняют порядок и фильтрацию на этой странице.
+      Чтобы выпуск в MAX учитывал вкусы — скачайте файл и положите его в папку проекта.</p>
+    <div id="sliders" class="sliders"></div>
+    <div class="settings-row">
+      <label>Бюджет на двоих, ₽<input type="range" id="budgetRange" min="0" max="5000" step="100"><output id="budgetOut"></output></label>
+      <label>Новизна<input type="range" id="explorationRange" min="0" max="1" step="0.05"><output id="explorationOut"></output></label>
+      <label>Разнообразие<input type="range" id="diversityRange" min="0" max="1" step="0.05"><output id="diversityOut"></output></label>
+    </div>
+    <div class="settings-actions">
+      <button class="chip" id="tasteToggle" aria-pressed="false">Сначала интересное</button>
+      <button class="chip" id="downloadProfile">Скачать profile.local.json</button>
+      <button class="chip" id="resetProfile">Сбросить</button>
+    </div>
+  </div>
+</section>
 <div class="filters">
   <div>
     <button class="chip" data-range="today">Сегодня</button>
@@ -135,10 +169,11 @@ function page(items) {
 <script>
 const EVENTS = ${data};
 const GENERATED = ${JSON.stringify(generated)};
+const PROFILE = ${JSON.stringify(profile)};
 const CAT_LABELS = ${JSON.stringify(CATEGORY_LABELS)};
 const list = document.getElementById('list');
 const q = document.getElementById('q');
-const state = { range: 'week', cat: 'all', text: '' };
+const state = { range: 'week', cat: 'all', text: '', byTaste: false };
 
 const msk = iso => new Date(iso);
 const dayKey = d => new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Moscow' }).format(d);
@@ -164,6 +199,8 @@ function visible() {
     if (state.range === 'today' && dayKey(start) !== today) return false;
     if (state.range === 'week' && start > week) return false;
     if (state.cat !== 'all' && e.category !== state.cat) return false;
+    // «Выключено» ползунком — категория исчезает со страницы
+    if (weightOf(e.category) <= 1) return false;
     if (state.text) {
       const hay = [e.title, e.venue, e.address, e.categoryLabel].filter(Boolean).join(' ').toLowerCase();
       if (!hay.includes(state.text)) return false;
@@ -188,7 +225,8 @@ function render() {
   }
   list.innerHTML = [...groups].map(([key, list_]) => {
     const head = '<div class="day">' + dayLabel(msk(list_[0].start)) + '</div>';
-    return head + list_.map(e => {
+    const ordered = state.byTaste ? [...list_].sort((a, b) => tasteScore(b) - tasteScore(a)) : list_;
+    return head + ordered.map(e => {
       const when = e.openNow ? 'сейчас'
         : e.finish ? 'до ' + new Intl.DateTimeFormat('ru-RU', { day: 'numeric', month: 'long' }).format(msk(e.finish))
         : timeLabel(msk(e.start));
@@ -235,6 +273,131 @@ for (const cat of cats) {
   catBar.append(button);
 }
 q.oninput = () => { state.text = q.value.trim().toLowerCase(); render(); };
+
+// --- настройки вкусов: ползунки, импорт/экспорт профиля ---
+const DEFAULT_PROFILE = PROFILE;
+let profile = readProfile();
+let byTaste = false;
+
+function readProfile() {
+  try {
+    const raw = localStorage.getItem('afisha-profile');
+    if (raw) return JSON.parse(raw);
+  } catch (error) { /* приватный режим — работаем с умолчаниями */ }
+  return JSON.parse(JSON.stringify(DEFAULT_PROFILE));
+}
+
+function writeProfile() {
+  try { localStorage.setItem('afisha-profile', JSON.stringify(profile)); } catch (error) { /* ignore */ }
+}
+
+function weightOf(category) {
+  const value = profile.categories ? profile.categories[category] : null;
+  return value == null ? 5 : Number(value);
+}
+
+function tasteScore(event) {
+  let score = (weightOf(event.category) - 5) * 0.35;
+  const perTicket = event.priceMax != null ? event.priceMax : event.priceMin;
+  const forTwo = event.free ? 0 : perTicket != null ? perTicket * 2 : null;
+  const budget = profile.budget || { preferred: 2000, max: 3000 };
+  if (event.free) score += 1;
+  else if (forTwo != null) score += forTwo <= budget.preferred ? 0.9 : forTwo <= budget.max ? 0.2 : -2;
+  if (event.finish) score -= 0.5;
+  return score;
+}
+
+function buildSliders() {
+  const host = document.getElementById('sliders');
+  host.innerHTML = '';
+  for (const category of Object.keys(CAT_LABELS)) {
+    const row = document.createElement('label');
+    row.className = 'slider-row';
+    const name = document.createElement('span');
+    name.textContent = CAT_LABELS[category];
+    const input = document.createElement('input');
+    input.type = 'range';
+    input.min = '0'; input.max = '10'; input.step = '1';
+    input.value = String(weightOf(category));
+    const out = document.createElement('output');
+    out.textContent = input.value;
+    input.oninput = () => {
+      profile.categories = profile.categories || {};
+      profile.categories[category] = Number(input.value);
+      out.textContent = input.value;
+      writeProfile();
+      render();
+    };
+    row.append(name, input, out);
+    host.append(row);
+  }
+}
+
+const budgetRange = document.getElementById('budgetRange');
+const explorationRange = document.getElementById('explorationRange');
+const diversityRange = document.getElementById('diversityRange');
+
+budgetRange.value = String((profile.budget || {}).preferred || 2000);
+explorationRange.value = String(profile.exploration == null ? 0.5 : profile.exploration);
+diversityRange.value = String(profile.diversity == null ? 0.6 : profile.diversity);
+document.getElementById('budgetOut').textContent = budgetRange.value + ' ₽';
+document.getElementById('explorationOut').textContent = explorationRange.value;
+document.getElementById('diversityOut').textContent = diversityRange.value;
+
+budgetRange.oninput = () => {
+  profile.budget = profile.budget || {};
+  profile.budget.preferred = Number(budgetRange.value);
+  profile.budget.max = Math.max(Number(budgetRange.value), 3000);
+  document.getElementById('budgetOut').textContent = budgetRange.value + ' ₽';
+  writeProfile(); render();
+};
+explorationRange.oninput = () => {
+  profile.exploration = Number(explorationRange.value);
+  document.getElementById('explorationOut').textContent = explorationRange.value;
+  writeProfile(); render();
+};
+diversityRange.oninput = () => {
+  profile.diversity = Number(diversityRange.value);
+  document.getElementById('diversityOut').textContent = diversityRange.value;
+  writeProfile(); render();
+};
+
+document.getElementById('settingsToggle').onclick = () => {
+  const panel = document.getElementById('settings');
+  const open = panel.hasAttribute('hidden');
+  if (open) panel.removeAttribute('hidden'); else panel.setAttribute('hidden', '');
+  document.getElementById('settingsToggle').setAttribute('aria-expanded', String(open));
+};
+
+document.getElementById('tasteToggle').onclick = (event) => {
+  state.byTaste = !state.byTaste;
+  event.target.setAttribute('aria-pressed', String(state.byTaste));
+  render();
+};
+
+document.getElementById('downloadProfile').onclick = () => {
+  const blob = new Blob([JSON.stringify(profile, null, 2)], { type: 'application/json' });
+  const link = document.createElement('a');
+  link.href = URL.createObjectURL(blob);
+  link.download = 'profile.local.json';
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+};
+
+document.getElementById('resetProfile').onclick = () => {
+  try { localStorage.removeItem('afisha-profile'); } catch (error) { /* ignore */ }
+  profile = JSON.parse(JSON.stringify(DEFAULT_PROFILE));
+  buildSliders();
+  render();
+};
+
+buildSliders();
+// Прямая ссылка на настройки: страница#settings
+if (location.hash === '#settings') {
+  document.getElementById('settings').removeAttribute('hidden');
+  document.getElementById('settingsToggle').setAttribute('aria-expanded', 'true');
+  document.getElementById('settingsToggle').textContent = '⚙ Скрыть настройки';
+}
 render();
 </script>
 </body>

@@ -14,6 +14,7 @@ import * as afisha from './sources/afisha.mjs';
 import * as artmuza from './sources/artmuza.mjs';
 import * as timepad from './sources/timepad.mjs';
 import * as telegramExport from './sources/telegram-export.mjs';
+import * as telegramDesktop from './sources/telegram-desktop.mjs';
 
 const SOURCES = [
     { name: 'muzcomedy', module: muzcomedy, enabled: true },
@@ -25,6 +26,7 @@ const SOURCES = [
     { name: 'kudago', module: kudago, enabled: process.env.KUDAGO !== 'off' },
     { name: 'telegram', module: telegram, enabled: process.env.TELEGRAM !== 'off' },
     { name: 'telegram-export', module: telegramExport, enabled: true },
+    { name: 'telegram-desktop', module: telegramDesktop, enabled: true },
     { name: 'vk', module: vk, enabled: Boolean(process.env.VK_TOKEN) },
 ];
 

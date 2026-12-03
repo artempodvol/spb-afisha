@@ -179,7 +179,7 @@ function parse(html, url) {
         free: false,
         url,
         image: pickImage(block.image),
-        summary: block.description ? oneLine(block.description).slice(0, 240) : null,
+        summary: block.description ? oneLine(block.description).slice(0, 500) : null,
         tags: ['afisha'],
     };
 }

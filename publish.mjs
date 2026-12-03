@@ -24,6 +24,25 @@ if (imagePath) {
     console.log('Картинка загружена.');
 }
 
+// Кнопки реакции: одна пара на весь выпуск, оценка ставится всем планам сразу.
+const stamp = /digest-(\d{4}-\d{2}-\d{2})-\d+\.txt$/.exec(textPaths[0])?.[1];
+let digest = null;
+let buttons = [];
+if (stamp) {
+    try {
+        digest = JSON.parse(readFileSync(`out/digest-${stamp}.json`, 'utf8'));
+        const ids = digest.selected.map(event => event.id).join(',');
+        if (ids) {
+            buttons = [[
+                { type: 'callback', text: '👍 В точку', payload: `fb:up:${ids}` },
+                { type: 'callback', text: '👎 Мимо', payload: `fb:down:${ids}` },
+            ]];
+        }
+    } catch {
+        // без digest.json кнопок не будет — не блокируем публикацию
+    }
+}
+
 for (let index = 0; index < textPaths.length; index++) {
     const text = readFileSync(textPaths[index], 'utf8').trim();
     if (!text) throw new Error(`Пустой файл: ${textPaths[index]}`);
@@ -31,15 +50,14 @@ for (let index = 0; index < textPaths.length; index++) {
     const mid = await sendMessage({
         token, chatId, text,
         imageToken: index === 0 ? imageToken : null,
+        buttons: index === textPaths.length - 1 ? buttons : [],
     });
     console.log(`Опубликовано: ${mid}`);
 }
 
 // Запоминаем, что показали: следующий выпуск не должен повторять ту же афишу.
-const stamp = /digest-(\d{4}-\d{2}-\d{2})-\d+\.txt$/.exec(textPaths[0])?.[1];
-if (stamp) {
+if (digest) {
     try {
-        const digest = JSON.parse(readFileSync(`out/digest-${stamp}.json`, 'utf8'));
         markShown(digest.selected.map(event => event.id), stamp);
         console.log(`Запомнено событий: ${digest.selected.length}`);
     } catch (error) {

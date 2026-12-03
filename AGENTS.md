@@ -41,6 +41,7 @@
 node collect.mjs        # все источники ok, kept > 0
 node build.mjs          # 5–8 планов, карточки полные
 node site.mjs           # страница не опустела
+node --test             # 18 тестов ядра
 ```
 
 Подробный чек-лист — в `handoff/OPERATIONS.md`.

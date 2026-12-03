@@ -23,12 +23,14 @@ const events = rows.map(row => ({
 const recent = shownRecently(Number(process.env.DIGEST_MEMORY_DAYS || 3));
 const selected = select(events, { limit: Number(process.env.DIGEST_LIMIT || 6), now, recent });
 
-// У части источников картинки нет в разметке — добираем og:image со страницы.
-const { ogImage } = await import('./lib/photo.mjs');
-const { setEventImage } = await import('./lib/db.mjs');
-for (const event of selected.filter(item => !item.image)) {
-    const image = await ogImage(event.url);
-    if (image) { event.image = image; setEventImage(event.id, image); }
+// У части источников нет картинки или описания — добираем из og-разметки.
+const { ogMeta } = await import('./lib/photo.mjs');
+const { setEventImage, setEventSummary } = await import('./lib/db.mjs');
+for (const event of selected) {
+    if (event.image && event.summary) continue;
+    const meta = await ogMeta(event.url);
+    if (!event.image && meta.image) { event.image = meta.image; setEventImage(event.id, meta.image); }
+    if (!event.summary && meta.description) { event.summary = meta.description; setEventSummary(event.id, meta.description); }
 }
 
 if (!selected.length) {

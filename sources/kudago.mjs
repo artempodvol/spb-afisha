@@ -78,7 +78,7 @@ function parseEvent(html, url, category) {
         free: priceKnown && price === 0,
         url,
         image: pickImage(node.image),
-        summary: node.description ? oneLine(node.description).slice(0, 240) : null,
+        summary: node.description ? oneLine(node.description).slice(0, 500) : null,
         tags: ['идёт до ' + new Intl.DateTimeFormat('ru-RU', { day: 'numeric', month: 'long' }).format(finish)],
     };
 }

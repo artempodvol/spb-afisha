@@ -28,7 +28,7 @@ export async function collect() {
         limit: String(LIMIT),
         skip: '0',
         cities: 'Санкт-Петербург',
-        fields: 'id,name,starts_at,ends_at,price_min,price_max,url,location,categories,description_short',
+        fields: 'id,name,starts_at,ends_at,price_min,price_max,url,location,categories,description,description_short',
         sort: '+starts_at',
         starts_at_min: new Date().toISOString().slice(0, 10),
     });
@@ -67,7 +67,7 @@ export async function collect() {
             priceMax: free ? 0 : (Number.isFinite(priceMax) && priceMax >= price ? Math.round(priceMax) : null),
             free,
             url: item.url || null,
-            summary: item.description_short ? oneLine(item.description_short).slice(0, 240) : null,
+            summary: oneLine(item.description || item.description_short || '').slice(0, 500) || null,
             tags: ['timepad'],
         });
     }
