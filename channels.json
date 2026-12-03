@@ -4,5 +4,10 @@
   { "name": "buro_cultura", "category": "cinema", "enabled": true, "note": "Бюро Культуры" },
   { "name": "casalatina_admin", "category": "dance", "enabled": true, "note": "Casa Latina" },
   { "name": "spb_kuda", "category": "theatre", "enabled": true, "note": "Городская афиша, проверено 3 декабря" },
-  { "name": "kudavspb", "category": "museum", "enabled": true, "note": "Куда сходить в Петербурге, проверено 3 декабря" }
+  { "name": "kudavspb", "category": "museum", "enabled": true, "note": "Куда сходить в Петербурге, проверено 3 декабря" },
+  { "name": "mayakovka", "category": "lecture", "enabled": true, "note": "Маяковка. События" },
+  { "name": "spb_museum", "category": "museum", "enabled": true, "note": "Музей истории Петербурга" },
+  { "name": "theatre_museum", "category": "museum", "enabled": true, "note": "Музей театра и музыки" },
+  { "name": "erarta_museum", "category": "museum", "enabled": true, "note": "Эрарта" },
+  { "name": "rusmuseum", "category": "museum", "enabled": true, "note": "Русский музей" }
 ]
