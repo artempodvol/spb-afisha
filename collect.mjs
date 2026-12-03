@@ -16,6 +16,8 @@ import * as timepad from './sources/timepad.mjs';
 import * as telegramExport from './sources/telegram-export.mjs';
 import * as telegramDesktop from './sources/telegram-desktop.mjs';
 import * as telegramDirect from './sources/telegram-direct.mjs';
+import * as kassir from './sources/kassir.mjs';
+import * as gorbilet from './sources/gorbilet.mjs';
 
 const SOURCES = [
     { name: 'muzcomedy', module: muzcomedy, enabled: true },
@@ -29,6 +31,9 @@ const SOURCES = [
     { name: 'telegram-export', module: telegramExport, enabled: true },
     { name: 'telegram-desktop', module: telegramDesktop, enabled: true },
     { name: 'telegram-direct', module: telegramDirect, enabled: process.env.TELEGRAM !== 'off' },
+    { name: 'telegram-user', module: { collect: telegramDesktop.collectUserExport }, enabled: process.env.TELEGRAM !== 'off' },
+    { name: 'kassir', module: kassir, enabled: process.env.KASSIR !== 'off' },
+    { name: 'gorbilet', module: gorbilet, enabled: process.env.GORBILET !== 'off' && process.env.TELEGRAM !== 'off' },
     { name: 'vk', module: vk, enabled: Boolean(process.env.VK_TOKEN) },
 ];
 
@@ -38,7 +43,11 @@ const horizonFrom = new Date(Date.now() - 14 * 864e5).toISOString();
 const horizonTo = new Date(Date.now() + 30 * 864e5).toISOString();
 
 const report = [];
-for (const source of SOURCES.filter(item => item.enabled)) {
+const requested = process.argv.slice(2);
+if (requested.some(name => !SOURCES.some(source => source.name === name && source.enabled))) {
+    throw new Error('Указан неизвестный или отключённый источник');
+}
+for (const source of SOURCES.filter(item => item.enabled && (!requested.length || requested.includes(item.name)))) {
     const started = Date.now();
     let raw = [];
     let status = 'ok';

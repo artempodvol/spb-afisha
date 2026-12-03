@@ -6,13 +6,13 @@ import { db } from './lib/db.mjs';
 import { CATEGORY_LABELS } from './lib/candidate.mjs';
 import { dedupeEvents } from './lib/dedupe.mjs';
 import { isLowQuality, isBare, isOutOfCity } from './lib/quality.mjs';
-import { loadProfile } from './lib/preferences.mjs';
+import { rateEvent } from './lib/event-rating.mjs';
 
 const now = new Date();
 const from = new Date(now.getTime() - 12 * 3600e3).toISOString();
 const to = new Date(now.getTime() + 30 * 864e5).toISOString();
 // Профиль вкусов попадает в страницу, чтобы ползунки стартовали с текущих настроек.
-const profile = loadProfile();
+const profile = JSON.parse(readFileSync('profile.json', 'utf8'));
 
 const rows = db.prepare(`SELECT * FROM events WHERE start >= ? AND start <= ?
     ORDER BY start`).all(from, to);
@@ -43,6 +43,7 @@ const fresh = rows.map(row => ({
 const merged = fresh.length >= 20 ? fresh : mergeWithPrevious(fresh, from, to);
 const clean = merged.filter(event => !isLowQuality(event) && !isBare(event) && !isOutOfCity(event));
 const { events, merged: duplicates } = dedupeEvents(clean);
+for (const event of events) event.rating = rateEvent(event);
 if (duplicates) console.log(`Дублей склеено: ${duplicates}`);
 if (fresh.length < 20) console.log(`Свежих событий мало (${fresh.length}) — подмешиваю прошлый снимок.`);
 
@@ -83,7 +84,7 @@ function page(items) {
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232e8f7d'/%3E%3Ctext x='50%25' y='58%25' font-size='36' text-anchor='middle' fill='%23f4e9d8' font-family='Segoe UI,Arial'%3EА%3C/text%3E%3C/svg%3E">
 <title>Афиша · Санкт-Петербург</title>
 <style>
-  :root { --bg:#0e1418; --card:#16202a; --ink:#f2ead9; --muted:#8fa6a0; --accent:#2e8f7d; }
+  :root { color-scheme:light; --bg:#f7f5ef; --card:#fff; --ink:#16332d; --muted:#52645d; --accent:#176b59; }
   * { box-sizing: border-box; }
   body { margin:0; background:var(--bg); color:var(--ink); overflow-x:hidden;
          font:16px/1.45 -apple-system, "Segoe UI", Roboto, sans-serif; }
@@ -91,7 +92,7 @@ function page(items) {
   h1 { margin:0 0 4px; font-size:34px; letter-spacing:-0.02em; }
   .sub { color:var(--muted); font-size:15px; }
   .settings-toggle { margin-top:10px; }
-  #settings { background:#111a21; border-bottom:1px solid #22303a; }
+  #settings { background:#edf3ed; border-bottom:1px solid #d5e0d7; }
   .settings-inner { width:100%; max-width:1240px; margin:0 auto; padding:16px 20px 20px; }
   .settings-hint { color:var(--muted); font-size:13px; margin:0 0 14px; }
   .sliders { display:grid; grid-template-columns:repeat(auto-fill, minmax(300px, 1fr)); gap:10px 26px; }
@@ -103,28 +104,28 @@ function page(items) {
   .settings-row label { display:flex; align-items:center; gap:10px; }
   .settings-row input[type=range] { width:150px; accent-color:var(--accent); }
   .settings-actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:16px; }
-  .filters { position:sticky; top:0; z-index:5; background:rgba(14,20,24,.94);
-             backdrop-filter:blur(8px); border-bottom:1px solid #22303a; }
+  .filters { position:sticky; top:0; z-index:5; background:rgba(247,245,239,.96);
+             backdrop-filter:blur(8px); border-bottom:1px solid #d5e0d7; }
   .filters > div { width:100%; min-width:0; max-width:1240px; margin:0 auto; padding:10px 20px; display:flex;
                    gap:8px; overflow-x:auto; scrollbar-width:none; }
   @media (min-width:720px) { .filters > div { flex-wrap:wrap; overflow-x:visible; } }
-  .chip { border:1px solid #2b3a45; background:transparent; color:var(--ink);
+  .chip { border:1px solid #b9ccc2; background:transparent; color:var(--ink);
           border-radius:999px; padding:7px 13px; font-size:14px; white-space:nowrap; cursor:pointer; }
-  .chip[aria-pressed="true"] { background:var(--accent); border-color:var(--accent); }
+  .chip[aria-pressed="true"] { background:var(--accent); border-color:var(--accent); color:#fff; }
   input[type=search] { width:100%; margin-top:8px; padding:10px 14px; border-radius:10px;
-          border:1px solid #2b3a45; background:#111a21; color:var(--ink); font-size:15px; }
+          border:1px solid #b9ccc2; background:#fff; color:var(--ink); font-size:15px; }
   main { width:100%; min-width:0; max-width:1240px; margin:0 auto; padding:16px 20px 60px; }
   .day { margin:26px 0 8px; font-size:14px; text-transform:uppercase; letter-spacing:.08em;
          color:var(--muted); }
   .grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(300px, 1fr)); gap:14px; }
   @media (max-width: 680px) { .grid { grid-template-columns:1fr; } }
-  .card { background:var(--card); border-radius:14px; overflow:hidden; display:flex; flex-direction:column; }
-  .cover { position:relative; aspect-ratio:16/7; background:#1b2733; display:block; overflow:hidden; }
+  .card { background:var(--card); border:1px solid #e0e7dc; border-radius:14px; overflow:hidden; display:flex; flex-direction:column; }
+  .cover { position:relative; aspect-ratio:16/7; background:#e4eee6; display:block; overflow:hidden; }
   .cover img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block; }
   .cover.no-image { aspect-ratio:16/7; }
   .cover.no-image .fallback { font-size:22px; opacity:.55; }
   .cover .fallback { position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
-                     font:600 34px/1 -apple-system, "Segoe UI", sans-serif; color:#2e8f7d; background:#16202a; }
+                     font:600 34px/1 -apple-system, "Segoe UI", sans-serif; color:#176b59; background:#e4eee6; }
   .card .body { padding:14px 16px 16px; display:flex; flex-direction:column; gap:8px; flex:1; }
   .card h2 { margin:0; font-size:17px; line-height:1.35; overflow-wrap:anywhere; }
   .when { color:var(--ink); font-size:13px; font-variant-numeric:tabular-nums; }
@@ -133,15 +134,15 @@ function page(items) {
   .place { color:var(--muted); font-size:13px; overflow-wrap:anywhere; }
   .card .foot { margin-top:auto; display:flex; align-items:center; justify-content:space-between; gap:10px; padding-top:6px; }
   .price { font-weight:600; font-size:15px; }
-  .cta { background:var(--accent); color:#08110f; border-radius:9px; padding:8px 14px;
+  .cta { background:var(--accent); color:#fff; border-radius:9px; padding:8px 14px;
          font-size:14px; font-weight:600; white-space:nowrap; }
   .cta:hover { text-decoration:none; filter:brightness(1.08); }
   .badge { display:inline-block; font-size:12px; padding:3px 9px; border-radius:999px;
-           border:1px solid #2b3a45; color:var(--muted); margin-right:6px; }
+           border:1px solid #d5e0d7; background:#edf3ed; color:var(--muted); margin-right:6px; }
   .cat-bar { display:contents; }
   .tags { display:flex; flex-wrap:wrap; gap:6px; }
   .tags .badge { margin-right:0; }
-  a { color:#7fd6c2; text-decoration:none; font-size:14px; }
+  a { color:#176b59; text-decoration:none; font-size:14px; }
   a:hover { text-decoration:underline; }
   .empty { color:var(--muted); padding:40px 0; }
   footer { color:#5d6f6a; font-size:13px; text-align:center; padding:28px 20px 40px; }
@@ -152,6 +153,7 @@ function page(items) {
   <h1>Афиша Петербурга</h1>
   <div class="sub" id="sub"></div>
   <button class="chip settings-toggle" id="settingsToggle" aria-expanded="false">⚙ Настроить вкусы</button>
+  <button class="chip settings-toggle" id="hiddenToggle" aria-pressed="false">Скрытые события</button>
 </header>
 <section id="settings" hidden>
   <div class="settings-inner">
@@ -216,6 +218,9 @@ function visible() {
   const today = dayKey(new Date());
   const week = new Date(now + 7 * 864e5);
   return EVENTS.filter(e => {
+    const hidden = Array.isArray(profile.ignoredEventIds) && profile.ignoredEventIds.includes(e.id);
+    if (showHidden) return hidden;
+    if (hidden) return false;
     const start = msk(e.start);
     if (state.range === 'today' && dayKey(start) !== today) return false;
     if (state.range === 'week' && start > week) return false;
@@ -233,17 +238,20 @@ function visible() {
 }
 
 function safeUrl(value) {
-  const text = String(value || '');
-  return /^https?:\/\//i.test(text) ? text : '';
+  try {
+    const url = new URL(String(value || ''));
+    return (url.protocol === 'https:' || url.protocol === 'http:') && !url.username && !url.password ? url.href : '';
+  } catch { return ''; }
 }
 
 function coverFor(event) {
   const image = safeUrl(event.image);
   const target = safeUrl(event.url) || safeUrl(event.booking);
+  if (!image) return '';
   const letter = esc((event.categoryLabel || '•').slice(0, 1));
   const inner = '<span class="fallback">' + letter + '</span>' +
     (image ? '<img src="' + esc(image) + '" alt="" loading="lazy" decoding="async" ' +
-      'referrerpolicy="no-referrer" onerror="this.parentElement.classList.add(&#39;no-image&#39;);this.remove()">' : '');
+      'referrerpolicy="no-referrer" onerror="this.parentElement.remove()">' : '');
   const className = image ? 'cover' : 'cover no-image';
   return target
     ? '<a class="' + className + '" href="' + esc(target) + '" target="_blank" rel="noopener noreferrer">' + inner + '</a>'
@@ -268,6 +276,12 @@ function cardFor(event) {
     (event.source ? '<span class="badge">' + esc(event.source) + '</span>' : '') +
     extraTags.map(tag => '<span class="badge">' + esc(tag) + '</span>').join('');
 
+  const labels = { interests:'Интересы', budget:'Бюджет', completeness:'Данные', timing:'Время', promo:'Акция' };
+  const rating = event.rating;
+  const breakdown = rating ? '<details><summary>Оценка ' + esc(rating.score) + '/10</summary>' +
+    Object.entries(rating.criteria).map(([key, part]) =>
+      '<div class="place">' + esc(labels[key]) + ' · ' + esc(part.points) + '/' + esc(part.max) +
+      ' · ' + esc(part.note) + '</div>').join('') + '</details>' : '';
   return '<article class="card">' + coverFor(event) +
     '<div class="body">' +
       '<div class="when">' + esc(when) + '</div>' +
@@ -275,10 +289,12 @@ function cardFor(event) {
       (event.summary ? '<p class="desc">' + esc(event.summary) + '</p>' : '') +
       (place ? '<div class="place">· ' + esc(place) + '</div>' : '') +
       '<div class="tags">' + tags + '</div>' +
+      breakdown +
       '<div class="foot"><span class="price">' + esc(priceText(event)) + '</span>' +
         (link ? '<a class="cta" href="' + esc(link) + '" target="_blank" rel="noopener noreferrer">Подробнее</a>'
               : booking ? '<a class="cta" href="' + esc(booking) + '" target="_blank" rel="noopener noreferrer">Билеты</a>' : '') +
-      '</div>' +
+      '</div><button type="button" class="chip" data-hide="' + esc(event.id) + '">' +
+        (showHidden ? 'Восстановить' : 'Скрыть событие') + '</button>' +
     '</div></article>';
 }
 
@@ -339,6 +355,22 @@ document.getElementById('freeOnly').onclick = (event) => {
 const DEFAULT_PROFILE = PROFILE;
 let profile = readProfile();
 let byTaste = false;
+let showHidden = false;
+document.getElementById('hiddenToggle').onclick = event => {
+  showHidden = !showHidden;
+  event.currentTarget.setAttribute('aria-pressed', String(showHidden));
+  render();
+};
+list.addEventListener('click', event => {
+  const button = event.target.closest('button[data-hide]');
+  if (!button) return;
+  const ids = new Set(Array.isArray(profile.ignoredEventIds) ? profile.ignoredEventIds : []);
+  if (showHidden) ids.delete(button.dataset.hide);
+  else ids.add(button.dataset.hide);
+  profile.ignoredEventIds = [...ids];
+  writeProfile();
+  render();
+});
 
 function readProfile() {
   try {

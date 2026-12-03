@@ -23,8 +23,7 @@ function chatsOf(payload) {
     return [payload];
 }
 
-export async function collect() {
-    const path = process.env.TELEGRAM_DESKTOP_JSON || DEFAULT_PATH;
+export async function collect(path = process.env.TELEGRAM_DESKTOP_JSON || DEFAULT_PATH) {
     if (!existsSync(path)) return [];
 
     let payload;
@@ -52,4 +51,8 @@ export async function collect() {
         }
     }
     return events;
+}
+
+export async function collectUserExport() {
+    return collect(join(process.env.PIPELINE_DATA || join(process.cwd(), '.data'), 'telegram-user', 'result.json'));
 }

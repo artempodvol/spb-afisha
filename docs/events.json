@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-03T09:52:33.432Z",
+ "generated": "2026-12-03T10:18:26.106Z",
  "events": [
   {
    "id": "a38b0736cf1f2c3b",
@@ -21,7 +21,37 @@
    "tags": [
     "timepad"
    ],
-   "openNow": false
+   "openNow": false,
+   "rating": {
+    "score": 5.25,
+    "criteria": {
+     "interests": {
+      "points": 2.25,
+      "max": 3,
+      "note": "theatre"
+     },
+     "budget": {
+      "points": 1,
+      "max": 2,
+      "note": "цена не указана"
+     },
+     "completeness": {
+      "points": 1.5,
+      "max": 2,
+      "note": "адрес, ссылка, описание, источник Timepad"
+     },
+     "timing": {
+      "points": 0.5,
+      "max": 2,
+      "note": "будний день"
+     },
+     "promo": {
+      "points": 0,
+      "max": 1,
+      "note": "акция не подтверждена"
+     }
+    }
+   }
   },
   {
    "id": "d6e24b4e7bec8c74",
@@ -49,7 +79,37 @@
     "Timepad",
     "Timepad",
     "Timepad"
-   ]
+   ],
+   "rating": {
+    "score": 4.35,
+    "criteria": {
+     "interests": {
+      "points": 1.35,
+      "max": 3,
+      "note": "games"
+     },
+     "budget": {
+      "points": 1,
+      "max": 2,
+      "note": "цена не указана"
+     },
+     "completeness": {
+      "points": 1.5,
+      "max": 2,
+      "note": "адрес, ссылка, описание, источник Timepad"
+     },
+     "timing": {
+      "points": 0.5,
+      "max": 2,
+      "note": "будний день"
+     },
+     "promo": {
+      "points": 0,
+      "max": 1,
+      "note": "акция не подтверждена"
+     }
+    }
+   }
   },
   {
    "id": "0f4ec216c18bef7f",
@@ -76,7 +136,37 @@
     "Timepad",
     "Timepad",
     "Timepad"
-   ]
+   ],
+   "rating": {
+    "score": 4.35,
+    "criteria": {
+     "interests": {
+      "points": 1.35,
+      "max": 3,
+      "note": "games"
+     },
+     "budget": {
+      "points": 1,
+      "max": 2,
+      "note": "цена не указана"
+     },
+     "completeness": {
+      "points": 1.5,
+      "max": 2,
+      "note": "адрес, ссылка, описание, источник Timepad"
+     },
+     "timing": {
+      "points": 0.5,
+      "max": 2,
+      "note": "будний день"
+     },
+     "promo": {
+      "points": 0,
+      "max": 1,
+      "note": "акция не подтверждена"
+     }
+    }
+   }
   },
   {
    "id": "aeb6dcef8349b13c",
@@ -98,7 +188,37 @@
    "tags": [
     "timepad"
    ],
-   "openNow": false
+   "openNow": false,
+   "rating": {
+    "score": 4.35,
+    "criteria": {
+     "interests": {
+      "points": 1.35,
+      "max": 3,
+      "note": "games"
+     },
+     "budget": {
+      "points": 1,
+      "max": 2,
+      "note": "цена не указана"
+     },
+     "completeness": {
+      "points": 1.5,
+      "max": 2,
+      "note": "адрес, ссылка, описание, источник Timepad"
+     },
+     "timing": {
+      "points": 0.5,
+      "max": 2,
+      "note": "будний день"
+     },
+     "promo": {
+      "points": 0,
+      "max": 1,
+      "note": "акция не подтверждена"
+     }
+    }
+   }
   },
   {
    "id": "a0ca2ae3b4b38e6f",
@@ -125,7 +245,37 @@
     "Timepad",
     "Timepad",
     "Timepad"
-   ]
+   ],
+   "rating": {
+    "score": 4.35,
+    "criteria": {
+     "interests": {
+      "points": 1.35,
+      "max": 3,
+      "note": "games"
+     },
+     "budget": {
+      "points": 1,
+      "max": 2,
+      "note": "цена не указана"
+     },
+     "completeness": {
+      "points": 1.5,
+      "max": 2,
+      "note": "адрес, ссылка, описание, источник Timepad"
+     },
+     "timing": {
+      "points": 0.5,
+      "max": 2,
+      "note": "будний день"
+     },
+     "promo": {
+      "points": 0,
+      "max": 1,
+      "note": "акция не подтверждена"
+     }
+    }
+   }
   },
   {
    "id": "8ef09a4e773c33be",
@@ -147,7 +297,37 @@
    "tags": [
     "timepad"
    ],
-   "openNow": false
+   "openNow": false,
+   "rating": {
+    "score": 4.65,
+    "criteria": {
+     "interests": {
+      "points": 1.65,
+      "max": 3,
+      "note": "museum"
+     },
+     "budget": {
+      "points": 1,
+      "max": 2,
+      "note": "цена не указана"
+     },
+     "completeness": {
+      "points": 1.5,
+      "max": 2,
+      "note": "адрес, ссылка, описание, источник Timepad"
+     },
+     "timing": {
+      "points": 0.5,
+      "max": 2,
+      "note": "будний день"
+     },
+     "promo": {
+      "points": 0,
+      "max": 1,
+      "note": "акция не подтверждена"
+     }
+    }
+   }
   },
   {
    "id": "96b9c15ef724b702",
@@ -169,7 +349,37 @@
    "tags": [
     "timepad"
    ],
-   "openNow": false
+   "openNow": false,
+   "rating": {
+    "score": 4.05,
+    "criteria": {
+     "interests": {
+      "points": 1.05,
+      "max": 3,
+      "note": "lecture"
+     },
+     "budget": {
+      "points": 1,
+      "max": 2,
+      "note": "цена не указана"
+     },
+     "completeness": {
+      "points": 1.5,
+      "max": 2,
+      "note": "адрес, ссылка, описание, источник Timepad"
+     },
+     "timing": {
+      "points": 0.5,
+      "max": 2,
+      "note": "будний день"
+     },
+     "promo": {
+      "points": 0,
+      "max": 1,
+      "note": "акция не подтверждена"
+     }
+    }
+   }
   },
   {
    "id": "39413de5978e8849",
@@ -200,7 +410,37 @@
     "Timepad",
     "Timepad",
     "Timepad"
-   ]
+   ],
+   "rating": {
+    "score": 4.65,
+    "criteria": {
+     "interests": {
+      "points": 1.65,
+      "max": 3,
+      "note": "museum"
+     },
+     "budget": {
+      "points": 1,
+      "max": 2,
+      "note": "цена не указана"
+     },
+     "completeness": {
+      "points": 1.5,
+      "max": 2,
+      "note": "адрес, ссылка, описание, источник Timepad"
+     },
+     "timing": {
+      "points": 0.5,
+      "max": 2,
+      "note": "будний день"
+     },
+     "promo": {
+      "points": 0,
+      "max": 1,
+      "note": "акция не подтверждена"
+     }
+    }
+   }
   },
   {
    "id": "c8d18bcd1e55385e",
@@ -222,7 +462,37 @@
    "tags": [
     "timepad"
    ],
-   "openNow": false
+   "openNow": false,
+   "rating": {
+    "score": 5.25,
+    "criteria": {
+     "interests": {
+      "points": 2.25,
+      "max": 3,
+      "note": "theatre"
+     },
+     "budget": {
+      "points": 1,
+      "max": 2,
+      "note": "цена не указана"
+     },
+     "completeness": {
+      "points": 1.5,
+      "max": 2,
+      "note": "адрес, ссылка, описание, источник Timepad"
+     },
+     "timing": {
+      "points": 0.5,
+      "max": 2,
+      "note": "будний день"
+     },
+     "promo": {
+      "points": 0,
+      "max": 1,
+      "note": "акция не подтверждена"
+     }
+    }
+   }
   },
   {
    "id": "e64a7e4b87824b74",
@@ -247,7 +517,37 @@
    "openNow": false,
    "mergedFrom": [
     "Timepad"
-   ]
+   ],
+   "rating": {
+    "score": 4.9,
+    "criteria": {
+     "interests": {
+      "points": 2.25,
+      "max": 3,
+      "note": "theatre"
+     },
+     "budget": {
+      "points": 1,
+      "max": 2,
+      "note": "цена не указана"
+     },
+     "completeness": {
+      "points": 1.15,
+      "max": 2,
+      "note": "адрес, ссылка, источник Timepad"
+     },
+     "timing": {
+      "points": 0.5,
+      "max": 2,
+      "note": "будний день"
+     },
+     "promo": {
+      "points": 0,
+      "max": 1,
+      "note": "акция не подтверждена"
+     }
+    }
+   }
   },
   {
    "id": "fb7acb6e7b084ade",
@@ -269,7 +569,37 @@
    "tags": [
     "artmuza"
    ],
-   "openNow": true
+   "openNow": true,
+   "rating": {
+    "score": 7.3,
+    "criteria": {
+     "interests": {
+      "points": 1.65,
+      "max": 3,
+      "note": "museum"
+     },
+     "budget": {
+      "points": 2,
+      "max": 2,
+      "note": "бесплатно"
+     },
+     "completeness": {
+      "points": 1.75,
+      "max": 2,
+      "note": "адрес, площадка, ссылка, фото, источник АРТМУЗА"
+     },
+     "timing": {
+      "points": 1.9,
+      "max": 2,
+      "note": "открыто сейчас"
+     },
+     "promo": {
+      "points": 0,
+      "max": 1,
+      "note": "акция не подтверждена"
+     }
+    }
+   }
   },
   {
    "id": "b221f842da1be456",
@@ -291,7 +621,37 @@
    "tags": [
     "artmuza"
    ],
-   "openNow": true
+   "openNow": true,
+   "rating": {
+    "score": 7.3,
+    "criteria": {
+     "interests": {
+      "points": 1.65,
+      "max": 3,
+      "note": "museum"
+     },
+     "budget": {
+      "points": 2,
+      "max": 2,
+      "note": "бесплатно"
+     },
+     "completeness": {
+      "points": 1.75,
+      "max": 2,
+      "note": "адрес, площадка, ссылка, фото, источник АРТМУЗА"
+     },
+     "timing": {
+      "points": 1.9,
+      "max": 2,
+      "note": "открыто сейчас"
+     },
+     "promo": {
+      "points": 0,
+      "max": 1,
+      "note": "акция не подтверждена"
+     }
+    }
+   }
   },
   {
    "id": "ce6d23a6b09913a1",
@@ -311,7 +671,37 @@
    "image": "https://media.kudago.com/images/event/55/7e/557e1cd9d8ea7bdcd6a7197c64af85fe.jpg",
    "summary": "МАФ — музей нового формата в Петербурге, который удивляет с первых минут. Гостей ждёт увлекательное путешествие от чудес природы до технологий будущего.",
    "tags": [],
-   "openNow": false
+   "openNow": false,
+   "rating": {
+    "score": 5.15,
+    "criteria": {
+     "interests": {
+      "points": 1.65,
+      "max": 3,
+      "note": "museum"
+     },
+     "budget": {
+      "points": 1,
+      "max": 2,
+      "note": "цена не указана"
+     },
+     "completeness": {
+      "points": 2,
+      "max": 2,
+      "note": "адрес, площадка, ссылка, описание, фото, источник KudaGo"
+     },
+     "timing": {
+      "points": 0.5,
+      "max": 2,
+      "note": "будний день"
+     },
+     "promo": {
+      "points": 0,
+      "max": 1,
+      "note": "акция не подтверждена"
+     }
+    }
+   }
   },
   {
    "id": "ed8da39af40481b0",
@@ -331,7 +721,37 @@
    "image": "https://media.kudago.com/images/event/92/4a/924a7c8d623696bb2b0f06d3da449e06.jpg",
    "summary": "Этот уникальный проект создаёт психологические выставки в темноте. Выставки включают в себя аудиоподкасты, видеоинтервью, фотоработы и индивидуальные задания.",
    "tags": [],
-   "openNow": false
+   "openNow": false,
+   "rating": {
+    "score": 6.15,
+    "criteria": {
+     "interests": {
+      "points": 1.65,
+      "max": 3,
+      "note": "museum"
+     },
+     "budget": {
+      "points": 2,
+      "max": 2,
+      "note": "2000 ₽ на двоих"
+     },
+     "completeness": {
+      "points": 2,
+      "max": 2,
+      "note": "адрес, площадка, ссылка, описание, фото, источник KudaGo"
+     },
+     "timing": {
+      "points": 0.5,
+      "max": 2,
+      "note": "будний день"
+     },
+     "promo": {
+      "points": 0,
+      "max": 1,
+      "note": "акция не подтверждена"
+     }
+    }
+   }
   },
   {
    "id": "1767fc0ea8eaad42",
@@ -351,7 +771,37 @@
    "image": "https://media.kudago.com/images/event/2f/0c/2f0c1ed6f112105bbd2b812f6529896d.jpg",
    "summary": "12 и 13 декабря один из самых красивых и атмосферных маркетов «СВЕТСКИЙ ВИНТАЖ» и пространство VOKZAL 1853 приглашают в рождественскую сказку.",
    "tags": [],
-   "openNow": false
+   "openNow": false,
+   "rating": {
+    "score": 5.15,
+    "criteria": {
+     "interests": {
+      "points": 1.65,
+      "max": 3,
+      "note": "museum"
+     },
+     "budget": {
+      "points": 1,
+      "max": 2,
+      "note": "цена не указана"
+     },
+     "completeness": {
+      "points": 2,
+      "max": 2,
+      "note": "адрес, площадка, ссылка, описание, фото, источник KudaGo"
+     },
+     "timing": {
+      "points": 0.5,
+      "max": 2,
+      "note": "будний день"
+     },
+     "promo": {
+      "points": 0,
+      "max": 1,
+      "note": "акция не подтверждена"
+     }
+    }
+   }
   },
   {
    "id": "4a9cd4303abb38f2",
@@ -371,7 +821,37 @@
    "image": "https://media.kudago.com/images/event/f4/0c/f40c206f4fac0337e31975b6685d71d7.jpg",
    "summary": "Каждый мотоцикл знаменитого бренда Harley-Davidson — это симбиоз техники и характера владельца. Посетителям выставки предлагают погрузиться в российскую мотокультуру, где Harley-Davidson символизирует не только свободу, но и преодоление.",
    "tags": [],
-   "openNow": false
+   "openNow": false,
+   "rating": {
+    "score": 5.15,
+    "criteria": {
+     "interests": {
+      "points": 1.65,
+      "max": 3,
+      "note": "museum"
+     },
+     "budget": {
+      "points": 1,
+      "max": 2,
+      "note": "цена не указана"
+     },
+     "completeness": {
+      "points": 2,
+      "max": 2,
+      "note": "адрес, площадка, ссылка, описание, фото, источник KudaGo"
+     },
+     "timing": {
+      "points": 0.5,
+      "max": 2,
+      "note": "будний день"
+     },
+     "promo": {
+      "points": 0,
+      "max": 1,
+      "note": "акция не подтверждена"
+     }
+    }
+   }
   },
   {
    "id": "bfb745957ec1cdfe",
@@ -391,7 +871,37 @@
    "image": "https://media.kudago.com/images/event/f4/c3/f4c39c85f67e8ef2a5e164c97dd74751.jpg",
    "summary": "«Пропавшие в кинохронике» — уникальный рассказ о кинодокументалистах ХХ века от команды «Невский баталист».",
    "tags": [],
-   "openNow": false
+   "openNow": false,
+   "rating": {
+    "score": 6.15,
+    "criteria": {
+     "interests": {
+      "points": 1.65,
+      "max": 3,
+      "note": "museum"
+     },
+     "budget": {
+      "points": 2,
+      "max": 2,
+      "note": "1100 ₽ на двоих"
+     },
+     "completeness": {
+      "points": 2,
+      "max": 2,
+      "note": "адрес, площадка, ссылка, описание, фото, источник KudaGo"
+     },
+     "timing": {
+      "points": 0.5,
+      "max": 2,
+      "note": "будний день"
+     },
+     "promo": {
+      "points": 0,
+      "max": 1,
+      "note": "акция не подтверждена"
+     }
+    }
+   }
   },
   {
    "id": "dc3934d64ffbeb1e",
@@ -411,7 +921,37 @@
    "image": "https://media.kudago.com/images/event/a1/92/a19274ed834ebd9fc4f1f039212ac3ed.jpg",
    "summary": "Головокружительные прыжки с трамплинов, экстремальные акробатические элементы и свободный полёт в воздухе — всё это увидят зрители «ЗБС шоу». Райдеры продемонстрируют трюки в стиле мотофристайла, а огненные спецэффекты и энергичная музыка дополнят их выступление.",
    "tags": [],
-   "openNow": false
+   "openNow": false,
+   "rating": {
+    "score": 5.05,
+    "criteria": {
+     "interests": {
+      "points": 1.35,
+      "max": 3,
+      "note": "active"
+     },
+     "budget": {
+      "points": 1.2,
+      "max": 2,
+      "note": "2800 ₽ на двоих"
+     },
+     "completeness": {
+      "points": 2,
+      "max": 2,
+      "note": "адрес, площадка, ссылка, описание, фото, источник KudaGo"
+     },
+     "timing": {
+      "points": 0.5,
+      "max": 2,
+      "note": "будний день"
+     },
+     "promo": {
+      "points": 0,
+      "max": 1,
+      "note": "акция не подтверждена"
+     }
+    }
+   }
   },
   {
    "id": "53940f5af779c4e3",
@@ -431,7 +971,37 @@
    "image": "https://media.kudago.com/images/event/07/61/0761fef75519b24b9ec2f8d7090c0097.jpg",
    "summary": "Хиты легендарных рок-исполнителей прозвучат в интерпретации симфонического оркестра, рок-группы и солистов оперы.",
    "tags": [],
-   "openNow": false
+   "openNow": false,
+   "rating": {
+    "score": 4.15,
+    "criteria": {
+     "interests": {
+      "points": 1.35,
+      "max": 3,
+      "note": "games"
+     },
+     "budget": {
+      "points": 0.3,
+      "max": 2,
+      "note": "5000 ₽ на двоих"
+     },
+     "completeness": {
+      "points": 2,
+      "max": 2,
+      "note": "адрес, площадка, ссылка, описание, фото, источник KudaGo"
+     },
+     "timing": {
+      "points": 0.5,
+      "max": 2,
+      "note": "будний день"
+     },
+     "promo": {
+      "points": 0,
+      "max": 1,
+      "note": "акция не подтверждена"
+     }
+    }
+   }
   },
   {
    "id": "53da8949d938d771",
@@ -451,7 +1021,37 @@
    "image": "https://media.kudago.com/images/event/66/62/6662232c9f402af6519ad97e339c944f.png",
    "summary": "Бурлеск-дивы, рождественский джаз и сказочные персонажи в пикантном прочтении — шоу от бурлеск-кабаре «Мадам Бум» наполняет декабрьский вечер сиянием зимней сказки и лёгким флиртом.",
    "tags": [],
-   "openNow": false
+   "openNow": false,
+   "rating": {
+    "score": 3.27,
+    "criteria": {
+     "interests": {
+      "points": 1.35,
+      "max": 3,
+      "note": "games"
+     },
+     "budget": {
+      "points": 0.3,
+      "max": 2,
+      "note": "10000 ₽ на двоих"
+     },
+     "completeness": {
+      "points": 1.12,
+      "max": 2,
+      "note": "ссылка, описание, фото, источник KudaGo"
+     },
+     "timing": {
+      "points": 0.5,
+      "max": 2,
+      "note": "будний день"
+     },
+     "promo": {
+      "points": 0,
+      "max": 1,
+      "note": "акция не подтверждена"
+     }
+    }
+   }
   },
   {
    "id": "1589d4a9c906d2dc",
@@ -473,7 +1073,37 @@
    "tags": [
     "timepad"
    ],
-   "openNow": false
+   "openNow": false,
+   "rating": {
+    "score": 4.3,
+    "criteria": {
+     "interests": {
+      "points": 1.65,
+      "max": 3,
+      "note": "museum"
+     },
+     "budget": {
+      "points": 1,
+      "max": 2,
+      "note": "цена не указана"
+     },
+     "completeness": {
+      "points": 1.15,
+      "max": 2,
+      "note": "адрес, ссылка, источник Timepad"
+     },
+     "timing": {
+      "points": 0.5,
+      "max": 2,
+      "note": "будний день"
+     },
+     "promo": {
+      "points": 0,
+      "max": 1,
+      "note": "акция не подтверждена"
+     }
+    }
+   }
   },
   {
    "id": "2a529ea46c763944",
@@ -495,7 +1125,37 @@
    "tags": [
     "timepad"
    ],
-   "openNow": false
+   "openNow": false,
+   "rating": {
+    "score": 4.3,
+    "criteria": {
+     "interests": {
+      "points": 1.65,
+      "max": 3,
+      "note": "museum"
+     },
+     "budget": {
+      "points": 1,
+      "max": 2,
+      "note": "цена не указана"
+     },
+     "completeness": {
+      "points": 1.15,
+      "max": 2,
+      "note": "адрес, ссылка, источник Timepad"
+     },
+     "timing": {
+      "points": 0.5,
+      "max": 2,
+      "note": "будний день"
+     },
+     "promo": {
+      "points": 0,
+      "max": 1,
+      "note": "акция не подтверждена"
+     }
+    }
+   }
   },
   {
    "id": "85d5ce84b59e2af9",
@@ -521,7 +1181,37 @@
    "mergedFrom": [
     "Timepad",
     "Timepad"
-   ]
+   ],
+   "rating": {
+    "score": 5.25,
+    "criteria": {
+     "interests": {
+      "points": 2.25,
+      "max": 3,
+      "note": "theatre"
+     },
+     "budget": {
+      "points": 1,
+      "max": 2,
+      "note": "цена не указана"
+     },
+     "completeness": {
+      "points": 1.5,
+      "max": 2,
+      "note": "адрес, ссылка, описание, источник Timepad"
+     },
+     "timing": {
+      "points": 0.5,
+      "max": 2,
+      "note": "будний день"
+     },
+     "promo": {
+      "points": 0,
+      "max": 1,
+      "note": "акция не подтверждена"
+     }
+    }
+   }
   },
   {
    "id": "0578ef6ba53c45d6",
@@ -548,7 +1238,37 @@
     "Timepad",
     "Timepad",
     "Timepad"
-   ]
+   ],
+   "rating": {
+    "score": 4.65,
+    "criteria": {
+     "interests": {
+      "points": 1.65,
+      "max": 3,
+      "note": "museum"
+     },
+     "budget": {
+      "points": 1,
+      "max": 2,
+      "note": "цена не указана"
+     },
+     "completeness": {
+      "points": 1.5,
+      "max": 2,
+      "note": "адрес, ссылка, описание, источник Timepad"
+     },
+     "timing": {
+      "points": 0.5,
+      "max": 2,
+      "note": "будний день"
+     },
+     "promo": {
+      "points": 0,
+      "max": 1,
+      "note": "акция не подтверждена"
+     }
+    }
+   }
   },
   {
    "id": "d2fd3cce729e998c",
@@ -573,7 +1293,37 @@
    "openNow": false,
    "mergedFrom": [
     "Timepad"
-   ]
+   ],
+   "rating": {
+    "score": 4.65,
+    "criteria": {
+     "interests": {
+      "points": 1.65,
+      "max": 3,
+      "note": "museum"
+     },
+     "budget": {
+      "points": 1,
+      "max": 2,
+      "note": "цена не указана"
+     },
+     "completeness": {
+      "points": 1.5,
+      "max": 2,
+      "note": "адрес, ссылка, описание, источник Timepad"
+     },
+     "timing": {
+      "points": 0.5,
+      "max": 2,
+      "note": "будний день"
+     },
+     "promo": {
+      "points": 0,
+      "max": 1,
+      "note": "акция не подтверждена"
+     }
+    }
+   }
   },
   {
    "id": "c04aa35b55ff1005",
@@ -598,7 +1348,37 @@
    "openNow": false,
    "mergedFrom": [
     "Timepad"
-   ]
+   ],
+   "rating": {
+    "score": 4.65,
+    "criteria": {
+     "interests": {
+      "points": 1.65,
+      "max": 3,
+      "note": "museum"
+     },
+     "budget": {
+      "points": 1,
+      "max": 2,
+      "note": "цена не указана"
+     },
+     "completeness": {
+      "points": 1.5,
+      "max": 2,
+      "note": "адрес, ссылка, описание, источник Timepad"
+     },
+     "timing": {
+      "points": 0.5,
+      "max": 2,
+      "note": "будний день"
+     },
+     "promo": {
+      "points": 0,
+      "max": 1,
+      "note": "акция не подтверждена"
+     }
+    }
+   }
   },
   {
    "id": "e6a9000ec1b351d0",
@@ -620,7 +1400,37 @@
    "tags": [
     "timepad"
    ],
-   "openNow": false
+   "openNow": false,
+   "rating": {
+    "score": 4.35,
+    "criteria": {
+     "interests": {
+      "points": 1.35,
+      "max": 3,
+      "note": "games"
+     },
+     "budget": {
+      "points": 1,
+      "max": 2,
+      "note": "цена не указана"
+     },
+     "completeness": {
+      "points": 1.5,
+      "max": 2,
+      "note": "адрес, ссылка, описание, источник Timepad"
+     },
+     "timing": {
+      "points": 0.5,
+      "max": 2,
+      "note": "будний день"
+     },
+     "promo": {
+      "points": 0,
+      "max": 1,
+      "note": "акция не подтверждена"
+     }
+    }
+   }
   },
   {
    "id": "bc93d784deb68867",
@@ -642,7 +1452,37 @@
    "tags": [
     "timepad"
    ],
-   "openNow": false
+   "openNow": false,
+   "rating": {
+    "score": 4.35,
+    "criteria": {
+     "interests": {
+      "points": 1.35,
+      "max": 3,
+      "note": "games"
+     },
+     "budget": {
+      "points": 1,
+      "max": 2,
+      "note": "цена не указана"
+     },
+     "completeness": {
+      "points": 1.5,
+      "max": 2,
+      "note": "адрес, ссылка, описание, источник Timepad"
+     },
+     "timing": {
+      "points": 0.5,
+      "max": 2,
+      "note": "будний день"
+     },
+     "promo": {
+      "points": 0,
+      "max": 1,
+      "note": "акция не подтверждена"
+     }
+    }
+   }
   },
   {
    "id": "595fdab1ca905292",
@@ -665,7 +1505,37 @@
    "openNow": false,
    "mergedFrom": [
     "Аврора"
-   ]
+   ],
+   "rating": {
+    "score": 6.9,
+    "criteria": {
+     "interests": {
+      "points": 2.4,
+      "max": 3,
+      "note": "cinema"
+     },
+     "budget": {
+      "points": 2,
+      "max": 2,
+      "note": "800 ₽ на двоих"
+     },
+     "completeness": {
+      "points": 2,
+      "max": 2,
+      "note": "адрес, площадка, ссылка, описание, фото, источник Аврора"
+     },
+     "timing": {
+      "points": 0.5,
+      "max": 2,
+      "note": "будний день"
+     },
+     "promo": {
+      "points": 0,
+      "max": 1,
+      "note": "акция не подтверждена"
+     }
+    }
+   }
   },
   {
    "id": "fe9a0faf18c06167",
@@ -687,7 +1557,37 @@
    "tags": [
     "timepad"
    ],
-   "openNow": false
+   "openNow": false,
+   "rating": {
+    "score": 5.25,
+    "criteria": {
+     "interests": {
+      "points": 2.25,
+      "max": 3,
+      "note": "theatre"
+     },
+     "budget": {
+      "points": 1,
+      "max": 2,
+      "note": "цена не указана"
+     },
+     "completeness": {
+      "points": 1.5,
+      "max": 2,
+      "note": "адрес, ссылка, описание, источник Timepad"
+     },
+     "timing": {
+      "points": 0.5,
+      "max": 2,
+      "note": "будний день"
+     },
+     "promo": {
+      "points": 0,
+      "max": 1,
+      "note": "акция не подтверждена"
+     }
+    }
+   }
   },
   {
    "id": "88c3cd6e1eee1ae3",
@@ -709,7 +1609,37 @@
    "tags": [
     "timepad"
    ],
-   "openNow": false
+   "openNow": false,
+   "rating": {
+    "score": 4.9,
+    "criteria": {
+     "interests": {
+      "points": 2.25,
+      "max": 3,
+      "note": "theatre"
+     },
+     "budget": {
+      "points": 1,
+      "max": 2,
+      "note": "цена не указана"
+     },
+     "completeness": {
+      "points": 1.15,
+      "max": 2,
+      "note": "адрес, ссылка, источник Timepad"
+     },
+     "timing": {
+      "points": 0.5,
+      "max": 2,
+      "note": "будний день"
+     },
+     "promo": {
+      "points": 0,
+      "max": 1,
+      "note": "акция не подтверждена"
+     }
+    }
+   }
   },
   {
    "id": "7eaa365bd5297ed2",
@@ -729,7 +1659,37 @@
    "image": "https://kassa.rambler.ru/s/StaticContent/P/Aimg/2612/01/261201162210219.jpg",
    "summary": "Екатерина II всегда знала, что ее преемником станет не сын Павел, а любимый внук Александр. С самых ранних лет его воспитывали как будущего правителя — в жесткой дисциплине и с блестящим образованием.",
    "tags": [],
-   "openNow": false
+   "openNow": false,
+   "rating": {
+    "score": 6.9,
+    "criteria": {
+     "interests": {
+      "points": 2.4,
+      "max": 3,
+      "note": "cinema"
+     },
+     "budget": {
+      "points": 2,
+      "max": 2,
+      "note": "800 ₽ на двоих"
+     },
+     "completeness": {
+      "points": 2,
+      "max": 2,
+      "note": "адрес, площадка, ссылка, описание, фото, источник Аврора"
+     },
+     "timing": {
+      "points": 0.5,
+      "max": 2,
+      "note": "будний день"
+     },
+     "promo": {
+      "points": 0,
+      "max": 1,
+      "note": "акция не подтверждена"
+     }
+    }
+   }
   },
   {
    "id": "ed529a7141562f20",
@@ -751,7 +1711,37 @@
    "tags": [
     "timepad"
    ],
-   "openNow": false
+   "openNow": false,
+   "rating": {
+    "score": 4.9,
+    "criteria": {
+     "interests": {
+      "points": 2.25,
+      "max": 3,
+      "note": "theatre"
+     },
+     "budget": {
+      "points": 1,
+      "max": 2,
+      "note": "цена не указана"
+     },
+     "completeness": {
+      "points": 1.15,
+      "max": 2,
+      "note": "адрес, ссылка, источник Timepad"
+     },
+     "timing": {
+      "points": 0.5,
+      "max": 2,
+      "note": "будний день"
+     },
+     "promo": {
+      "points": 0,
+      "max": 1,
+      "note": "акция не подтверждена"
+     }
+    }
+   }
   },
   {
    "id": "bf6242477c1929f6",
@@ -771,7 +1761,37 @@
    "image": "https://cdn.burocultura.ru/movies/rozhdenie-imperii-2026/poster-original-874ef473.webp",
    "summary": "Вернувшись на родину после Великого посольства, Петр Первый вступает в затяжную войну со Швецией за выход к морю. На пути к большой победе его ждут серьезные испытания: разочарования, обман и предател",
    "tags": [],
-   "openNow": false
+   "openNow": false,
+   "rating": {
+    "score": 6.9,
+    "criteria": {
+     "interests": {
+      "points": 2.4,
+      "max": 3,
+      "note": "cinema"
+     },
+     "budget": {
+      "points": 2,
+      "max": 2,
+      "note": "900 ₽ на двоих"
+     },
+     "completeness": {
+      "points": 2,
+      "max": 2,
+      "note": "адрес, площадка, ссылка, описание, фото, источник Аврора"
+     },
+     "timing": {
+      "points": 0.5,
+      "max": 2,
+      "note": "будний день"
+     },
+     "promo": {
+      "points": 0,
+      "max": 1,
+      "note": "акция не подтверждена"
+     }
+    }
+   }
   },
   {
    "id": "33baca12adcf9590",
@@ -793,7 +1813,37 @@
    "tags": [
     "timepad"
    ],
-   "openNow": false
+   "openNow": false,
+   "rating": {
+    "score": 4.9,
+    "criteria": {
+     "interests": {
+      "points": 2.25,
+      "max": 3,
+      "note": "theatre"
+     },
+     "budget": {
+      "points": 1,
+      "max": 2,
+      "note": "цена не указана"
+     },
+     "completeness": {
+      "points": 1.15,
+      "max": 2,
+      "note": "адрес, ссылка, источник Timepad"
+     },
+     "timing": {
+      "points": 0.5,
+      "max": 2,
+      "note": "будний день"
+     },
+     "promo": {
+      "points": 0,
+      "max": 1,
+      "note": "акция не подтверждена"
+     }
+    }
+   }
   },
   {
    "id": "38977a0d11630586",
@@ -815,7 +1865,37 @@
    "tags": [
     "timepad"
    ],
-   "openNow": false
+   "openNow": false,
+   "rating": {
+    "score": 4.9,
+    "criteria": {
+     "interests": {
+      "points": 2.25,
+      "max": 3,
+      "note": "theatre"
+     },
+     "budget": {
+      "points": 1,
+      "max": 2,
+      "note": "цена не указана"
+     },
+     "completeness": {
+      "points": 1.15,
+      "max": 2,
+      "note": "адрес, ссылка, источник Timepad"
+     },
+     "timing": {
+      "points": 0.5,
+      "max": 2,
+      "note": "будний день"
+     },
+     "promo": {
+      "points": 0,
+      "max": 1,
+      "note": "акция не подтверждена"
+     }
+    }
+   }
   },
   {
    "id": "f539ac26f8d9ee7e",
@@ -835,7 +1915,37 @@
    "image": "https://cdn.burocultura.ru/movies/lilya-2026/poster-original-163cc4e3.webp",
    "summary": "1915 год, Первая мировая война. В Петрограде молодой поэт-футурист Владимир Маяковский знакомится с семейной парой — Лилей и Осипом Бриками. Он читает им свою поэму «Облако в штанах», Лиля и Осип сраз",
    "tags": [],
-   "openNow": false
+   "openNow": false,
+   "rating": {
+    "score": 6.9,
+    "criteria": {
+     "interests": {
+      "points": 2.4,
+      "max": 3,
+      "note": "cinema"
+     },
+     "budget": {
+      "points": 2,
+      "max": 2,
+      "note": "900 ₽ на двоих"
+     },
+     "completeness": {
+      "points": 2,
+      "max": 2,
+      "note": "адрес, площадка, ссылка, описание, фото, источник Аврора"
+     },
+     "timing": {
+      "points": 0.5,
+      "max": 2,
+      "note": "будний день"
+     },
+     "promo": {
+      "points": 0,
+      "max": 1,
+      "note": "акция не подтверждена"
+     }
+    }
+   }
   },
   {
    "id": "48a0bd4f4c98b29e",
@@ -857,7 +1967,37 @@
    "tags": [
     "timepad"
    ],
-   "openNow": false
+   "openNow": false,
+   "rating": {
+    "score": 4.35,
+    "criteria": {
+     "interests": {
+      "points": 1.35,
+      "max": 3,
+      "note": "games"
+     },
+     "budget": {
+      "points": 1,
+      "max": 2,
+      "note": "цена не указана"
+     },
+     "completeness": {
+      "points": 1.5,
+      "max": 2,
+      "note": "адрес, ссылка, описание, источник Timepad"
+     },
+     "timing": {
+      "points": 0.5,
+      "max": 2,
+      "note": "будний день"
+     },
+     "promo": {
+      "points": 0,
+      "max": 1,
+      "note": "акция не подтверждена"
+     }
+    }
+   }
   },
   {
    "id": "870831501cc653fc",
@@ -879,7 +2019,37 @@
    "tags": [
     "timepad"
    ],
-   "openNow": false
+   "openNow": false,
+   "rating": {
+    "score": 4.9,
+    "criteria": {
+     "interests": {
+      "points": 2.25,
+      "max": 3,
+      "note": "theatre"
+     },
+     "budget": {
+      "points": 1,
+      "max": 2,
+      "note": "цена не указана"
+     },
+     "completeness": {
+      "points": 1.15,
+      "max": 2,
+      "note": "адрес, ссылка, источник Timepad"
+     },
+     "timing": {
+      "points": 0.5,
+      "max": 2,
+      "note": "будний день"
+     },
+     "promo": {
+      "points": 0,
+      "max": 1,
+      "note": "акция не подтверждена"
+     }
+    }
+   }
   },
   {
    "id": "1931550744d53665",
@@ -901,7 +2071,37 @@
    "tags": [
     "timepad"
    ],
-   "openNow": false
+   "openNow": false,
+   "rating": {
+    "score": 3.7,
+    "criteria": {
+     "interests": {
+      "points": 1.05,
+      "max": 3,
+      "note": "lecture"
+     },
+     "budget": {
+      "points": 1,
+      "max": 2,
+      "note": "цена не указана"
+     },
+     "completeness": {
+      "points": 1.15,
+      "max": 2,
+      "note": "адрес, ссылка, источник Timepad"
+     },
+     "timing": {
+      "points": 0.5,
+      "max": 2,
+      "note": "будний день"
+     },
+     "promo": {
+      "points": 0,
+      "max": 1,
+      "note": "акция не подтверждена"
+     }
+    }
+   }
   },
   {
    "id": "d0ed16d9ae69f6ef",
@@ -923,7 +2123,37 @@
    "tags": [
     "timepad"
    ],
-   "openNow": false
+   "openNow": false,
+   "rating": {
+    "score": 4.35,
+    "criteria": {
+     "interests": {
+      "points": 1.35,
+      "max": 3,
+      "note": "games"
+     },
+     "budget": {
+      "points": 1,
+      "max": 2,
+      "note": "цена не указана"
+     },
+     "completeness": {
+      "points": 1.5,
+      "max": 2,
+      "note": "адрес, ссылка, описание, источник Timepad"
+     },
+     "timing": {
+      "points": 0.5,
+      "max": 2,
+      "note": "будний день"
+     },
+     "promo": {
+      "points": 0,
+      "max": 1,
+      "note": "акция не подтверждена"
+     }
+    }
+   }
   },
   {
    "id": "6ec491b43df23c69",
@@ -945,7 +2175,37 @@
    "tags": [
     "timepad"
    ],
-   "openNow": false
+   "openNow": false,
+   "rating": {
+    "score": 4.05,
+    "criteria": {
+     "interests": {
+      "points": 1.05,
+      "max": 3,
+      "note": "lecture"
+     },
+     "budget": {
+      "points": 1,
+      "max": 2,
+      "note": "цена не указана"
+     },
+     "completeness": {
+      "points": 1.5,
+      "max": 2,
+      "note": "адрес, ссылка, описание, источник Timepad"
+     },
+     "timing": {
+      "points": 0.5,
+      "max": 2,
+      "note": "будний день"
+     },
+     "promo": {
+      "points": 0,
+      "max": 1,
+      "note": "акция не подтверждена"
+     }
+    }
+   }
   },
   {
    "id": "dba611ba06a061b2",
@@ -967,7 +2227,37 @@
    "tags": [
     "timepad"
    ],
-   "openNow": false
+   "openNow": false,
+   "rating": {
+    "score": 4.35,
+    "criteria": {
+     "interests": {
+      "points": 1.35,
+      "max": 3,
+      "note": "games"
+     },
+     "budget": {
+      "points": 1,
+      "max": 2,
+      "note": "цена не указана"
+     },
+     "completeness": {
+      "points": 1.5,
+      "max": 2,
+      "note": "адрес, ссылка, описание, источник Timepad"
+     },
+     "timing": {
+      "points": 0.5,
+      "max": 2,
+      "note": "будний день"
+     },
+     "promo": {
+      "points": 0,
+      "max": 1,
+      "note": "акция не подтверждена"
+     }
+    }
+   }
   },
   {
    "id": "7a1ba1a44bf218dd",
@@ -987,7 +2277,37 @@
    "image": null,
    "summary": "Сегодня, 3 декабря, в 17.00 состоится артист-ток «Художники-универсанты в современном искусстве Петербурга» — заключительное мероприятие в рамках выставки «Художник и Философ» Валерия Савчука и Владимира Комельфо в музее современных искусст",
    "tags": [],
-   "openNow": false
+   "openNow": false,
+   "rating": {
+    "score": 4.9,
+    "criteria": {
+     "interests": {
+      "points": 1.65,
+      "max": 3,
+      "note": "museum"
+     },
+     "budget": {
+      "points": 2,
+      "max": 2,
+      "note": "бесплатно"
+     },
+     "completeness": {
+      "points": 0.75,
+      "max": 2,
+      "note": "ссылка, описание, источник VK"
+     },
+     "timing": {
+      "points": 0.5,
+      "max": 2,
+      "note": "будний день"
+     },
+     "promo": {
+      "points": 0,
+      "max": 1,
+      "note": "акция не подтверждена"
+     }
+    }
+   }
   },
   {
    "id": "92c9116888da0362",
@@ -1009,7 +2329,37 @@
    "tags": [
     "timepad"
    ],
-   "openNow": false
+   "openNow": false,
+   "rating": {
+    "score": 4.9,
+    "criteria": {
+     "interests": {
+      "points": 2.25,
+      "max": 3,
+      "note": "theatre"
+     },
+     "budget": {
+      "points": 1,
+      "max": 2,
+      "note": "цена не указана"
+     },
+     "completeness": {
+      "points": 1.15,
+      "max": 2,
+      "note": "адрес, ссылка, источник Timepad"
+     },
+     "timing": {
+      "points": 0.5,
+      "max": 2,
+      "note": "будний день"
+     },
+     "promo": {
+      "points": 0,
+      "max": 1,
+      "note": "акция не подтверждена"
+     }
+    }
+   }
   },
   {
    "id": "4b0d867366c28fc9",
@@ -1029,7 +2379,37 @@
    "image": "https://kassa.rambler.ru/s/StaticContent/P/Aimg/2611/17/261117183037631.jpg",
    "summary": "Юная Майя обладает феноменальным голосом и мгновенно становится сенсацией большой сцены. Невероятный успех вызывает зависть у признанных примадонн, и вокруг певицы складывается заговор. Майя открывает",
    "tags": [],
-   "openNow": false
+   "openNow": false,
+   "rating": {
+    "score": 6.9,
+    "criteria": {
+     "interests": {
+      "points": 2.4,
+      "max": 3,
+      "note": "cinema"
+     },
+     "budget": {
+      "points": 2,
+      "max": 2,
+      "note": "1000 ₽ на двоих"
+     },
+     "completeness": {
+      "points": 2,
+      "max": 2,
+      "note": "адрес, площадка, ссылка, описание, фото, источник Аврора"
+     },
+     "timing": {
+      "points": 0.5,
+      "max": 2,
+      "note": "будний день"
+     },
+     "promo": {
+      "points": 0,
+      "max": 1,
+      "note": "акция не подтверждена"
+     }
+    }
+   }
   },
   {
    "id": "1ad0e9b44bf19480",
@@ -1051,7 +2431,37 @@
    "tags": [
     "timepad"
    ],
-   "openNow": false
+   "openNow": false,
+   "rating": {
+    "score": 5.75,
+    "criteria": {
+     "interests": {
+      "points": 1.65,
+      "max": 3,
+      "note": "museum"
+     },
+     "budget": {
+      "points": 1,
+      "max": 2,
+      "note": "цена не указана"
+     },
+     "completeness": {
+      "points": 1.5,
+      "max": 2,
+      "note": "адрес, ссылка, описание, источник Timepad"
+     },
+     "timing": {
+      "points": 1.6,
+      "max": 2,
+      "note": "будний день"
+     },
+     "promo": {
+      "points": 0,
+      "max": 1,
+      "note": "акция не подтверждена"
+     }
+    }
+   }
   },
   {
    "id": "6509f8d9d2ad0128",
@@ -1073,7 +2483,37 @@
    "tags": [
     "timepad"
    ],
-   "openNow": false
+   "openNow": false,
+   "rating": {
+    "score": 4.8,
+    "criteria": {
+     "interests": {
+      "points": 1.05,
+      "max": 3,
+      "note": "lecture"
+     },
+     "budget": {
+      "points": 1,
+      "max": 2,
+      "note": "цена не указана"
+     },
+     "completeness": {
+      "points": 1.15,
+      "max": 2,
+      "note": "адрес, ссылка, источник Timepad"
+     },
+     "timing": {
+      "points": 1.6,
+      "max": 2,
+      "note": "будний день"
+     },
+     "promo": {
+      "points": 0,
+      "max": 1,
+      "note": "акция не подтверждена"
+     }
+    }
+   }
   },
   {
    "id": "e486c0964143393c",
@@ -1093,7 +2533,37 @@
    "image": null,
    "summary": null,
    "tags": [],
-   "openNow": false
+   "openNow": false,
+   "rating": {
+    "score": 7.15,
+    "criteria": {
+     "interests": {
+      "points": 3,
+      "max": 3,
+      "note": "musical"
+     },
+     "budget": {
+      "points": 1,
+      "max": 2,
+      "note": "цена не указана"
+     },
+     "completeness": {
+      "points": 1.55,
+      "max": 2,
+      "note": "адрес, площадка, ссылка, источник Театр музыкальной комедии"
+     },
+     "timing": {
+      "points": 1.6,
+      "max": 2,
+      "note": "будний день"
+     },
+     "promo": {
+      "points": 0,
+      "max": 1,
+      "note": "акция не подтверждена"
+     }
+    }
+   }
   },
   {
    "id": "d7fa45f62bc9478e",
@@ -1115,7 +2585,37 @@
    "tags": [
     "telegram"
    ],
-   "openNow": false
+   "openNow": false,
+   "rating": {
+    "score": 6.1,
+    "criteria": {
+     "interests": {
+      "points": 2.25,
+      "max": 3,
+      "note": "theatre"
+     },
+     "budget": {
+      "points": 1,
+      "max": 2,
+      "note": "цена не указана"
+     },
+     "completeness": {
+      "points": 1.25,
+      "max": 2,
+      "note": "адрес, ссылка, описание, источник Telegram @votkuda"
+     },
+     "timing": {
+      "points": 1.6,
+      "max": 2,
+      "note": "будний день"
+     },
+     "promo": {
+      "points": 0,
+      "max": 1,
+      "note": "акция не подтверждена"
+     }
+    }
+   }
   },
   {
    "id": "2abf228ddf32d70b",
@@ -1137,7 +2637,37 @@
    "tags": [
     "afisha"
    ],
-   "openNow": false
+   "openNow": false,
+   "rating": {
+    "score": 6.15,
+    "criteria": {
+     "interests": {
+      "points": 2.25,
+      "max": 3,
+      "note": "concert"
+     },
+     "budget": {
+      "points": 0.3,
+      "max": 2,
+      "note": "4000 ₽ на двоих"
+     },
+     "completeness": {
+      "points": 2,
+      "max": 2,
+      "note": "адрес, площадка, ссылка, описание, фото, источник Яндекс Афиша"
+     },
+     "timing": {
+      "points": 1.6,
+      "max": 2,
+      "note": "будний день"
+     },
+     "promo": {
+      "points": 0,
+      "max": 1,
+      "note": "акция не подтверждена"
+     }
+    }
+   }
   },
   {
    "id": "661f31be5d3a06d0",
@@ -1159,7 +2689,37 @@
    "tags": [
     "afisha"
    ],
-   "openNow": false
+   "openNow": false,
+   "rating": {
+    "score": 7.85,
+    "criteria": {
+     "interests": {
+      "points": 2.25,
+      "max": 3,
+      "note": "concert"
+     },
+     "budget": {
+      "points": 2,
+      "max": 2,
+      "note": "1600 ₽ на двоих"
+     },
+     "completeness": {
+      "points": 2,
+      "max": 2,
+      "note": "адрес, площадка, ссылка, описание, фото, источник Яндекс Афиша"
+     },
+     "timing": {
+      "points": 1.6,
+      "max": 2,
+      "note": "будний день"
+     },
+     "promo": {
+      "points": 0,
+      "max": 1,
+      "note": "акция не подтверждена"
+     }
+    }
+   }
   },
   {
    "id": "21a751a74c35436e",
@@ -1179,7 +2739,37 @@
    "image": "https://cdn.burocultura.ru/movies/mazerati-2026/poster-original-52013a0b.webp",
    "summary": "В 1914 году Альфьери Мазерати открывает автомастерскую, а вскоре вместе с младшими братьями Биндо и Эрнесто они конструируют свой первый спортивный автомобиль. Их путь начинается в небольшой мастерско",
    "tags": [],
-   "openNow": false
+   "openNow": false,
+   "rating": {
+    "score": 8,
+    "criteria": {
+     "interests": {
+      "points": 2.4,
+      "max": 3,
+      "note": "cinema"
+     },
+     "budget": {
+      "points": 2,
+      "max": 2,
+      "note": "1100 ₽ на двоих"
+     },
+     "completeness": {
+      "points": 2,
+      "max": 2,
+      "note": "адрес, площадка, ссылка, описание, фото, источник Аврора"
+     },
+     "timing": {
+      "points": 1.6,
+      "max": 2,
+      "note": "будний день"
+     },
+     "promo": {
+      "points": 0,
+      "max": 1,
+      "note": "акция не подтверждена"
+     }
+    }
+   }
   },
   {
    "id": "dd4b7dce591b741c",
@@ -1199,7 +2789,37 @@
    "image": "https://cdn.burocultura.ru/movies/golodnye-igry-rassvet-zhatvy-2026/poster-original-ee4cdce8.webp",
    "summary": "Действие фильма будет происходить за 24 года до событий оригинальной трилогии. Молодой Хеймитч Эбернети из 12-го Дистрикта участвует в легендарных 50-х Голодных играх. Но шансов уцелеть у него немного",
    "tags": [],
-   "openNow": false
+   "openNow": false,
+   "rating": {
+    "score": 8,
+    "criteria": {
+     "interests": {
+      "points": 2.4,
+      "max": 3,
+      "note": "cinema"
+     },
+     "budget": {
+      "points": 2,
+      "max": 2,
+      "note": "1100 ₽ на двоих"
+     },
+     "completeness": {
+      "points": 2,
+      "max": 2,
+      "note": "адрес, площадка, ссылка, описание, фото, источник Аврора"
+     },
+     "timing": {
+      "points": 1.6,
+      "max": 2,
+      "note": "будний день"
+     },
+     "promo": {
+      "points": 0,
+      "max": 1,
+      "note": "акция не подтверждена"
+     }
+    }
+   }
   },
   {
    "id": "e3b415e9522362f2",
@@ -1219,7 +2839,37 @@
    "image": "https://kassa.rambler.ru/s/StaticContent/P/Aimg/2611/12/261112152621121.jpg",
    "summary": "В лагерь альпинистов ночью с опозданием на два дня прибывает человек-загадка Дмитрий Зорин, который сразу начинает раздражать всех вокруг. Никто не знает, кто он и зачем здесь, но в составе группы люб",
    "tags": [],
-   "openNow": false
+   "openNow": false,
+   "rating": {
+    "score": 8,
+    "criteria": {
+     "interests": {
+      "points": 2.4,
+      "max": 3,
+      "note": "cinema"
+     },
+     "budget": {
+      "points": 2,
+      "max": 2,
+      "note": "1100 ₽ на двоих"
+     },
+     "completeness": {
+      "points": 2,
+      "max": 2,
+      "note": "адрес, площадка, ссылка, описание, фото, источник Аврора"
+     },
+     "timing": {
+      "points": 1.6,
+      "max": 2,
+      "note": "будний день"
+     },
+     "promo": {
+      "points": 0,
+      "max": 1,
+      "note": "акция не подтверждена"
+     }
+    }
+   }
   },
   {
    "id": "db8a3ce4f88e98ab",
@@ -1239,7 +2889,37 @@
    "image": null,
    "summary": "Два повода окунуться в рождественскую атмосферу 🎄 Декабрь – время чудес, уюта и творчества. А в выставочном зале «Арт‑Курорт» в Сестрорецке есть сразу два повода наполнить эти дни теплом. 🎨 4 декабря в 15:00 откроется особенная выставка «",
    "tags": [],
-   "openNow": false
+   "openNow": false,
+   "rating": {
+    "score": 4.9,
+    "criteria": {
+     "interests": {
+      "points": 1.65,
+      "max": 3,
+      "note": "museum"
+     },
+     "budget": {
+      "points": 2,
+      "max": 2,
+      "note": "бесплатно"
+     },
+     "completeness": {
+      "points": 0.75,
+      "max": 2,
+      "note": "ссылка, описание, источник VK visitpetersburg"
+     },
+     "timing": {
+      "points": 0.5,
+      "max": 2,
+      "note": "будний день"
+     },
+     "promo": {
+      "points": 0,
+      "max": 1,
+      "note": "акция не подтверждена"
+     }
+    }
+   }
   },
   {
    "id": "5c63ad12c301c187",
@@ -1259,7 +2939,37 @@
    "image": null,
    "summary": "Большой танцевальный джем «БАЛФЕСТ IV» В Петербурге состоится открытие танцевального фестиваля, который объединит любителей различных направлений парного танца. Гости смогут познакомиться с танцевальными сообществами, попробовать новые движ",
    "tags": [],
-   "openNow": false
+   "openNow": false,
+   "rating": {
+    "score": 7.15,
+    "criteria": {
+     "interests": {
+      "points": 3,
+      "max": 3,
+      "note": "dance"
+     },
+     "budget": {
+      "points": 2,
+      "max": 2,
+      "note": "бесплатно"
+     },
+     "completeness": {
+      "points": 1.65,
+      "max": 2,
+      "note": "адрес, площадка, ссылка, описание, источник VK afishaspbfree"
+     },
+     "timing": {
+      "points": 0.5,
+      "max": 2,
+      "note": "будний день"
+     },
+     "promo": {
+      "points": 0,
+      "max": 1,
+      "note": "акция не подтверждена"
+     }
+    }
+   }
   },
   {
    "id": "836c35fb5c842cc1",
@@ -1279,7 +2989,37 @@
    "image": null,
    "summary": null,
    "tags": [],
-   "openNow": false
+   "openNow": false,
+   "rating": {
+    "score": 7.15,
+    "criteria": {
+     "interests": {
+      "points": 3,
+      "max": 3,
+      "note": "musical"
+     },
+     "budget": {
+      "points": 1,
+      "max": 2,
+      "note": "цена не указана"
+     },
+     "completeness": {
+      "points": 1.55,
+      "max": 2,
+      "note": "адрес, площадка, ссылка, источник Театр музыкальной комедии"
+     },
+     "timing": {
+      "points": 1.6,
+      "max": 2,
+      "note": "будний день"
+     },
+     "promo": {
+      "points": 0,
+      "max": 1,
+      "note": "акция не подтверждена"
+     }
+    }
+   }
   },
   {
    "id": "b6bce59be497c33b",
@@ -1299,7 +3039,37 @@
    "image": null,
    "summary": null,
    "tags": [],
-   "openNow": false
+   "openNow": false,
+   "rating": {
+    "score": 7.15,
+    "criteria": {
+     "interests": {
+      "points": 3,
+      "max": 3,
+      "note": "musical"
+     },
+     "budget": {
+      "points": 1,
+      "max": 2,
+      "note": "цена не указана"
+     },
+     "completeness": {
+      "points": 1.55,
+      "max": 2,
+      "note": "адрес, площадка, ссылка, источник Театр музыкальной комедии"
+     },
+     "timing": {
+      "points": 1.6,
+      "max": 2,
+      "note": "будний день"
+     },
+     "promo": {
+      "points": 0,
+      "max": 1,
+      "note": "акция не подтверждена"
+     }
+    }
+   }
   },
   {
    "id": "e022a9c7264a0cc6",
@@ -1319,7 +3089,37 @@
    "image": null,
    "summary": "Восхитительная музыка со скидкой 30% в Оранжерее Таврического сада 😍Стоимость по нашему промокоду: 1750 рублей вместо 2500 ✨4 декабря, 19:00 (пт) - Саундтреки при свечах. «Гарри Поттер», «Игра Престолов» и др. в оранжерее В программе вечер",
    "tags": [],
-   "openNow": false
+   "openNow": false,
+   "rating": {
+    "score": 6.85,
+    "criteria": {
+     "interests": {
+      "points": 3,
+      "max": 3,
+      "note": "musical"
+     },
+     "budget": {
+      "points": 1,
+      "max": 2,
+      "note": "цена не указана"
+     },
+     "completeness": {
+      "points": 1.25,
+      "max": 2,
+      "note": "адрес, ссылка, описание, источник VK nbrod"
+     },
+     "timing": {
+      "points": 1.6,
+      "max": 2,
+      "note": "будний день"
+     },
+     "promo": {
+      "points": 0,
+      "max": 1,
+      "note": "акция не подтверждена"
+     }
+    }
+   }
   },
   {
    "id": "1535aa5a9ef02378",
@@ -1339,7 +3139,37 @@
    "image": null,
    "summary": "Волшебная атмосфера во Владимирском дворце: экскурсии и концерты декабря со скидкой 30% 🎁Стоимость по нашему промокоду: 2100-3500 рублей вместо 2999-4999 Приглашаем вас в один из самых красивых дворцов Петербурга — дворец Великого князя Вл",
    "tags": [],
-   "openNow": false
+   "openNow": false,
+   "rating": {
+    "score": 6.1,
+    "criteria": {
+     "interests": {
+      "points": 2.25,
+      "max": 3,
+      "note": "theatre"
+     },
+     "budget": {
+      "points": 1,
+      "max": 2,
+      "note": "цена не указана"
+     },
+     "completeness": {
+      "points": 1.25,
+      "max": 2,
+      "note": "адрес, ссылка, описание, источник VK nbrod"
+     },
+     "timing": {
+      "points": 1.6,
+      "max": 2,
+      "note": "будний день"
+     },
+     "promo": {
+      "points": 0,
+      "max": 1,
+      "note": "акция не подтверждена"
+     }
+    }
+   }
   },
   {
    "id": "d8019aba680579b9",
@@ -1359,7 +3189,90 @@
    "image": null,
    "summary": "✅[club242684563|4 декабря], в пятницу, приглашаем вас на 3-й отборочный тур фестиваля [club13342431|МотоДжем-2027] новый сезон которого ежегодно стартует в октябре, после закрытия мотосезона в Петербурге, в клубе [club308074|MONEY HONEY] на",
    "tags": [],
-   "openNow": false
+   "openNow": false,
+   "rating": {
+    "score": 6.6,
+    "criteria": {
+     "interests": {
+      "points": 2.25,
+      "max": 3,
+      "note": "theatre"
+     },
+     "budget": {
+      "points": 2,
+      "max": 2,
+      "note": "бесплатно"
+     },
+     "completeness": {
+      "points": 0.75,
+      "max": 2,
+      "note": "ссылка, описание, источник VK 1afishaspb"
+     },
+     "timing": {
+      "points": 1.6,
+      "max": 2,
+      "note": "будний день"
+     },
+     "promo": {
+      "points": 0,
+      "max": 1,
+      "note": "акция не подтверждена"
+     }
+    }
+   }
+  },
+  {
+   "id": "b79f51272355b616",
+   "title": "МакSим",
+   "category": "concert",
+   "categoryLabel": "Живая музыка",
+   "venue": "Ледовый Дворец",
+   "address": "пр. Пятилеток, 1 (метро Пр.Большевиков)",
+   "start": "2026-12-04T16:00:00.000Z",
+   "finish": null,
+   "priceMin": 10000,
+   "priceMax": 10000,
+   "free": false,
+   "url": "https://spb.kassir.ru/koncert/maksim-5c2605c258d0c",
+   "booking": "https://spb.kassir.ru/koncert/maksim-5c2605c258d0c",
+   "source": "Kassir.ru",
+   "image": "https://cdn.kassir.ru/spb/poster_630_420/8d/8db566bfdbe1dbd64ee0096f3f3aa73a.jpg",
+   "summary": "4 декабря в Ледовом с грандиозным концертом и большой новой программой выступит MAKSИМ.Певица, чьи песни уже много лет становятся саундтреком для миллионов слушателей. Артистка, сумевшая превратить искренние личные истории в хиты, которые знают наизусть несколько поколений. Ее композиции звучат на стадионах, собирают тысячи голосов в унисон и давно стали частьюсовременной музыкальной культуры.Обладательница огромных глаз и красного пояса по карате. Которая все свои первые песни посвятила одному ",
+   "tags": [
+    "концерт",
+    "kassir"
+   ],
+   "openNow": false,
+   "rating": {
+    "score": 6.15,
+    "criteria": {
+     "interests": {
+      "points": 2.25,
+      "max": 3,
+      "note": "concert"
+     },
+     "budget": {
+      "points": 0.3,
+      "max": 2,
+      "note": "20000 ₽ на двоих"
+     },
+     "completeness": {
+      "points": 2,
+      "max": 2,
+      "note": "адрес, площадка, ссылка, описание, фото, источник Kassir.ru"
+     },
+     "timing": {
+      "points": 1.6,
+      "max": 2,
+      "note": "будний день"
+     },
+     "promo": {
+      "points": 0,
+      "max": 1,
+      "note": "акция не подтверждена"
+     }
+    }
+   }
   },
   {
    "id": "4758a919a80ae9fb",
@@ -1379,7 +3292,37 @@
    "image": null,
    "summary": "Когда в последний раз вы пробовали что-нибудь совершенно новое? Не по работе, не по необходимости, а просто потому, что вам этого захотелось? Наша жизнь часто превращается в повторяющийся маршрут: работа, дела, привычные встречи, выходные…",
    "tags": [],
-   "openNow": false
+   "openNow": false,
+   "rating": {
+    "score": 7.25,
+    "criteria": {
+     "interests": {
+      "points": 3,
+      "max": 3,
+      "note": "dance"
+     },
+     "budget": {
+      "points": 1,
+      "max": 2,
+      "note": "цена не указана"
+     },
+     "completeness": {
+      "points": 1.65,
+      "max": 2,
+      "note": "адрес, площадка, ссылка, описание, источник VK piter_events"
+     },
+     "timing": {
+      "points": 1.6,
+      "max": 2,
+      "note": "будний день"
+     },
+     "promo": {
+      "points": 0,
+      "max": 1,
+      "note": "акция не подтверждена"
+     }
+    }
+   }
   },
   {
    "id": "32064a62167cbb47",
@@ -1399,7 +3342,37 @@
    "image": null,
    "summary": "Чудесные декабрьские концерты в храмах Петербурга со скидкой 30% 🎁Стоимость по промокоду от Хитрого: 700 рублей вместо 1000 4 декабря, 20:00 (пт) - Орган при свечах: Великий БАХ 5 декабря, 20:00 (сб) - Орган при свечах: вокруг планеты «БАХ",
    "tags": [],
-   "openNow": false
+   "openNow": false,
+   "rating": {
+    "score": 6.1,
+    "criteria": {
+     "interests": {
+      "points": 2.25,
+      "max": 3,
+      "note": "concert"
+     },
+     "budget": {
+      "points": 1,
+      "max": 2,
+      "note": "цена не указана"
+     },
+     "completeness": {
+      "points": 1.25,
+      "max": 2,
+      "note": "адрес, ссылка, описание, источник VK nbrod"
+     },
+     "timing": {
+      "points": 1.6,
+      "max": 2,
+      "note": "будний день"
+     },
+     "promo": {
+      "points": 0,
+      "max": 1,
+      "note": "акция не подтверждена"
+     }
+    }
+   }
   },
   {
    "id": "80fec4c9094d8cd8",
@@ -1421,7 +3394,37 @@
    "tags": [
     "социальные танцы"
    ],
-   "openNow": false
+   "openNow": false,
+   "rating": {
+    "score": 8.4,
+    "criteria": {
+     "interests": {
+      "points": 3,
+      "max": 3,
+      "note": "dance"
+     },
+     "budget": {
+      "points": 2,
+      "max": 2,
+      "note": "1200 ₽ на двоих"
+     },
+     "completeness": {
+      "points": 1.8,
+      "max": 2,
+      "note": "адрес, площадка, ссылка, фото, источник Casa Latina"
+     },
+     "timing": {
+      "points": 1.6,
+      "max": 2,
+      "note": "будний день"
+     },
+     "promo": {
+      "points": 0,
+      "max": 1,
+      "note": "акция не подтверждена"
+     }
+    }
+   }
   },
   {
    "id": "8dd6d1fb4b6af399",
@@ -1443,7 +3446,37 @@
    "tags": [
     "afisha"
    ],
-   "openNow": false
+   "openNow": false,
+   "rating": {
+    "score": 7.65,
+    "criteria": {
+     "interests": {
+      "points": 2.25,
+      "max": 3,
+      "note": "concert"
+     },
+     "budget": {
+      "points": 2,
+      "max": 2,
+      "note": "2000 ₽ на двоих"
+     },
+     "completeness": {
+      "points": 1.8,
+      "max": 2,
+      "note": "адрес, площадка, ссылка, фото, источник Яндекс Афиша"
+     },
+     "timing": {
+      "points": 1.6,
+      "max": 2,
+      "note": "будний день"
+     },
+     "promo": {
+      "points": 0,
+      "max": 1,
+      "note": "акция не подтверждена"
+     }
+    }
+   }
   },
   {
    "id": "5a6d1081fed24ec0",
@@ -1463,7 +3496,143 @@
    "image": null,
    "summary": "Выставка-настроение \"Вкус Нового года\": вернитесь в детство в Музее истории Кронштадта! 5 декабря, 12:00 (сб) Новый год — это не просто смена даты в календаре. Это ожидание волшебства, запах хвои и мандаринов, теплые встречи и, конечно, люб",
    "tags": [],
-   "openNow": false
+   "openNow": false,
+   "rating": {
+    "score": 6.5,
+    "criteria": {
+     "interests": {
+      "points": 1.65,
+      "max": 3,
+      "note": "museum"
+     },
+     "budget": {
+      "points": 2,
+      "max": 2,
+      "note": "бесплатно"
+     },
+     "completeness": {
+      "points": 1.25,
+      "max": 2,
+      "note": "адрес, ссылка, описание, источник VK nbrod"
+     },
+     "timing": {
+      "points": 1.6,
+      "max": 2,
+      "note": "выходной"
+     },
+     "promo": {
+      "points": 0,
+      "max": 1,
+      "note": "акция не подтверждена"
+     }
+    }
+   }
+  },
+  {
+   "id": "90ea453eada029df",
+   "title": "КИНОМИКС (CINEMA MEDLEY) 1: Интерстеллар",
+   "category": "concert",
+   "categoryLabel": "Живая музыка",
+   "venue": "Лахта Холл",
+   "address": "Приморский пр., д. 80,  стр. 1",
+   "start": "2026-12-05T10:00:00.000Z",
+   "finish": null,
+   "priceMin": 2500,
+   "priceMax": 2500,
+   "free": false,
+   "url": "https://spb.kassir.ru/koncert/cinema-medley-interstellar",
+   "booking": "https://spb.kassir.ru/koncert/cinema-medley-interstellar",
+   "source": "Kassir.ru",
+   "image": "https://cdn.kassir.ru/spb/poster_630_420/a0/a0c70022dfb1a6ade21af59e4c17f02e.jpg",
+   "summary": "Киномикс / Cinema Medley – главное симфоническое шоу саундтреков в России!Легендарные саундтреки в исполнении большого симфонического оркестра Imperial Orchestra, органа и звёздных солистов!Саундтреки культовых фильмов XX–XXI века звучат масштабно и вживую висполнении 85 виртуозов на одной сцене, а музыкальное действие дополняют масштабное световое шоу и впечатляющий видеоряд. Ханс Циммер, Джон Уильямс, Рамин Джавади и другие современные композиторы создали музыку, без которой уже невозможно пре",
+   "tags": [
+    "концерт",
+    "kassir"
+   ],
+   "openNow": false,
+   "rating": {
+    "score": 6.15,
+    "criteria": {
+     "interests": {
+      "points": 2.25,
+      "max": 3,
+      "note": "concert"
+     },
+     "budget": {
+      "points": 0.3,
+      "max": 2,
+      "note": "5000 ₽ на двоих"
+     },
+     "completeness": {
+      "points": 2,
+      "max": 2,
+      "note": "адрес, площадка, ссылка, описание, фото, источник Kassir.ru"
+     },
+     "timing": {
+      "points": 1.6,
+      "max": 2,
+      "note": "выходной"
+     },
+     "promo": {
+      "points": 0,
+      "max": 1,
+      "note": "акция не подтверждена"
+     }
+    }
+   }
+  },
+  {
+   "id": "123a8839b4776226",
+   "title": "О, Моцарт, Моцарт!",
+   "category": "concert",
+   "categoryLabel": "Живая музыка",
+   "venue": "Дворец Белосельских-Белозерских",
+   "address": "Невский проспект, 41",
+   "start": "2026-12-05T14:00:00.000Z",
+   "finish": null,
+   "priceMin": 800,
+   "priceMax": 800,
+   "free": false,
+   "url": "https://spb.kassir.ru/koncert/o-motsart-motsart-kontsert-monografiya",
+   "booking": "https://spb.kassir.ru/koncert/o-motsart-motsart-kontsert-monografiya",
+   "source": "Kassir.ru",
+   "image": "https://cdn.kassir.ru/spb/poster_1280_392/03/0300597918279f14f4697059b6c6ec72.jpg",
+   "summary": "«О, Моцарт, Моцарт!»Концерт- монографияПремьераИсполнители: Ирина БЕВЗЕНКО - литературное слово, автор программыЕлизавета ПЕТРОВА - скрипкаНаталья ШАМШУРО - флейта Татьяна РЕЗЕТДИНОВА - гобой Камерный оркестр OLYMPIC ORCHESTRAДирижёр – Дмитрий НОЗДРАЧЁВХудожественный руководитель – Алексей СТЕПАНОВ«Божественное начало в Моцарте так ярко выражено, как художник и музыкант, он нам кажется «существом нездешнего мира». Его творчество божественно безупречно. Музыка Моцарта настолько совершенна, что ка",
+   "tags": [
+    "концерт",
+    "kassir"
+   ],
+   "openNow": false,
+   "rating": {
+    "score": 7.85,
+    "criteria": {
+     "interests": {
+      "points": 2.25,
+      "max": 3,
+      "note": "concert"
+     },
+     "budget": {
+      "points": 2,
+      "max": 2,
+      "note": "1600 ₽ на двоих"
+     },
+     "completeness": {
+      "points": 2,
+      "max": 2,
+      "note": "адрес, площадка, ссылка, описание, фото, источник Kassir.ru"
+     },
+     "timing": {
+      "points": 1.6,
+      "max": 2,
+      "note": "выходной"
+     },
+     "promo": {
+      "points": 0,
+      "max": 1,
+      "note": "акция не подтверждена"
+     }
+    }
+   }
   },
   {
    "id": "057dd01844657297",
@@ -1483,7 +3652,37 @@
    "image": null,
    "summary": null,
    "tags": [],
-   "openNow": false
+   "openNow": false,
+   "rating": {
+    "score": 7.15,
+    "criteria": {
+     "interests": {
+      "points": 3,
+      "max": 3,
+      "note": "musical"
+     },
+     "budget": {
+      "points": 1,
+      "max": 2,
+      "note": "цена не указана"
+     },
+     "completeness": {
+      "points": 1.55,
+      "max": 2,
+      "note": "адрес, площадка, ссылка, источник Театр музыкальной комедии"
+     },
+     "timing": {
+      "points": 1.6,
+      "max": 2,
+      "note": "выходной"
+     },
+     "promo": {
+      "points": 0,
+      "max": 1,
+      "note": "акция не подтверждена"
+     }
+    }
+   }
   },
   {
    "id": "b40845d7dc503a2a",
@@ -1503,7 +3702,37 @@
    "image": null,
    "summary": "Скоро Дворцовая площадь станет площадкой масштабного мультимедийного шоу✨ 5 декабря, с 19:00 до 22:00 (сб) 6 декабря, с 18:00 до 22:00 (вс) История Петербурга складывается из судеб людей, чьи открытия, идеи и произведения стали частью миров",
    "tags": [],
-   "openNow": false
+   "openNow": false,
+   "rating": {
+    "score": 7.1,
+    "criteria": {
+     "interests": {
+      "points": 2.25,
+      "max": 3,
+      "note": "theatre"
+     },
+     "budget": {
+      "points": 2,
+      "max": 2,
+      "note": "бесплатно"
+     },
+     "completeness": {
+      "points": 1.25,
+      "max": 2,
+      "note": "адрес, ссылка, описание, источник VK nbrod"
+     },
+     "timing": {
+      "points": 1.6,
+      "max": 2,
+      "note": "выходной"
+     },
+     "promo": {
+      "points": 0,
+      "max": 1,
+      "note": "акция не подтверждена"
+     }
+    }
+   }
   },
   {
    "id": "257b9f99592fbc70",
@@ -1523,7 +3752,37 @@
    "image": null,
    "summary": "Концерты при свечах со скидкой 30% в Ротонде Дома голландской церкви: декабрь ❄Стоимость по нашему промокоду: 1120 рублей вместо 1600 ▪5 декабря, 19:00 (сб) - Кельтская Арфа при свечах Кельтская арфа — удивительный инструмент, обладающий та",
    "tags": [],
-   "openNow": false
+   "openNow": false,
+   "rating": {
+    "score": 6.1,
+    "criteria": {
+     "interests": {
+      "points": 2.25,
+      "max": 3,
+      "note": "concert"
+     },
+     "budget": {
+      "points": 1,
+      "max": 2,
+      "note": "цена не указана"
+     },
+     "completeness": {
+      "points": 1.25,
+      "max": 2,
+      "note": "адрес, ссылка, описание, источник VK nbrod"
+     },
+     "timing": {
+      "points": 1.6,
+      "max": 2,
+      "note": "выходной"
+     },
+     "promo": {
+      "points": 0,
+      "max": 1,
+      "note": "акция не подтверждена"
+     }
+    }
+   }
   },
   {
    "id": "1f7140836f020baa",
@@ -1543,7 +3802,90 @@
    "image": null,
    "summary": "Дорогие друзья! 🏛️ Мы приглашаем вас на наш концерт «АВЕ МАРИЯ — БОГОРОДИЦЕ ДЕВО, РАДУЙСЯ», который пройдет в Санкт-Петербурге в Мальтийской капелле Воронцовского Дворца. 📆 05 декабря 2026 года 19:00 (суббота) 🎶 Мелодия «Аве Мария» узнаё",
    "tags": [],
-   "openNow": false
+   "openNow": false,
+   "rating": {
+    "score": 6.3,
+    "criteria": {
+     "interests": {
+      "points": 2.25,
+      "max": 3,
+      "note": "theatre"
+     },
+     "budget": {
+      "points": 1.2,
+      "max": 2,
+      "note": "3000 ₽ на двоих"
+     },
+     "completeness": {
+      "points": 1.25,
+      "max": 2,
+      "note": "адрес, ссылка, описание, источник VK"
+     },
+     "timing": {
+      "points": 1.6,
+      "max": 2,
+      "note": "выходной"
+     },
+     "promo": {
+      "points": 0,
+      "max": 1,
+      "note": "акция не подтверждена"
+     }
+    }
+   }
+  },
+  {
+   "id": "9d2e273e1e51db6e",
+   "title": "Иванушки International. 30 солнечных лет НА БИС!",
+   "category": "concert",
+   "categoryLabel": "Живая музыка",
+   "venue": "Ледовый Дворец",
+   "address": "пр. Пятилеток, 1 (метро Пр.Большевиков)",
+   "start": "2026-12-05T16:00:00.000Z",
+   "finish": null,
+   "priceMin": 4200,
+   "priceMax": 4200,
+   "free": false,
+   "url": "https://spb.kassir.ru/koncert/ivanushki-international",
+   "booking": "https://spb.kassir.ru/koncert/ivanushki-international",
+   "source": "Kassir.ru",
+   "image": "https://cdn.kassir.ru/spb/poster_630_420/69/698b5dfaba9aa52b5615b0bfec04b5f0.jpg",
+   "summary": "5 декабря в Ледовом Дворце состоится большой юбилейный концерт «Иванушки International – 30 солнечных лет на бис».Описание билетных категорий:ФАН-ЗОНА«Фан-зона» – это танцевальная зона, которая расположена перед сценой, где все желающие могут увидеть исполнителя как можно ближе, наслаждаться атмосферой концерта и танцевать.Дает возможность посещения только Фан-зоны, без права доступа на Танцпол, Сектора и в Ложи.Каждый зритель, независимо от возраста, должен иметь билет. Схема входа будет размещ",
+   "tags": [
+    "концерт",
+    "kassir"
+   ],
+   "openNow": false,
+   "rating": {
+    "score": 6.15,
+    "criteria": {
+     "interests": {
+      "points": 2.25,
+      "max": 3,
+      "note": "concert"
+     },
+     "budget": {
+      "points": 0.3,
+      "max": 2,
+      "note": "8400 ₽ на двоих"
+     },
+     "completeness": {
+      "points": 2,
+      "max": 2,
+      "note": "адрес, площадка, ссылка, описание, фото, источник Kassir.ru"
+     },
+     "timing": {
+      "points": 1.6,
+      "max": 2,
+      "note": "выходной"
+     },
+     "promo": {
+      "points": 0,
+      "max": 1,
+      "note": "акция не подтверждена"
+     }
+    }
+   }
   },
   {
    "id": "48414ccd69ebed43",
@@ -1565,7 +3907,37 @@
    "tags": [
     "afisha"
    ],
-   "openNow": false
+   "openNow": false,
+   "rating": {
+    "score": 6.15,
+    "criteria": {
+     "interests": {
+      "points": 2.25,
+      "max": 3,
+      "note": "theatre"
+     },
+     "budget": {
+      "points": 0.3,
+      "max": 2,
+      "note": "7000 ₽ на двоих"
+     },
+     "completeness": {
+      "points": 2,
+      "max": 2,
+      "note": "адрес, площадка, ссылка, описание, фото, источник Яндекс Афиша"
+     },
+     "timing": {
+      "points": 1.6,
+      "max": 2,
+      "note": "выходной"
+     },
+     "promo": {
+      "points": 0,
+      "max": 1,
+      "note": "акция не подтверждена"
+     }
+    }
+   }
   },
   {
    "id": "e43cfcab8d26c914",
@@ -1587,7 +3959,37 @@
    "tags": [
     "социальные танцы"
    ],
-   "openNow": false
+   "openNow": false,
+   "rating": {
+    "score": 8.4,
+    "criteria": {
+     "interests": {
+      "points": 3,
+      "max": 3,
+      "note": "dance"
+     },
+     "budget": {
+      "points": 2,
+      "max": 2,
+      "note": "1200 ₽ на двоих"
+     },
+     "completeness": {
+      "points": 1.8,
+      "max": 2,
+      "note": "адрес, площадка, ссылка, фото, источник Casa Latina"
+     },
+     "timing": {
+      "points": 1.6,
+      "max": 2,
+      "note": "выходной"
+     },
+     "promo": {
+      "points": 0,
+      "max": 1,
+      "note": "акция не подтверждена"
+     }
+    }
+   }
   },
   {
    "id": "da6b57bc4486013f",
@@ -1610,7 +4012,37 @@
    "openNow": false,
    "mergedFrom": [
     "Театр музыкальной комедии"
-   ]
+   ],
+   "rating": {
+    "score": 7.15,
+    "criteria": {
+     "interests": {
+      "points": 3,
+      "max": 3,
+      "note": "musical"
+     },
+     "budget": {
+      "points": 1,
+      "max": 2,
+      "note": "цена не указана"
+     },
+     "completeness": {
+      "points": 1.55,
+      "max": 2,
+      "note": "адрес, площадка, ссылка, источник Театр музыкальной комедии"
+     },
+     "timing": {
+      "points": 1.6,
+      "max": 2,
+      "note": "выходной"
+     },
+     "promo": {
+      "points": 0,
+      "max": 1,
+      "note": "акция не подтверждена"
+     }
+    }
+   }
   },
   {
    "id": "82e9e449033ecb41",
@@ -1630,7 +4062,37 @@
    "image": null,
    "summary": "«СЕТКА»: Петербург глазами молодых авторов ⚡ 6 декабря в Северной столице пройдёт фестиваль «СЕТКА». Это креативное пространство, где молодые авторы, режиссёры и музыканты работают с городом как с материалом: через паблик‑арт, экспериментал",
    "tags": [],
-   "openNow": false
+   "openNow": false,
+   "rating": {
+    "score": 6.6,
+    "criteria": {
+     "interests": {
+      "points": 2.25,
+      "max": 3,
+      "note": "theatre"
+     },
+     "budget": {
+      "points": 2,
+      "max": 2,
+      "note": "бесплатно"
+     },
+     "completeness": {
+      "points": 0.75,
+      "max": 2,
+      "note": "ссылка, описание, источник VK visitpetersburg"
+     },
+     "timing": {
+      "points": 1.6,
+      "max": 2,
+      "note": "выходной"
+     },
+     "promo": {
+      "points": 0,
+      "max": 1,
+      "note": "акция не подтверждена"
+     }
+    }
+   }
   },
   {
    "id": "deebc3e30e30daaa",
@@ -1650,7 +4112,37 @@
    "image": null,
    "summary": "Ледовый балет «Щелкунчик» на Елагином острове 📍 на Большом катке ЦПКиО им. С. М. Кирова на Елагином острове 5 и 6 декабря пройдут бесплатные показы ледового шоу. Артисты Государственного балета на льду Санкт‑Петербурга представят отрывки и",
    "tags": [],
-   "openNow": false
+   "openNow": false,
+   "rating": {
+    "score": 7.35,
+    "criteria": {
+     "interests": {
+      "points": 3,
+      "max": 3,
+      "note": "dance"
+     },
+     "budget": {
+      "points": 2,
+      "max": 2,
+      "note": "бесплатно"
+     },
+     "completeness": {
+      "points": 0.75,
+      "max": 2,
+      "note": "ссылка, описание, источник VK afichaspb"
+     },
+     "timing": {
+      "points": 1.6,
+      "max": 2,
+      "note": "выходной"
+     },
+     "promo": {
+      "points": 0,
+      "max": 1,
+      "note": "акция не подтверждена"
+     }
+    }
+   }
   },
   {
    "id": "138e19d0e8c3516f",
@@ -1670,7 +4162,37 @@
    "image": null,
    "summary": "🎄 Готовимся к Новому году вместе! 🤩 Согласитесь, самые душевные ёлочные игрушки - те, что сделаны своими руками! А если создавать их в приятной компании, с чашечкой чая и праздничным настроением, удовольствие становится ещё больше. 🥰 При",
    "tags": [],
-   "openNow": false
+   "openNow": false,
+   "rating": {
+    "score": 6.35,
+    "criteria": {
+     "interests": {
+      "points": 1.5,
+      "max": 3,
+      "note": "craft"
+     },
+     "budget": {
+      "points": 2,
+      "max": 2,
+      "note": "бесплатно"
+     },
+     "completeness": {
+      "points": 1.25,
+      "max": 2,
+      "note": "адрес, ссылка, описание, источник VK"
+     },
+     "timing": {
+      "points": 1.6,
+      "max": 2,
+      "note": "выходной"
+     },
+     "promo": {
+      "points": 0,
+      "max": 1,
+      "note": "акция не подтверждена"
+     }
+    }
+   }
   },
   {
    "id": "64202a7372c37613",
@@ -1690,7 +4212,37 @@
    "image": null,
    "summary": "Уже хочется предновогоднего волшебства? Посетите бесплатную экскурсию «Рождественская сказка старого Петербурга» от проекта ХронЭкс✨ 6 декабря, 16:00-18:00 (вс) Каждый год приближение Рождества и Нового года — это особенное, волшебное время",
    "tags": [],
-   "openNow": false
+   "openNow": false,
+   "rating": {
+    "score": 7.85,
+    "criteria": {
+     "interests": {
+      "points": 3,
+      "max": 3,
+      "note": "dance"
+     },
+     "budget": {
+      "points": 2,
+      "max": 2,
+      "note": "бесплатно"
+     },
+     "completeness": {
+      "points": 1.25,
+      "max": 2,
+      "note": "адрес, ссылка, описание, источник VK nbrod"
+     },
+     "timing": {
+      "points": 1.6,
+      "max": 2,
+      "note": "выходной"
+     },
+     "promo": {
+      "points": 0,
+      "max": 1,
+      "note": "акция не подтверждена"
+     }
+    }
+   }
   },
   {
    "id": "a84ce5874b2ff85f",
@@ -1710,7 +4262,37 @@
    "image": null,
    "summary": "Декабрьские концерты со скидкой во Дворце Кваренги 🎻Стоимость по промокоду от Хитрого: 1120 рублей вместо 1600 🔹Рок-хиты на виолончелях. Atomic cellos 6 декабря, 16:30 (вс) 20 декабря, 16:30 (вс) 27 декабря, 16:30 (вс) Nirvana. Metallica.",
    "tags": [],
-   "openNow": false
+   "openNow": false,
+   "rating": {
+    "score": 6.1,
+    "criteria": {
+     "interests": {
+      "points": 2.25,
+      "max": 3,
+      "note": "concert"
+     },
+     "budget": {
+      "points": 1,
+      "max": 2,
+      "note": "цена не указана"
+     },
+     "completeness": {
+      "points": 1.25,
+      "max": 2,
+      "note": "адрес, ссылка, описание, источник VK nbrod"
+     },
+     "timing": {
+      "points": 1.6,
+      "max": 2,
+      "note": "выходной"
+     },
+     "promo": {
+      "points": 0,
+      "max": 1,
+      "note": "акция не подтверждена"
+     }
+    }
+   }
   },
   {
    "id": "3b6ef4782b39c6f9",
@@ -1730,7 +4312,90 @@
    "image": null,
    "summary": "1–6 декабря КОНТУР | Персональная выставка Антона Кмина 1 декабря в 18:00 — торжественное открытие выставки. Галерея «Мольберт» приглашает на персональную выставку Антона Кмина — художника, создавшего собственное художественное направление,",
    "tags": [],
-   "openNow": false
+   "openNow": false,
+   "rating": {
+    "score": 6,
+    "criteria": {
+     "interests": {
+      "points": 1.65,
+      "max": 3,
+      "note": "museum"
+     },
+     "budget": {
+      "points": 2,
+      "max": 2,
+      "note": "бесплатно"
+     },
+     "completeness": {
+      "points": 0.75,
+      "max": 2,
+      "note": "ссылка, описание, источник VK 1afishaspb"
+     },
+     "timing": {
+      "points": 1.6,
+      "max": 2,
+      "note": "выходной"
+     },
+     "promo": {
+      "points": 0,
+      "max": 1,
+      "note": "акция не подтверждена"
+     }
+    }
+   }
+  },
+  {
+   "id": "4086200e4f71604c",
+   "title": "Звезды дорожного радио",
+   "category": "concert",
+   "categoryLabel": "Живая музыка",
+   "venue": "Ледовый Дворец",
+   "address": "пр. Пятилеток, 1 (метро Пр.Большевиков)",
+   "start": "2026-12-06T15:00:00.000Z",
+   "finish": null,
+   "priceMin": 7000,
+   "priceMax": 7000,
+   "free": false,
+   "url": "https://spb.kassir.ru/koncert/zvzdyi-dorojnogo-radio",
+   "booking": "https://spb.kassir.ru/koncert/zvzdyi-dorojnogo-radio",
+   "source": "Kassir.ru",
+   "image": "https://cdn.kassir.ru/spb/poster_1280_392/23/230f77f672919c8c2345ea089cf74117.jpg",
+   "summary": "Как гласит пословица, готовь сани летом! 6 декабря в «Ледовом Дворце» Санкт-Петербурга состоится церемония вручения XIV Народной премии «Звёзды Дорожного радио». В этот день популярные артисты исполнят самые душевные песни уходящего года.Обладателями престижной награды станут музыканты, чьи композиции в течение всего 2026-го лидировали в хит-параде «Звёзды Дорожного радио. Топ-10». На сцену ледовой арены выйдут Сергей Лазарев, SHAMAN, Akmal', Игорь Николаев, Николай Басков, Татьяна Буланова, Але",
+   "tags": [
+    "концерт",
+    "kassir"
+   ],
+   "openNow": false,
+   "rating": {
+    "score": 6.15,
+    "criteria": {
+     "interests": {
+      "points": 2.25,
+      "max": 3,
+      "note": "concert"
+     },
+     "budget": {
+      "points": 0.3,
+      "max": 2,
+      "note": "14000 ₽ на двоих"
+     },
+     "completeness": {
+      "points": 2,
+      "max": 2,
+      "note": "адрес, площадка, ссылка, описание, фото, источник Kassir.ru"
+     },
+     "timing": {
+      "points": 1.6,
+      "max": 2,
+      "note": "выходной"
+     },
+     "promo": {
+      "points": 0,
+      "max": 1,
+      "note": "акция не подтверждена"
+     }
+    }
+   }
   },
   {
    "id": "95fc0eade18aa5f4",
@@ -1750,7 +4415,37 @@
    "image": null,
    "summary": "💡 Дворцовая площадь превратится в огромный экран: петербуржцев ждёт бесплатное световое шоу Вечерами 5 и 6 декабря исторические здания в самом сердце Петербурга оживут благодаря световым проекциям, музыке и современным мультимедийным техно",
    "tags": [],
-   "openNow": false
+   "openNow": false,
+   "rating": {
+    "score": 6.6,
+    "criteria": {
+     "interests": {
+      "points": 2.25,
+      "max": 3,
+      "note": "theatre"
+     },
+     "budget": {
+      "points": 2,
+      "max": 2,
+      "note": "бесплатно"
+     },
+     "completeness": {
+      "points": 0.75,
+      "max": 2,
+      "note": "ссылка, описание, источник VK piter_tomorrow"
+     },
+     "timing": {
+      "points": 1.6,
+      "max": 2,
+      "note": "выходной"
+     },
+     "promo": {
+      "points": 0,
+      "max": 1,
+      "note": "акция не подтверждена"
+     }
+    }
+   }
   },
   {
    "id": "f57bae660f7e9c4f",
@@ -1770,7 +4465,90 @@
    "image": null,
    "summary": "Мультимедийное шоу на Дворцовой площади 5 и 6 декабря главная площадь Петербурга станет самой яркой точкой притяжения петербуржцев и туристов. Исторические фасады Эрмитажа превратятся в живое полотно света, звука и эмоций. Одно из центральн",
    "tags": [],
-   "openNow": false
+   "openNow": false,
+   "rating": {
+    "score": 6.6,
+    "criteria": {
+     "interests": {
+      "points": 2.25,
+      "max": 3,
+      "note": "theatre"
+     },
+     "budget": {
+      "points": 2,
+      "max": 2,
+      "note": "бесплатно"
+     },
+     "completeness": {
+      "points": 0.75,
+      "max": 2,
+      "note": "ссылка, описание, источник VK afishaspbfree"
+     },
+     "timing": {
+      "points": 1.6,
+      "max": 2,
+      "note": "выходной"
+     },
+     "promo": {
+      "points": 0,
+      "max": 1,
+      "note": "акция не подтверждена"
+     }
+    }
+   }
+  },
+  {
+   "id": "910877fdef409e36",
+   "title": "PUPO",
+   "category": "concert",
+   "categoryLabel": "Живая музыка",
+   "venue": "Лахта Холл",
+   "address": "Приморский пр., д. 80,  стр. 1",
+   "start": "2026-12-06T16:00:00.000Z",
+   "finish": null,
+   "priceMin": 4500,
+   "priceMax": 4500,
+   "free": false,
+   "url": "https://spb.kassir.ru/koncert/pupo-4",
+   "booking": "https://spb.kassir.ru/koncert/pupo-4",
+   "source": "Kassir.ru",
+   "image": "https://cdn.kassir.ru/spb/poster_630_420/34/3424d5f3d96fc510da8e07d18644b5b6.jpg",
+   "summary": "Легенда итальянской эстрады вновь выступит в Санкт-Петербурге! Этой зимой Пупо даст большой концерт в Лахта Холле с лучшими хитами за 50 лет на сценеКарьера Э́нцо Гина́цци стартовала в 1975 года, но первый сокрушительный успех пришел с выходом песен Ciao (“Привет”) и Gelato al cioccolato («Шоколадное мороженое»), которые вышли в 1979-м году. В восьмидесятых Пупо стал настоящей суперзвездой как в родной Италии, так и за ее пределами. В 1981-м он выигрывает приз «Золотая гондола» на фестивале в Ве",
+   "tags": [
+    "концерт",
+    "kassir"
+   ],
+   "openNow": false,
+   "rating": {
+    "score": 6.15,
+    "criteria": {
+     "interests": {
+      "points": 2.25,
+      "max": 3,
+      "note": "concert"
+     },
+     "budget": {
+      "points": 0.3,
+      "max": 2,
+      "note": "9000 ₽ на двоих"
+     },
+     "completeness": {
+      "points": 2,
+      "max": 2,
+      "note": "адрес, площадка, ссылка, описание, фото, источник Kassir.ru"
+     },
+     "timing": {
+      "points": 1.6,
+      "max": 2,
+      "note": "выходной"
+     },
+     "promo": {
+      "points": 0,
+      "max": 1,
+      "note": "акция не подтверждена"
+     }
+    }
+   }
   },
   {
    "id": "9dba9f0978f3229d",
@@ -1792,7 +4570,37 @@
    "tags": [
     "социальные танцы"
    ],
-   "openNow": false
+   "openNow": false,
+   "rating": {
+    "score": 8.4,
+    "criteria": {
+     "interests": {
+      "points": 3,
+      "max": 3,
+      "note": "dance"
+     },
+     "budget": {
+      "points": 2,
+      "max": 2,
+      "note": "1200 ₽ на двоих"
+     },
+     "completeness": {
+      "points": 1.8,
+      "max": 2,
+      "note": "адрес, площадка, ссылка, фото, источник Casa Latina"
+     },
+     "timing": {
+      "points": 1.6,
+      "max": 2,
+      "note": "выходной"
+     },
+     "promo": {
+      "points": 0,
+      "max": 1,
+      "note": "акция не подтверждена"
+     }
+    }
+   }
   },
   {
    "id": "cf45d6f88f75f495",
@@ -1814,7 +4622,90 @@
    "tags": [
     "социальные танцы"
    ],
-   "openNow": false
+   "openNow": false,
+   "rating": {
+    "score": 7.4,
+    "criteria": {
+     "interests": {
+      "points": 3,
+      "max": 3,
+      "note": "dance"
+     },
+     "budget": {
+      "points": 1,
+      "max": 2,
+      "note": "цена не указана"
+     },
+     "completeness": {
+      "points": 1.8,
+      "max": 2,
+      "note": "адрес, площадка, ссылка, фото, источник Casa Latina"
+     },
+     "timing": {
+      "points": 1.6,
+      "max": 2,
+      "note": "выходной"
+     },
+     "promo": {
+      "points": 0,
+      "max": 1,
+      "note": "акция не подтверждена"
+     }
+    }
+   }
+  },
+  {
+   "id": "699215317ba7f8eb",
+   "title": "Игорь Николаев",
+   "category": "concert",
+   "categoryLabel": "Живая музыка",
+   "venue": "Клуб \"Sound\" /Саунд/",
+   "address": "Кожевенная линия, д. 40Б",
+   "start": "2026-12-07T17:00:00.000Z",
+   "finish": null,
+   "priceMin": 2500,
+   "priceMax": 2500,
+   "free": false,
+   "url": "https://spb.kassir.ru/koncert/igor-nikolaev-2",
+   "booking": "https://spb.kassir.ru/koncert/igor-nikolaev-2",
+   "source": "Kassir.ru",
+   "image": "https://cdn.kassir.ru/spb/poster_630_420/3b/3bb38552d5569d20dfd38235f75b0d30.jpg",
+   "summary": "Предновогодний концерт Игоря Николаева 7 декабря в клубе «SOUND». Встречаем зиму в компании артиста и композитора, чьи песни знает вся страна, и ловим праздничное настроение еще до боя курантов.Есть песни, которые вы слушаете в такси или за праздничным столом, поете на свадьбах, корпоративах и выпускных вечерах, не задумываясь об их авторах. «Айсберг» Аллы Пугачёвой, «Императрица» Ирины Аллегровой, «Жёлтые тюльпаны» Наташи Королёвой, «Третье сентября» Михаила Шуфутинского, «Выпьем за любовь», «М",
+   "tags": [
+    "концерт",
+    "kassir"
+   ],
+   "openNow": false,
+   "rating": {
+    "score": 6.15,
+    "criteria": {
+     "interests": {
+      "points": 2.25,
+      "max": 3,
+      "note": "concert"
+     },
+     "budget": {
+      "points": 0.3,
+      "max": 2,
+      "note": "5000 ₽ на двоих"
+     },
+     "completeness": {
+      "points": 2,
+      "max": 2,
+      "note": "адрес, площадка, ссылка, описание, фото, источник Kassir.ru"
+     },
+     "timing": {
+      "points": 1.6,
+      "max": 2,
+      "note": "будний день"
+     },
+     "promo": {
+      "points": 0,
+      "max": 1,
+      "note": "акция не подтверждена"
+     }
+    }
+   }
   },
   {
    "id": "7ddc0362fc01691d",
@@ -1836,7 +4727,37 @@
    "tags": [
     "afisha"
    ],
-   "openNow": false
+   "openNow": false,
+   "rating": {
+    "score": 7.85,
+    "criteria": {
+     "interests": {
+      "points": 2.25,
+      "max": 3,
+      "note": "concert"
+     },
+     "budget": {
+      "points": 2,
+      "max": 2,
+      "note": "600 ₽ на двоих"
+     },
+     "completeness": {
+      "points": 2,
+      "max": 2,
+      "note": "адрес, площадка, ссылка, описание, фото, источник Яндекс Афиша"
+     },
+     "timing": {
+      "points": 1.6,
+      "max": 2,
+      "note": "будний день"
+     },
+     "promo": {
+      "points": 0,
+      "max": 1,
+      "note": "акция не подтверждена"
+     }
+    }
+   }
   },
   {
    "id": "295d0943f8c38dd0",
@@ -1856,7 +4777,37 @@
    "image": null,
    "summary": "8 декабря 2026 года в музейно-выставочном центре «Россия — Моя история» в рамках фестиваля «Кругом — Петербург» пройдет мероприятие, приуроченное ко Дню Героев Отечества. Его центральной частью станет концерт Государственного русского конце",
    "tags": [],
-   "openNow": false
+   "openNow": false,
+   "rating": {
+    "score": 6,
+    "criteria": {
+     "interests": {
+      "points": 2.25,
+      "max": 3,
+      "note": "concert"
+     },
+     "budget": {
+      "points": 2,
+      "max": 2,
+      "note": "бесплатно"
+     },
+     "completeness": {
+      "points": 1.25,
+      "max": 2,
+      "note": "адрес, ссылка, описание, источник VK"
+     },
+     "timing": {
+      "points": 0.5,
+      "max": 2,
+      "note": "будний день"
+     },
+     "promo": {
+      "points": 0,
+      "max": 1,
+      "note": "акция не подтверждена"
+     }
+    }
+   }
   },
   {
    "id": "ad7ebfea36660389",
@@ -1876,7 +4827,37 @@
    "image": null,
    "summary": "📸❤ДЕКАБРЬ С СИБИРЯКАМИ! Декабрь - волшебный месяц, богатый на события. Сибиряки тоже не останутся в стороне. Записывайтесь на наши мероприятия, приходите сами, зовите друзей. Ждём вас! ⭕ 08 декабря (вт) в 18:00 встреча Бизнес-клуба «Сибиря",
    "tags": [],
-   "openNow": false
+   "openNow": false,
+   "rating": {
+    "score": 5.5,
+    "criteria": {
+     "interests": {
+      "points": 1.05,
+      "max": 3,
+      "note": "lecture"
+     },
+     "budget": {
+      "points": 1.2,
+      "max": 2,
+      "note": "3000 ₽ на двоих"
+     },
+     "completeness": {
+      "points": 1.65,
+      "max": 2,
+      "note": "адрес, площадка, ссылка, описание, источник VK"
+     },
+     "timing": {
+      "points": 1.6,
+      "max": 2,
+      "note": "будний день"
+     },
+     "promo": {
+      "points": 0,
+      "max": 1,
+      "note": "акция не подтверждена"
+     }
+    }
+   }
   },
   {
    "id": "3d6b71a61b428a12",
@@ -1896,7 +4877,90 @@
    "image": null,
    "summary": null,
    "tags": [],
-   "openNow": false
+   "openNow": false,
+   "rating": {
+    "score": 7.15,
+    "criteria": {
+     "interests": {
+      "points": 3,
+      "max": 3,
+      "note": "musical"
+     },
+     "budget": {
+      "points": 1,
+      "max": 2,
+      "note": "цена не указана"
+     },
+     "completeness": {
+      "points": 1.55,
+      "max": 2,
+      "note": "адрес, площадка, ссылка, источник Театр музыкальной комедии"
+     },
+     "timing": {
+      "points": 1.6,
+      "max": 2,
+      "note": "будний день"
+     },
+     "promo": {
+      "points": 0,
+      "max": 1,
+      "note": "акция не подтверждена"
+     }
+    }
+   }
+  },
+  {
+   "id": "10fc7300a6b4020c",
+   "title": "Михаил Шуфутинский",
+   "category": "concert",
+   "categoryLabel": "Живая музыка",
+   "venue": "КСК \"АРЕНА\"",
+   "address": "Крестовский остров, Футбольная аллея, д. 8",
+   "start": "2026-12-08T16:00:00.000Z",
+   "finish": null,
+   "priceMin": 4700,
+   "priceMax": 4700,
+   "free": false,
+   "url": "https://spb.kassir.ru/koncert/mihail-shufutinskiy",
+   "booking": "https://spb.kassir.ru/koncert/mihail-shufutinskiy",
+   "source": "Kassir.ru",
+   "image": "https://cdn.kassir.ru/spb/poster_630_420/25/25fe75025e88f4225260bbfcc0765a07.jpg",
+   "summary": "Каждый концерт Михаила Шуфутинского — это всегда праздник, наполненный желанием жить, любить и непременно танцевать не только телом, но и душой!Атмосфера концерта отправит нас в путешествие по удивительному миру легендарного талантливого человека и на несколько часов, мы, позабыв о повседневности, окунемся в чудесный, наполненный самыми яркими эмоциям праздник длинною в целую эпоху!Концерт обещает быть по истине удивительным и не оставит никого равнодушными. В этот вечер прозвучат со сцены любим",
+   "tags": [
+    "концерт",
+    "kassir"
+   ],
+   "openNow": false,
+   "rating": {
+    "score": 6.15,
+    "criteria": {
+     "interests": {
+      "points": 2.25,
+      "max": 3,
+      "note": "concert"
+     },
+     "budget": {
+      "points": 0.3,
+      "max": 2,
+      "note": "9400 ₽ на двоих"
+     },
+     "completeness": {
+      "points": 2,
+      "max": 2,
+      "note": "адрес, площадка, ссылка, описание, фото, источник Kassir.ru"
+     },
+     "timing": {
+      "points": 1.6,
+      "max": 2,
+      "note": "будний день"
+     },
+     "promo": {
+      "points": 0,
+      "max": 1,
+      "note": "акция не подтверждена"
+     }
+    }
+   }
   },
   {
    "id": "e4a27c8c2e117461",
@@ -1916,7 +4980,37 @@
    "image": null,
    "summary": null,
    "tags": [],
-   "openNow": false
+   "openNow": false,
+   "rating": {
+    "score": 7.15,
+    "criteria": {
+     "interests": {
+      "points": 3,
+      "max": 3,
+      "note": "musical"
+     },
+     "budget": {
+      "points": 1,
+      "max": 2,
+      "note": "цена не указана"
+     },
+     "completeness": {
+      "points": 1.55,
+      "max": 2,
+      "note": "адрес, площадка, ссылка, источник Театр музыкальной комедии"
+     },
+     "timing": {
+      "points": 1.6,
+      "max": 2,
+      "note": "будний день"
+     },
+     "promo": {
+      "points": 0,
+      "max": 1,
+      "note": "акция не подтверждена"
+     }
+    }
+   }
   },
   {
    "id": "66459e2db82ca63d",
@@ -1938,7 +5032,37 @@
    "tags": [
     "afisha"
    ],
-   "openNow": false
+   "openNow": false,
+   "rating": {
+    "score": 6.85,
+    "criteria": {
+     "interests": {
+      "points": 2.25,
+      "max": 3,
+      "note": "concert"
+     },
+     "budget": {
+      "points": 1.2,
+      "max": 2,
+      "note": "2960 ₽ на двоих"
+     },
+     "completeness": {
+      "points": 1.8,
+      "max": 2,
+      "note": "адрес, площадка, ссылка, фото, источник Яндекс Афиша"
+     },
+     "timing": {
+      "points": 1.6,
+      "max": 2,
+      "note": "будний день"
+     },
+     "promo": {
+      "points": 0,
+      "max": 1,
+      "note": "акция не подтверждена"
+     }
+    }
+   }
   },
   {
    "id": "565c3611ad7379ef",
@@ -1958,7 +5082,90 @@
    "image": null,
    "summary": null,
    "tags": [],
-   "openNow": false
+   "openNow": false,
+   "rating": {
+    "score": 7.15,
+    "criteria": {
+     "interests": {
+      "points": 3,
+      "max": 3,
+      "note": "musical"
+     },
+     "budget": {
+      "points": 1,
+      "max": 2,
+      "note": "цена не указана"
+     },
+     "completeness": {
+      "points": 1.55,
+      "max": 2,
+      "note": "адрес, площадка, ссылка, источник Театр музыкальной комедии"
+     },
+     "timing": {
+      "points": 1.6,
+      "max": 2,
+      "note": "будний день"
+     },
+     "promo": {
+      "points": 0,
+      "max": 1,
+      "note": "акция не подтверждена"
+     }
+    }
+   }
+  },
+  {
+   "id": "c94a3bb2c5adfda5",
+   "title": "Хиты Голливуда",
+   "category": "concert",
+   "categoryLabel": "Живая музыка",
+   "venue": "Дворец Белосельских-Белозерских",
+   "address": "Невский проспект, 41",
+   "start": "2026-12-11T16:00:00.000Z",
+   "finish": null,
+   "priceMin": 1500,
+   "priceMax": 1500,
+   "free": false,
+   "url": "https://spb.kassir.ru/koncert/hityi-gollivuda-dvorets-beloselskih-belozerskih",
+   "booking": "https://spb.kassir.ru/koncert/hityi-gollivuda-dvorets-beloselskih-belozerskih",
+   "source": "Kassir.ru",
+   "image": "https://cdn.kassir.ru/spb/poster_630_420/a8/a86feb6ec6558a1e1421dbd31db15b50.jpg",
+   "summary": "Хиты ГолливудаИсполнители:Симфонический оркестр под управлением Максима АлексееваСтанислав ЧИГАДАЕВ (фортепиано)Екатерина ФЕНИНА (сопрано)Хиты Голливуда – любимая музыка большого кино в исполнении симфонического оркестраПомните музыку, от которой захватывает дух ещё до того, как на экране появляется первый кадр? Мелодии, под которые переживаешь за героев, отправляешься в космос, оказываешься в фантастических мирах и снова возвращаешься к любимым кинолентам.Приглашаем на концерт «Хиты Голливуда» ",
+   "tags": [
+    "концерт",
+    "kassir"
+   ],
+   "openNow": false,
+   "rating": {
+    "score": 7.05,
+    "criteria": {
+     "interests": {
+      "points": 2.25,
+      "max": 3,
+      "note": "concert"
+     },
+     "budget": {
+      "points": 1.2,
+      "max": 2,
+      "note": "3000 ₽ на двоих"
+     },
+     "completeness": {
+      "points": 2,
+      "max": 2,
+      "note": "адрес, площадка, ссылка, описание, фото, источник Kassir.ru"
+     },
+     "timing": {
+      "points": 1.6,
+      "max": 2,
+      "note": "будний день"
+     },
+     "promo": {
+      "points": 0,
+      "max": 1,
+      "note": "акция не подтверждена"
+     }
+    }
+   }
   },
   {
    "id": "fad4725e3ad2e954",
@@ -1978,7 +5185,90 @@
    "image": null,
    "summary": "Мастер-класс \"с нуля\" по Бачате и Сальсе 4 и 11 декабря в центре СПб Когда в последний раз ты пробовал что-нибудь совершенно новое? Не по работе, не по необходимости, а просто потому, что тебе этого захотелось? Наша жизнь часто превращается",
    "tags": [],
-   "openNow": false
+   "openNow": false,
+   "rating": {
+    "score": 7.25,
+    "criteria": {
+     "interests": {
+      "points": 3,
+      "max": 3,
+      "note": "dance"
+     },
+     "budget": {
+      "points": 1,
+      "max": 2,
+      "note": "цена не указана"
+     },
+     "completeness": {
+      "points": 1.65,
+      "max": 2,
+      "note": "адрес, площадка, ссылка, описание, источник VK afichaspb"
+     },
+     "timing": {
+      "points": 1.6,
+      "max": 2,
+      "note": "будний день"
+     },
+     "promo": {
+      "points": 0,
+      "max": 1,
+      "note": "акция не подтверждена"
+     }
+    }
+   }
+  },
+  {
+   "id": "1bb32d288ef0c037",
+   "title": "NЮ",
+   "category": "concert",
+   "categoryLabel": "Живая музыка",
+   "venue": "Ледовый Дворец",
+   "address": "пр. Пятилеток, 1 (метро Пр.Большевиков)",
+   "start": "2026-12-11T17:00:00.000Z",
+   "finish": null,
+   "priceMin": 3000,
+   "priceMax": 3000,
+   "free": false,
+   "url": "https://spb.kassir.ru/koncert/ledovyiy-dvorets-2/nyu_2026-12-11",
+   "booking": "https://spb.kassir.ru/koncert/ledovyiy-dvorets-2/nyu_2026-12-11",
+   "source": "Kassir.ru",
+   "image": "https://cdn.kassir.ru/spb/poster_630_420/7c/7c7fbcff4959eb2bc30387fc39c32a3e.jpg",
+   "summary": "NЮ — известный музыкант и автор хитов, которые успели покорить сердца многих. «Веснушки», «Никто», «Некуда бежать», «Как ты паришь», «Я тебя обидел» и другие композиции уже собрали миллионы прослушиваний и просмотров в сети.Музыкальный проект Юрия Николаенко, звезды сериала «Улица». Его творчество — это музыкальная смесь, сочетающая в себе глубокую лирику, пиано-рок и безудержный рок-н-ролл!Зимой 2026г. NЮ готовит для вас настоящий музыкальный подарок — эксклюзивный сольный концерт для ценителей",
+   "tags": [
+    "концерт",
+    "kassir"
+   ],
+   "openNow": false,
+   "rating": {
+    "score": 6.15,
+    "criteria": {
+     "interests": {
+      "points": 2.25,
+      "max": 3,
+      "note": "concert"
+     },
+     "budget": {
+      "points": 0.3,
+      "max": 2,
+      "note": "6000 ₽ на двоих"
+     },
+     "completeness": {
+      "points": 2,
+      "max": 2,
+      "note": "адрес, площадка, ссылка, описание, фото, источник Kassir.ru"
+     },
+     "timing": {
+      "points": 1.6,
+      "max": 2,
+      "note": "будний день"
+     },
+     "promo": {
+      "points": 0,
+      "max": 1,
+      "note": "акция не подтверждена"
+     }
+    }
+   }
   },
   {
    "id": "53bdcf0400e69aa1",
@@ -2000,7 +5290,37 @@
    "tags": [
     "afisha"
    ],
-   "openNow": false
+   "openNow": false,
+   "rating": {
+    "score": 7.85,
+    "criteria": {
+     "interests": {
+      "points": 2.25,
+      "max": 3,
+      "note": "concert"
+     },
+     "budget": {
+      "points": 2,
+      "max": 2,
+      "note": "2000 ₽ на двоих"
+     },
+     "completeness": {
+      "points": 2,
+      "max": 2,
+      "note": "адрес, площадка, ссылка, описание, фото, источник Яндекс Афиша"
+     },
+     "timing": {
+      "points": 1.6,
+      "max": 2,
+      "note": "будний день"
+     },
+     "promo": {
+      "points": 0,
+      "max": 1,
+      "note": "акция не подтверждена"
+     }
+    }
+   }
   },
   {
    "id": "d4a37ff47b9a72c4",
@@ -2020,7 +5340,37 @@
    "image": null,
    "summary": "Куда сходить бесплатно: в самом сердце Петербурга откроется праздничный каток ⛸ Уже 12 декабря в центре Петербурга появится ещё одно место, где можно будет почувствовать приближение Нового года и отлично провести время, не потратив ни рубля",
    "tags": [],
-   "openNow": false
+   "openNow": false,
+   "rating": {
+    "score": 5.7,
+    "criteria": {
+     "interests": {
+      "points": 1.35,
+      "max": 3,
+      "note": "active"
+     },
+     "budget": {
+      "points": 2,
+      "max": 2,
+      "note": "бесплатно"
+     },
+     "completeness": {
+      "points": 0.75,
+      "max": 2,
+      "note": "ссылка, описание, источник VK piter_events"
+     },
+     "timing": {
+      "points": 1.6,
+      "max": 2,
+      "note": "выходной"
+     },
+     "promo": {
+      "points": 0,
+      "max": 1,
+      "note": "акция не подтверждена"
+     }
+    }
+   }
   },
   {
    "id": "f0f7e887856d55cc",
@@ -2040,7 +5390,37 @@
    "image": null,
    "summary": "🎭 ОПЕРА НА РАССТОЯНИИ ВЫТЯНУТОЙ РУКИ 📅 12 декабря, 17:00 📍 Кемская ул. 8/3 «Библиотека Кировских островов» Мы приглашаем вас на уникальную встречу — концерт-открытый урок и беседу об оперном искусстве «Опера на расстоянии вытянутой руки»",
    "tags": [],
-   "openNow": false
+   "openNow": false,
+   "rating": {
+    "score": 7.1,
+    "criteria": {
+     "interests": {
+      "points": 2.25,
+      "max": 3,
+      "note": "concert"
+     },
+     "budget": {
+      "points": 2,
+      "max": 2,
+      "note": "бесплатно"
+     },
+     "completeness": {
+      "points": 1.25,
+      "max": 2,
+      "note": "адрес, ссылка, описание, источник VK mk_spb"
+     },
+     "timing": {
+      "points": 1.6,
+      "max": 2,
+      "note": "выходной"
+     },
+     "promo": {
+      "points": 0,
+      "max": 1,
+      "note": "акция не подтверждена"
+     }
+    }
+   }
   },
   {
    "id": "f949d360cc8f1e05",
@@ -2060,7 +5440,90 @@
    "image": null,
    "summary": null,
    "tags": [],
-   "openNow": false
+   "openNow": false,
+   "rating": {
+    "score": 7.15,
+    "criteria": {
+     "interests": {
+      "points": 3,
+      "max": 3,
+      "note": "musical"
+     },
+     "budget": {
+      "points": 1,
+      "max": 2,
+      "note": "цена не указана"
+     },
+     "completeness": {
+      "points": 1.55,
+      "max": 2,
+      "note": "адрес, площадка, ссылка, источник Театр музыкальной комедии"
+     },
+     "timing": {
+      "points": 1.6,
+      "max": 2,
+      "note": "выходной"
+     },
+     "promo": {
+      "points": 0,
+      "max": 1,
+      "note": "акция не подтверждена"
+     }
+    }
+   }
+  },
+  {
+   "id": "c9fce8f396f85c9a",
+   "title": "Ваня Дмитриенко",
+   "category": "concert",
+   "categoryLabel": "Живая музыка",
+   "venue": "ГАЗПРОМ АРЕНА",
+   "address": "Футбольная аллея, д. 1",
+   "start": "2026-12-12T16:00:00.000Z",
+   "finish": null,
+   "priceMin": 2000,
+   "priceMax": 2000,
+   "free": false,
+   "url": "https://spb.kassir.ru/koncert/vanya-dmitrienko-2",
+   "booking": "https://spb.kassir.ru/koncert/vanya-dmitrienko-2",
+   "source": "Kassir.ru",
+   "image": "https://cdn.kassir.ru/spb/poster_1280_392/9a/9af219592d98cea957c7f109d23609a3.jpg",
+   "summary": "Ваня Дмитриенко — самый молодой артист в России, который собирает Газпром Арену на свой сольный концерт.2025 год стал для Вани по‑настоящему феноменальным. Его треки занимали вершины чартов, а тур прошёл с аншлагами во всех городах. Артист дважды собрал «Мегаспорт» в Москве и добился такого же успеха в Санкт-Петербурге в Ледовом дворце.В 2026 году Ваня продолжает тур по стадионам страны: во многих городах уже объявлен Sold-out. И осмеливается посягнуть на самую большую площадку в Санкт-Петербург",
+   "tags": [
+    "концерт",
+    "kassir"
+   ],
+   "openNow": false,
+   "rating": {
+    "score": 6.15,
+    "criteria": {
+     "interests": {
+      "points": 2.25,
+      "max": 3,
+      "note": "concert"
+     },
+     "budget": {
+      "points": 0.3,
+      "max": 2,
+      "note": "4000 ₽ на двоих"
+     },
+     "completeness": {
+      "points": 2,
+      "max": 2,
+      "note": "адрес, площадка, ссылка, описание, фото, источник Kassir.ru"
+     },
+     "timing": {
+      "points": 1.6,
+      "max": 2,
+      "note": "выходной"
+     },
+     "promo": {
+      "points": 0,
+      "max": 1,
+      "note": "акция не подтверждена"
+     }
+    }
+   }
   },
   {
    "id": "06fb78a86a091ddc",
@@ -2082,7 +5545,37 @@
    "tags": [
     "afisha"
    ],
-   "openNow": false
+   "openNow": false,
+   "rating": {
+    "score": 7.85,
+    "criteria": {
+     "interests": {
+      "points": 2.25,
+      "max": 3,
+      "note": "concert"
+     },
+     "budget": {
+      "points": 2,
+      "max": 2,
+      "note": "2000 ₽ на двоих"
+     },
+     "completeness": {
+      "points": 2,
+      "max": 2,
+      "note": "адрес, площадка, ссылка, описание, фото, источник Яндекс Афиша"
+     },
+     "timing": {
+      "points": 1.6,
+      "max": 2,
+      "note": "выходной"
+     },
+     "promo": {
+      "points": 0,
+      "max": 1,
+      "note": "акция не подтверждена"
+     }
+    }
+   }
   },
   {
    "id": "285dc728dd5a1100",
@@ -2104,7 +5597,90 @@
    "tags": [
     "afisha"
    ],
-   "openNow": false
+   "openNow": false,
+   "rating": {
+    "score": 6.15,
+    "criteria": {
+     "interests": {
+      "points": 2.25,
+      "max": 3,
+      "note": "concert"
+     },
+     "budget": {
+      "points": 0.3,
+      "max": 2,
+      "note": "3200 ₽ на двоих"
+     },
+     "completeness": {
+      "points": 2,
+      "max": 2,
+      "note": "адрес, площадка, ссылка, описание, фото, источник Яндекс Афиша"
+     },
+     "timing": {
+      "points": 1.6,
+      "max": 2,
+      "note": "выходной"
+     },
+     "promo": {
+      "points": 0,
+      "max": 1,
+      "note": "акция не подтверждена"
+     }
+    }
+   }
+  },
+  {
+   "id": "2007336b7dee8050",
+   "title": "Kai Angel",
+   "category": "concert",
+   "categoryLabel": "Живая музыка",
+   "venue": "Клуб A2",
+   "address": "пр. Медиков, д. 3 (метро Петроградская)",
+   "start": "2026-12-13T15:00:00.000Z",
+   "finish": null,
+   "priceMin": 8049,
+   "priceMax": 8049,
+   "free": false,
+   "url": "https://spb.kassir.ru/koncert/kai-angel",
+   "booking": "https://spb.kassir.ru/koncert/kai-angel",
+   "source": "Kassir.ru",
+   "image": "https://cdn.kassir.ru/spb/poster_630_420/80/80ad7aa7c9feb0d5c07688c66ccafe3b.jpg",
+   "summary": "Ультимативная звезда музыкальной сцены возвращается в Россию с масштабным шоу в северной столице. Сольный концерт в Санкт-Петербурге одного из главных хит-мейкеров современной музыки, чья популярность простирается за океан. Не пропустите.",
+   "tags": [
+    "концерт",
+    "kassir"
+   ],
+   "openNow": false,
+   "rating": {
+    "score": 6.15,
+    "criteria": {
+     "interests": {
+      "points": 2.25,
+      "max": 3,
+      "note": "concert"
+     },
+     "budget": {
+      "points": 0.3,
+      "max": 2,
+      "note": "16098 ₽ на двоих"
+     },
+     "completeness": {
+      "points": 2,
+      "max": 2,
+      "note": "адрес, площадка, ссылка, описание, фото, источник Kassir.ru"
+     },
+     "timing": {
+      "points": 1.6,
+      "max": 2,
+      "note": "выходной"
+     },
+     "promo": {
+      "points": 0,
+      "max": 1,
+      "note": "акция не подтверждена"
+     }
+    }
+   }
   },
   {
    "id": "4ec55d961526cbf1",
@@ -2124,7 +5700,90 @@
    "image": null,
    "summary": null,
    "tags": [],
-   "openNow": false
+   "openNow": false,
+   "rating": {
+    "score": 7.15,
+    "criteria": {
+     "interests": {
+      "points": 3,
+      "max": 3,
+      "note": "musical"
+     },
+     "budget": {
+      "points": 1,
+      "max": 2,
+      "note": "цена не указана"
+     },
+     "completeness": {
+      "points": 1.55,
+      "max": 2,
+      "note": "адрес, площадка, ссылка, источник Театр музыкальной комедии"
+     },
+     "timing": {
+      "points": 1.6,
+      "max": 2,
+      "note": "выходной"
+     },
+     "promo": {
+      "points": 0,
+      "max": 1,
+      "note": "акция не подтверждена"
+     }
+    }
+   }
+  },
+  {
+   "id": "010c5d333ba5a5c3",
+   "title": "ХАСКИ",
+   "category": "concert",
+   "categoryLabel": "Живая музыка",
+   "venue": "СК Юбилейный",
+   "address": "пр. Добролюбова, д. 18 (метро Спортивная)",
+   "start": "2026-12-13T17:00:00.000Z",
+   "finish": null,
+   "priceMin": 4500,
+   "priceMax": 4500,
+   "free": false,
+   "url": "https://spb.kassir.ru/koncert/haski",
+   "booking": "https://spb.kassir.ru/koncert/haski",
+   "source": "Kassir.ru",
+   "image": "https://cdn.kassir.ru/spb/poster_630_420/6d/6d7ea0a7346bdcbbbb76c3bfdae022e4.jpg",
+   "summary": "Большое шоу от Хаски!Главный пройдоха русского рэпа приедет с незабываемыми шоу.В программе — все главные хиты, а также треки с альбома «Партизан».",
+   "tags": [
+    "концерт",
+    "kassir"
+   ],
+   "openNow": false,
+   "rating": {
+    "score": 6.15,
+    "criteria": {
+     "interests": {
+      "points": 2.25,
+      "max": 3,
+      "note": "concert"
+     },
+     "budget": {
+      "points": 0.3,
+      "max": 2,
+      "note": "9000 ₽ на двоих"
+     },
+     "completeness": {
+      "points": 2,
+      "max": 2,
+      "note": "адрес, площадка, ссылка, описание, фото, источник Kassir.ru"
+     },
+     "timing": {
+      "points": 1.6,
+      "max": 2,
+      "note": "выходной"
+     },
+     "promo": {
+      "points": 0,
+      "max": 1,
+      "note": "акция не подтверждена"
+     }
+    }
+   }
   },
   {
    "id": "df900a18d1819402",
@@ -2146,7 +5805,37 @@
    "tags": [
     "afisha"
    ],
-   "openNow": false
+   "openNow": false,
+   "rating": {
+    "score": 6.15,
+    "criteria": {
+     "interests": {
+      "points": 2.25,
+      "max": 3,
+      "note": "concert"
+     },
+     "budget": {
+      "points": 0.3,
+      "max": 2,
+      "note": "7000 ₽ на двоих"
+     },
+     "completeness": {
+      "points": 2,
+      "max": 2,
+      "note": "адрес, площадка, ссылка, описание, фото, источник Яндекс Афиша"
+     },
+     "timing": {
+      "points": 1.6,
+      "max": 2,
+      "note": "выходной"
+     },
+     "promo": {
+      "points": 0,
+      "max": 1,
+      "note": "акция не подтверждена"
+     }
+    }
+   }
   },
   {
    "id": "bb386e557d4bbb79",
@@ -2166,7 +5855,37 @@
    "image": null,
    "summary": "Русское хоровое барокко: Титов, Кастальский, Шеверовский - концерт со скидкой 30% 💫Стоимость по промокоду от Хитрого: 840 рублей вместо 1200 16 декабря, 19:00 (ср) Над крышами Петербурга издалека виден золотой купол Исаакиевского собора. С",
    "tags": [],
-   "openNow": false
+   "openNow": false,
+   "rating": {
+    "score": 6.1,
+    "criteria": {
+     "interests": {
+      "points": 2.25,
+      "max": 3,
+      "note": "concert"
+     },
+     "budget": {
+      "points": 1,
+      "max": 2,
+      "note": "цена не указана"
+     },
+     "completeness": {
+      "points": 1.25,
+      "max": 2,
+      "note": "адрес, ссылка, описание, источник VK nbrod"
+     },
+     "timing": {
+      "points": 1.6,
+      "max": 2,
+      "note": "будний день"
+     },
+     "promo": {
+      "points": 0,
+      "max": 1,
+      "note": "акция не подтверждена"
+     }
+    }
+   }
   },
   {
    "id": "2fa0f840520589d5",
@@ -2188,7 +5907,37 @@
    "tags": [
     "afisha"
    ],
-   "openNow": false
+   "openNow": false,
+   "rating": {
+    "score": 6.95,
+    "criteria": {
+     "interests": {
+      "points": 1.35,
+      "max": 3,
+      "note": "active"
+     },
+     "budget": {
+      "points": 2,
+      "max": 2,
+      "note": "800 ₽ на двоих"
+     },
+     "completeness": {
+      "points": 2,
+      "max": 2,
+      "note": "адрес, площадка, ссылка, описание, фото, источник Яндекс Афиша"
+     },
+     "timing": {
+      "points": 1.6,
+      "max": 2,
+      "note": "будний день"
+     },
+     "promo": {
+      "points": 0,
+      "max": 1,
+      "note": "акция не подтверждена"
+     }
+    }
+   }
   },
   {
    "id": "4ceafe868cf56972",
@@ -2208,7 +5957,89 @@
    "image": null,
    "summary": null,
    "tags": [],
-   "openNow": false
+   "openNow": false,
+   "rating": {
+    "score": 7.15,
+    "criteria": {
+     "interests": {
+      "points": 3,
+      "max": 3,
+      "note": "musical"
+     },
+     "budget": {
+      "points": 1,
+      "max": 2,
+      "note": "цена не указана"
+     },
+     "completeness": {
+      "points": 1.55,
+      "max": 2,
+      "note": "адрес, площадка, ссылка, источник Театр музыкальной комедии"
+     },
+     "timing": {
+      "points": 1.6,
+      "max": 2,
+      "note": "будний день"
+     },
+     "promo": {
+      "points": 0,
+      "max": 1,
+      "note": "акция не подтверждена"
+     }
+    }
+   }
+  },
+  {
+   "id": "13b495971f4509be",
+   "title": "Щелкунчик",
+   "category": "theatre",
+   "categoryLabel": "Театр",
+   "venue": null,
+   "address": null,
+   "start": "2026-12-18T16:00:00.000Z",
+   "finish": null,
+   "priceMin": 400,
+   "priceMax": 400,
+   "free": false,
+   "url": "https://t.me/gorbilet/13208",
+   "booking": null,
+   "source": "Горбилет · Telegram",
+   "image": null,
+   "summary": "«Щелкунчик» за 400 ₽: дешевле билеты на балет уже не найти Если давно хотели попасть на новогодний балет Чайковского, самое время спланировать поход. «Санкт-Петербургский балет» покажет любимую рождественскую сказку о Маше, ожившей кукле и сражении с Мышиным королём. В программе — праздничная ёлка, танец снежинок и, конечно, музыка Чайковского. Отличный повод сходить в театр всей семьёй, не потратив целое состояние. 🎟 Купить билет — от 400 ₽ Декабрь: • 18 декабря в 19:00 • 20 декабря в 15:00 и",
+   "tags": [
+    "telegram"
+   ],
+   "openNow": false,
+   "rating": {
+    "score": 6.7,
+    "criteria": {
+     "interests": {
+      "points": 2.25,
+      "max": 3,
+      "note": "theatre"
+     },
+     "budget": {
+      "points": 2,
+      "max": 2,
+      "note": "800 ₽ на двоих"
+     },
+     "completeness": {
+      "points": 0.85,
+      "max": 2,
+      "note": "ссылка, описание, источник Горбилет · Telegram"
+     },
+     "timing": {
+      "points": 1.6,
+      "max": 2,
+      "note": "будний день"
+     },
+     "promo": {
+      "points": 0,
+      "max": 1,
+      "note": "акция не подтверждена"
+     }
+    }
+   }
   },
   {
    "id": "e861a62d8523c919",
@@ -2230,7 +6061,37 @@
    "tags": [
     "afisha"
    ],
-   "openNow": false
+   "openNow": false,
+   "rating": {
+    "score": 6.15,
+    "criteria": {
+     "interests": {
+      "points": 2.25,
+      "max": 3,
+      "note": "concert"
+     },
+     "budget": {
+      "points": 0.3,
+      "max": 2,
+      "note": "5200 ₽ на двоих"
+     },
+     "completeness": {
+      "points": 2,
+      "max": 2,
+      "note": "адрес, площадка, ссылка, описание, фото, источник Яндекс Афиша"
+     },
+     "timing": {
+      "points": 1.6,
+      "max": 2,
+      "note": "будний день"
+     },
+     "promo": {
+      "points": 0,
+      "max": 1,
+      "note": "акция не подтверждена"
+     }
+    }
+   }
   },
   {
    "id": "d9179753a63763ae",
@@ -2252,7 +6113,37 @@
    "tags": [
     "afisha"
    ],
-   "openNow": false
+   "openNow": false,
+   "rating": {
+    "score": 7.05,
+    "criteria": {
+     "interests": {
+      "points": 2.25,
+      "max": 3,
+      "note": "concert"
+     },
+     "budget": {
+      "points": 1.2,
+      "max": 2,
+      "note": "3000 ₽ на двоих"
+     },
+     "completeness": {
+      "points": 2,
+      "max": 2,
+      "note": "адрес, площадка, ссылка, описание, фото, источник Яндекс Афиша"
+     },
+     "timing": {
+      "points": 1.6,
+      "max": 2,
+      "note": "будний день"
+     },
+     "promo": {
+      "points": 0,
+      "max": 1,
+      "note": "акция не подтверждена"
+     }
+    }
+   }
   },
   {
    "id": "bad3e206b9d15368",
@@ -2275,7 +6166,37 @@
    "openNow": false,
    "mergedFrom": [
     "Театр музыкальной комедии"
-   ]
+   ],
+   "rating": {
+    "score": 7.15,
+    "criteria": {
+     "interests": {
+      "points": 3,
+      "max": 3,
+      "note": "musical"
+     },
+     "budget": {
+      "points": 1,
+      "max": 2,
+      "note": "цена не указана"
+     },
+     "completeness": {
+      "points": 1.55,
+      "max": 2,
+      "note": "адрес, площадка, ссылка, источник Театр музыкальной комедии"
+     },
+     "timing": {
+      "points": 1.6,
+      "max": 2,
+      "note": "выходной"
+     },
+     "promo": {
+      "points": 0,
+      "max": 1,
+      "note": "акция не подтверждена"
+     }
+    }
+   }
   },
   {
    "id": "87dd8fb2634a9571",
@@ -2295,7 +6216,90 @@
    "image": null,
    "summary": "Санкт-Петербургский оркестр саксофонов - праздничный концерт в Александро–Невской лавре со скидкой 30% 🎉Стоимость по промокоду от Хитрого: 1540-1680 рублей вместо 2200-2400 19 декабря, 19:00 (сб) Центр «Святодуховский» в Александро–Невской",
    "tags": [],
-   "openNow": false
+   "openNow": false,
+   "rating": {
+    "score": 6.85,
+    "criteria": {
+     "interests": {
+      "points": 3,
+      "max": 3,
+      "note": "dance"
+     },
+     "budget": {
+      "points": 1,
+      "max": 2,
+      "note": "цена не указана"
+     },
+     "completeness": {
+      "points": 1.25,
+      "max": 2,
+      "note": "адрес, ссылка, описание, источник VK nbrod"
+     },
+     "timing": {
+      "points": 1.6,
+      "max": 2,
+      "note": "выходной"
+     },
+     "promo": {
+      "points": 0,
+      "max": 1,
+      "note": "акция не подтверждена"
+     }
+    }
+   }
+  },
+  {
+   "id": "30aba825b9b79c52",
+   "title": "БАСТА",
+   "category": "concert",
+   "categoryLabel": "Живая музыка",
+   "venue": "ГАЗПРОМ АРЕНА",
+   "address": "Футбольная аллея, д. 1",
+   "start": "2026-12-19T16:00:00.000Z",
+   "finish": null,
+   "priceMin": 4400,
+   "priceMax": 4400,
+   "free": false,
+   "url": "https://spb.kassir.ru/koncert/basta",
+   "booking": "https://spb.kassir.ru/koncert/basta",
+   "source": "Kassir.ru",
+   "image": "https://cdn.kassir.ru/spb/poster_630_420/a7/a73cc47f49a8ff385b1b5bd8da92d108.jpg",
+   "summary": "БАСТА – один из главных исполнителей российской сцены, настоящий народный артист, песни которого разлетаются на цитаты. Он пишет альбомы, снимает кино, ведёт программы, проводит шоу с профессиональными боксёрскими поединками, радуется сам и радует неравнодушного зрителя. Без сомнения, Баста – это эпоха.Концерт БАСТЫ – это более двух часов самых любимых песен в унисон с залом! Все, что Вы хотели услышать, Вы услышите – начиная с хитов с альбома \"Баста 1\", заканчивая самыми последними песнями: Моя",
+   "tags": [
+    "концерт",
+    "kassir"
+   ],
+   "openNow": false,
+   "rating": {
+    "score": 6.15,
+    "criteria": {
+     "interests": {
+      "points": 2.25,
+      "max": 3,
+      "note": "concert"
+     },
+     "budget": {
+      "points": 0.3,
+      "max": 2,
+      "note": "8800 ₽ на двоих"
+     },
+     "completeness": {
+      "points": 2,
+      "max": 2,
+      "note": "адрес, площадка, ссылка, описание, фото, источник Kassir.ru"
+     },
+     "timing": {
+      "points": 1.6,
+      "max": 2,
+      "note": "выходной"
+     },
+     "promo": {
+      "points": 0,
+      "max": 1,
+      "note": "акция не подтверждена"
+     }
+    }
+   }
   },
   {
    "id": "fa6b2021382b25f5",
@@ -2317,7 +6321,37 @@
    "tags": [
     "afisha"
    ],
-   "openNow": false
+   "openNow": false,
+   "rating": {
+    "score": 7.8,
+    "criteria": {
+     "interests": {
+      "points": 3,
+      "max": 3,
+      "note": "musical"
+     },
+     "budget": {
+      "points": 1.2,
+      "max": 2,
+      "note": "3000 ₽ на двоих"
+     },
+     "completeness": {
+      "points": 2,
+      "max": 2,
+      "note": "адрес, площадка, ссылка, описание, фото, источник Яндекс Афиша"
+     },
+     "timing": {
+      "points": 1.6,
+      "max": 2,
+      "note": "выходной"
+     },
+     "promo": {
+      "points": 0,
+      "max": 1,
+      "note": "акция не подтверждена"
+     }
+    }
+   }
   },
   {
    "id": "2f2e0716d8d2104b",
@@ -2337,7 +6371,37 @@
    "image": null,
    "summary": "Декабрь - это маленькая (предновогодняя) жизнь 😍 Подборка ярмарок в Петербурге в преддверьи Нового года! Ярмарка в Ботаническом саду Петра Великого Тематическая распродажа подарков и декора: венки, флорариумы, керамика, свечи, картины, укр",
    "tags": [],
-   "openNow": false
+   "openNow": false,
+   "rating": {
+    "score": 6.95,
+    "criteria": {
+     "interests": {
+      "points": 3,
+      "max": 3,
+      "note": "dance"
+     },
+     "budget": {
+      "points": 2,
+      "max": 2,
+      "note": "бесплатно"
+     },
+     "completeness": {
+      "points": 1.25,
+      "max": 2,
+      "note": "адрес, ссылка, описание, источник VK"
+     },
+     "timing": {
+      "points": 0.7,
+      "max": 2,
+      "note": "выходной"
+     },
+     "promo": {
+      "points": 0,
+      "max": 1,
+      "note": "акция не подтверждена"
+     }
+    }
+   }
   },
   {
    "id": "22a988a0263ad463",
@@ -2360,7 +6424,37 @@
    "openNow": false,
    "mergedFrom": [
     "Театр музыкальной комедии"
-   ]
+   ],
+   "rating": {
+    "score": 7.15,
+    "criteria": {
+     "interests": {
+      "points": 3,
+      "max": 3,
+      "note": "musical"
+     },
+     "budget": {
+      "points": 1,
+      "max": 2,
+      "note": "цена не указана"
+     },
+     "completeness": {
+      "points": 1.55,
+      "max": 2,
+      "note": "адрес, площадка, ссылка, источник Театр музыкальной комедии"
+     },
+     "timing": {
+      "points": 1.6,
+      "max": 2,
+      "note": "выходной"
+     },
+     "promo": {
+      "points": 0,
+      "max": 1,
+      "note": "акция не подтверждена"
+     }
+    }
+   }
   },
   {
    "id": "04012c17911ab6fe",
@@ -2382,7 +6476,37 @@
    "tags": [
     "afisha"
    ],
-   "openNow": false
+   "openNow": false,
+   "rating": {
+    "score": 6.15,
+    "criteria": {
+     "interests": {
+      "points": 2.25,
+      "max": 3,
+      "note": "concert"
+     },
+     "budget": {
+      "points": 0.3,
+      "max": 2,
+      "note": "5000 ₽ на двоих"
+     },
+     "completeness": {
+      "points": 2,
+      "max": 2,
+      "note": "адрес, площадка, ссылка, описание, фото, источник Яндекс Афиша"
+     },
+     "timing": {
+      "points": 1.6,
+      "max": 2,
+      "note": "выходной"
+     },
+     "promo": {
+      "points": 0,
+      "max": 1,
+      "note": "акция не подтверждена"
+     }
+    }
+   }
   },
   {
    "id": "a7c73b196adcfeb5",
@@ -2404,7 +6528,37 @@
    "tags": [
     "afisha"
    ],
-   "openNow": false
+   "openNow": false,
+   "rating": {
+    "score": 7.85,
+    "criteria": {
+     "interests": {
+      "points": 2.25,
+      "max": 3,
+      "note": "concert"
+     },
+     "budget": {
+      "points": 2,
+      "max": 2,
+      "note": "1400 ₽ на двоих"
+     },
+     "completeness": {
+      "points": 2,
+      "max": 2,
+      "note": "адрес, площадка, ссылка, описание, фото, источник Яндекс Афиша"
+     },
+     "timing": {
+      "points": 1.6,
+      "max": 2,
+      "note": "будний день"
+     },
+     "promo": {
+      "points": 0,
+      "max": 1,
+      "note": "акция не подтверждена"
+     }
+    }
+   }
   },
   {
    "id": "fe2f4f69bfb606b5",
@@ -2424,7 +6578,143 @@
    "image": null,
    "summary": null,
    "tags": [],
-   "openNow": false
+   "openNow": false,
+   "rating": {
+    "score": 7.15,
+    "criteria": {
+     "interests": {
+      "points": 3,
+      "max": 3,
+      "note": "musical"
+     },
+     "budget": {
+      "points": 1,
+      "max": 2,
+      "note": "цена не указана"
+     },
+     "completeness": {
+      "points": 1.55,
+      "max": 2,
+      "note": "адрес, площадка, ссылка, источник Театр музыкальной комедии"
+     },
+     "timing": {
+      "points": 1.6,
+      "max": 2,
+      "note": "будний день"
+     },
+     "promo": {
+      "points": 0,
+      "max": 1,
+      "note": "акция не подтверждена"
+     }
+    }
+   }
+  },
+  {
+   "id": "f2a1c60fe6a66a0d",
+   "title": "Прокофьев. Опера «Далёкие моря»",
+   "category": "concert",
+   "categoryLabel": "Живая музыка",
+   "venue": "Театр им. В.Ф. Комиссаржевской",
+   "address": "Итальянская ул., 19",
+   "start": "2026-12-22T16:00:00.000Z",
+   "finish": null,
+   "priceMin": 800,
+   "priceMax": 800,
+   "free": false,
+   "url": "https://spb.kassir.ru/koncert/prokofev-opera-dalyokie-morya",
+   "booking": "https://spb.kassir.ru/koncert/prokofev-opera-dalyokie-morya",
+   "source": "Kassir.ru",
+   "image": "https://cdn.kassir.ru/spb/poster_630_420/6b/6bfe178d190d83ffbc4a0bcfa3d75b1b.jpg",
+   "summary": "V Петербургский музыкальный фестиваль им. С. К. ГорковенкоПрокофьев. Опера «Далёкие моря»Закрытие фестиваляК 135-летию со дня рождения Сергея ПрокофьеваИсполнители:Губернаторский симфонический оркестр Санкт-ПетербургаХудожественный руководитель и дирижер – Антон ЛубченкоСолисты: будут объявлены дополнительноВ программе:Сергей Прокофьев«Далёкие моря»Первый акт неоконченной оперы по пьесе В. Дыховичного, соч. posthЛибретто М. Мендельсон-ПрокофьевойИнструментовка А. ЛубченкоМировая премьераСимфония",
+   "tags": [
+    "концерт",
+    "kassir"
+   ],
+   "openNow": false,
+   "rating": {
+    "score": 7.85,
+    "criteria": {
+     "interests": {
+      "points": 2.25,
+      "max": 3,
+      "note": "concert"
+     },
+     "budget": {
+      "points": 2,
+      "max": 2,
+      "note": "1600 ₽ на двоих"
+     },
+     "completeness": {
+      "points": 2,
+      "max": 2,
+      "note": "адрес, площадка, ссылка, описание, фото, источник Kassir.ru"
+     },
+     "timing": {
+      "points": 1.6,
+      "max": 2,
+      "note": "будний день"
+     },
+     "promo": {
+      "points": 0,
+      "max": 1,
+      "note": "акция не подтверждена"
+     }
+    }
+   }
+  },
+  {
+   "id": "608d5da8e399d407",
+   "title": "Александр Марцинкевич и группа Кабриолет",
+   "category": "concert",
+   "categoryLabel": "Живая музыка",
+   "venue": "Ресторан \"Стрельна\"",
+   "address": "Санкт-Петербургское ш., 58А, Санкт-Петербург.",
+   "start": "2026-12-23T15:30:00.000Z",
+   "finish": null,
+   "priceMin": 6000,
+   "priceMax": 6000,
+   "free": false,
+   "url": "https://spb.kassir.ru/koncert/aleksandr-martsinkevich-i-gruppa-kabriolet-14",
+   "booking": "https://spb.kassir.ru/koncert/aleksandr-martsinkevich-i-gruppa-kabriolet-14",
+   "source": "Kassir.ru",
+   "image": "https://cdn.kassir.ru/spb/poster_630_420/71/719939ceeda4c12a3f9e0acf81393027.jpg",
+   "summary": "Музыкальный вечер, который вы запомните надолго! 23 декабря ресторан «Стрельна» приглашает вас на незабываемое событие. Специальный гость вечера — легендарный Александр Марцинкевич и группа «Кабриолет»!Живой звук, любимые хиты, душевная атмосфера и яркие эмоции — идеальный план для предновогоднего вечера. Мы позаботились о том, чтобы ваш отдых был максимально насыщенным: помимо выступления артиста, вас ждет зажигательная программа от профессионального ведущего, диджея и саксофониста, а также тан",
+   "tags": [
+    "концерт",
+    "kassir"
+   ],
+   "openNow": false,
+   "rating": {
+    "score": 6.15,
+    "criteria": {
+     "interests": {
+      "points": 2.25,
+      "max": 3,
+      "note": "concert"
+     },
+     "budget": {
+      "points": 0.3,
+      "max": 2,
+      "note": "12000 ₽ на двоих"
+     },
+     "completeness": {
+      "points": 2,
+      "max": 2,
+      "note": "адрес, площадка, ссылка, описание, фото, источник Kassir.ru"
+     },
+     "timing": {
+      "points": 1.6,
+      "max": 2,
+      "note": "будний день"
+     },
+     "promo": {
+      "points": 0,
+      "max": 1,
+      "note": "акция не подтверждена"
+     }
+    }
+   }
   },
   {
    "id": "dbbaf31c99e4435a",
@@ -2444,7 +6734,37 @@
    "image": null,
    "summary": null,
    "tags": [],
-   "openNow": false
+   "openNow": false,
+   "rating": {
+    "score": 7.15,
+    "criteria": {
+     "interests": {
+      "points": 3,
+      "max": 3,
+      "note": "musical"
+     },
+     "budget": {
+      "points": 1,
+      "max": 2,
+      "note": "цена не указана"
+     },
+     "completeness": {
+      "points": 1.55,
+      "max": 2,
+      "note": "адрес, площадка, ссылка, источник Театр музыкальной комедии"
+     },
+     "timing": {
+      "points": 1.6,
+      "max": 2,
+      "note": "будний день"
+     },
+     "promo": {
+      "points": 0,
+      "max": 1,
+      "note": "акция не подтверждена"
+     }
+    }
+   }
   },
   {
    "id": "d2463f03242e3595",
@@ -2466,7 +6786,37 @@
    "tags": [
     "afisha"
    ],
-   "openNow": false
+   "openNow": false,
+   "rating": {
+    "score": 7.05,
+    "criteria": {
+     "interests": {
+      "points": 2.25,
+      "max": 3,
+      "note": "concert"
+     },
+     "budget": {
+      "points": 1.2,
+      "max": 2,
+      "note": "2400 ₽ на двоих"
+     },
+     "completeness": {
+      "points": 2,
+      "max": 2,
+      "note": "адрес, площадка, ссылка, описание, фото, источник Яндекс Афиша"
+     },
+     "timing": {
+      "points": 1.6,
+      "max": 2,
+      "note": "будний день"
+     },
+     "promo": {
+      "points": 0,
+      "max": 1,
+      "note": "акция не подтверждена"
+     }
+    }
+   }
   },
   {
    "id": "2a1c7dcc37e458a4",
@@ -2486,7 +6836,37 @@
    "image": null,
    "summary": null,
    "tags": [],
-   "openNow": false
+   "openNow": false,
+   "rating": {
+    "score": 7.15,
+    "criteria": {
+     "interests": {
+      "points": 3,
+      "max": 3,
+      "note": "musical"
+     },
+     "budget": {
+      "points": 1,
+      "max": 2,
+      "note": "цена не указана"
+     },
+     "completeness": {
+      "points": 1.55,
+      "max": 2,
+      "note": "адрес, площадка, ссылка, источник Театр музыкальной комедии"
+     },
+     "timing": {
+      "points": 1.6,
+      "max": 2,
+      "note": "будний день"
+     },
+     "promo": {
+      "points": 0,
+      "max": 1,
+      "note": "акция не подтверждена"
+     }
+    }
+   }
   },
   {
    "id": "6325188bd9fee598",
@@ -2508,7 +6888,37 @@
    "tags": [
     "afisha"
    ],
-   "openNow": false
+   "openNow": false,
+   "rating": {
+    "score": 5.95,
+    "criteria": {
+     "interests": {
+      "points": 2.25,
+      "max": 3,
+      "note": "concert"
+     },
+     "budget": {
+      "points": 1.2,
+      "max": 2,
+      "note": "3000 ₽ на двоих"
+     },
+     "completeness": {
+      "points": 2,
+      "max": 2,
+      "note": "адрес, площадка, ссылка, описание, фото, источник Яндекс Афиша"
+     },
+     "timing": {
+      "points": 0.5,
+      "max": 2,
+      "note": "будний день"
+     },
+     "promo": {
+      "points": 0,
+      "max": 1,
+      "note": "акция не подтверждена"
+     }
+    }
+   }
   },
   {
    "id": "c80d04bf17596c8d",
@@ -2528,7 +6938,37 @@
    "image": null,
    "summary": null,
    "tags": [],
-   "openNow": false
+   "openNow": false,
+   "rating": {
+    "score": 7.15,
+    "criteria": {
+     "interests": {
+      "points": 3,
+      "max": 3,
+      "note": "musical"
+     },
+     "budget": {
+      "points": 1,
+      "max": 2,
+      "note": "цена не указана"
+     },
+     "completeness": {
+      "points": 1.55,
+      "max": 2,
+      "note": "адрес, площадка, ссылка, источник Театр музыкальной комедии"
+     },
+     "timing": {
+      "points": 1.6,
+      "max": 2,
+      "note": "будний день"
+     },
+     "promo": {
+      "points": 0,
+      "max": 1,
+      "note": "акция не подтверждена"
+     }
+    }
+   }
   },
   {
    "id": "3861575743919e3e",
@@ -2551,7 +6991,37 @@
    "openNow": false,
    "mergedFrom": [
     "Театр музыкальной комедии"
-   ]
+   ],
+   "rating": {
+    "score": 7.15,
+    "criteria": {
+     "interests": {
+      "points": 3,
+      "max": 3,
+      "note": "musical"
+     },
+     "budget": {
+      "points": 1,
+      "max": 2,
+      "note": "цена не указана"
+     },
+     "completeness": {
+      "points": 1.55,
+      "max": 2,
+      "note": "адрес, площадка, ссылка, источник Театр музыкальной комедии"
+     },
+     "timing": {
+      "points": 1.6,
+      "max": 2,
+      "note": "выходной"
+     },
+     "promo": {
+      "points": 0,
+      "max": 1,
+      "note": "акция не подтверждена"
+     }
+    }
+   }
   },
   {
    "id": "a3d46336a33b55f3",
@@ -2573,7 +7043,37 @@
    "tags": [
     "afisha"
    ],
-   "openNow": false
+   "openNow": false,
+   "rating": {
+    "score": 5.25,
+    "criteria": {
+     "interests": {
+      "points": 2.25,
+      "max": 3,
+      "note": "concert"
+     },
+     "budget": {
+      "points": 0.3,
+      "max": 2,
+      "note": "4000 ₽ на двоих"
+     },
+     "completeness": {
+      "points": 2,
+      "max": 2,
+      "note": "адрес, площадка, ссылка, описание, фото, источник Яндекс Афиша"
+     },
+     "timing": {
+      "points": 0.7,
+      "max": 2,
+      "note": "выходной"
+     },
+     "promo": {
+      "points": 0,
+      "max": 1,
+      "note": "акция не подтверждена"
+     }
+    }
+   }
   },
   {
    "id": "ecac0da2e2847518",
@@ -2596,7 +7096,37 @@
    "openNow": false,
    "mergedFrom": [
     "Театр музыкальной комедии"
-   ]
+   ],
+   "rating": {
+    "score": 7.15,
+    "criteria": {
+     "interests": {
+      "points": 3,
+      "max": 3,
+      "note": "musical"
+     },
+     "budget": {
+      "points": 1,
+      "max": 2,
+      "note": "цена не указана"
+     },
+     "completeness": {
+      "points": 1.55,
+      "max": 2,
+      "note": "адрес, площадка, ссылка, источник Театр музыкальной комедии"
+     },
+     "timing": {
+      "points": 1.6,
+      "max": 2,
+      "note": "выходной"
+     },
+     "promo": {
+      "points": 0,
+      "max": 1,
+      "note": "акция не подтверждена"
+     }
+    }
+   }
   },
   {
    "id": "7f98db382e51c5e6",
@@ -2616,7 +7146,37 @@
    "image": null,
    "summary": null,
    "tags": [],
-   "openNow": false
+   "openNow": false,
+   "rating": {
+    "score": 6.05,
+    "criteria": {
+     "interests": {
+      "points": 3,
+      "max": 3,
+      "note": "musical"
+     },
+     "budget": {
+      "points": 1,
+      "max": 2,
+      "note": "цена не указана"
+     },
+     "completeness": {
+      "points": 1.55,
+      "max": 2,
+      "note": "адрес, площадка, ссылка, источник Театр музыкальной комедии"
+     },
+     "timing": {
+      "points": 0.5,
+      "max": 2,
+      "note": "будний день"
+     },
+     "promo": {
+      "points": 0,
+      "max": 1,
+      "note": "акция не подтверждена"
+     }
+    }
+   }
   },
   {
    "id": "74932e07ca73cbbb",
@@ -2636,7 +7196,37 @@
    "image": null,
    "summary": null,
    "tags": [],
-   "openNow": false
+   "openNow": false,
+   "rating": {
+    "score": 7.15,
+    "criteria": {
+     "interests": {
+      "points": 3,
+      "max": 3,
+      "note": "musical"
+     },
+     "budget": {
+      "points": 1,
+      "max": 2,
+      "note": "цена не указана"
+     },
+     "completeness": {
+      "points": 1.55,
+      "max": 2,
+      "note": "адрес, площадка, ссылка, источник Театр музыкальной комедии"
+     },
+     "timing": {
+      "points": 1.6,
+      "max": 2,
+      "note": "будний день"
+     },
+     "promo": {
+      "points": 0,
+      "max": 1,
+      "note": "акция не подтверждена"
+     }
+    }
+   }
   },
   {
    "id": "4c27dc1650847fc2",
@@ -2658,7 +7248,37 @@
    "tags": [
     "afisha"
    ],
-   "openNow": false
+   "openNow": false,
+   "rating": {
+    "score": 6.75,
+    "criteria": {
+     "interests": {
+      "points": 2.25,
+      "max": 3,
+      "note": "concert"
+     },
+     "budget": {
+      "points": 2,
+      "max": 2,
+      "note": "1600 ₽ на двоих"
+     },
+     "completeness": {
+      "points": 2,
+      "max": 2,
+      "note": "адрес, площадка, ссылка, описание, фото, источник Яндекс Афиша"
+     },
+     "timing": {
+      "points": 0.5,
+      "max": 2,
+      "note": "будний день"
+     },
+     "promo": {
+      "points": 0,
+      "max": 1,
+      "note": "акция не подтверждена"
+     }
+    }
+   }
   },
   {
    "id": "9c1d95124f669dec",
@@ -2680,7 +7300,37 @@
    "tags": [
     "afisha"
    ],
-   "openNow": false
+   "openNow": false,
+   "rating": {
+    "score": 6.75,
+    "criteria": {
+     "interests": {
+      "points": 2.25,
+      "max": 3,
+      "note": "concert"
+     },
+     "budget": {
+      "points": 2,
+      "max": 2,
+      "note": "1800 ₽ на двоих"
+     },
+     "completeness": {
+      "points": 2,
+      "max": 2,
+      "note": "адрес, площадка, ссылка, описание, фото, источник Яндекс Афиша"
+     },
+     "timing": {
+      "points": 0.5,
+      "max": 2,
+      "note": "будний день"
+     },
+     "promo": {
+      "points": 0,
+      "max": 1,
+      "note": "акция не подтверждена"
+     }
+    }
+   }
   },
   {
    "id": "3dfd99549674726b",
@@ -2703,7 +7353,37 @@
    "openNow": false,
    "mergedFrom": [
     "Театр музыкальной комедии"
-   ]
+   ],
+   "rating": {
+    "score": 6.05,
+    "criteria": {
+     "interests": {
+      "points": 3,
+      "max": 3,
+      "note": "musical"
+     },
+     "budget": {
+      "points": 1,
+      "max": 2,
+      "note": "цена не указана"
+     },
+     "completeness": {
+      "points": 1.55,
+      "max": 2,
+      "note": "адрес, площадка, ссылка, источник Театр музыкальной комедии"
+     },
+     "timing": {
+      "points": 0.5,
+      "max": 2,
+      "note": "будний день"
+     },
+     "promo": {
+      "points": 0,
+      "max": 1,
+      "note": "акция не подтверждена"
+     }
+    }
+   }
   },
   {
    "id": "3407db0455379152",
@@ -2723,7 +7403,37 @@
    "image": null,
    "summary": null,
    "tags": [],
-   "openNow": false
+   "openNow": false,
+   "rating": {
+    "score": 7.15,
+    "criteria": {
+     "interests": {
+      "points": 3,
+      "max": 3,
+      "note": "musical"
+     },
+     "budget": {
+      "points": 1,
+      "max": 2,
+      "note": "цена не указана"
+     },
+     "completeness": {
+      "points": 1.55,
+      "max": 2,
+      "note": "адрес, площадка, ссылка, источник Театр музыкальной комедии"
+     },
+     "timing": {
+      "points": 1.6,
+      "max": 2,
+      "note": "будний день"
+     },
+     "promo": {
+      "points": 0,
+      "max": 1,
+      "note": "акция не подтверждена"
+     }
+    }
+   }
   },
   {
    "id": "546d8deb1a221c0e",
@@ -2747,7 +7457,37 @@
    "mergedFrom": [
     "Театр музыкальной комедии",
     "Театр музыкальной комедии"
-   ]
+   ],
+   "rating": {
+    "score": 6.05,
+    "criteria": {
+     "interests": {
+      "points": 3,
+      "max": 3,
+      "note": "musical"
+     },
+     "budget": {
+      "points": 1,
+      "max": 2,
+      "note": "цена не указана"
+     },
+     "completeness": {
+      "points": 1.55,
+      "max": 2,
+      "note": "адрес, площадка, ссылка, источник Театр музыкальной комедии"
+     },
+     "timing": {
+      "points": 0.5,
+      "max": 2,
+      "note": "будний день"
+     },
+     "promo": {
+      "points": 0,
+      "max": 1,
+      "note": "акция не подтверждена"
+     }
+    }
+   }
   }
  ]
 }
