@@ -14,6 +14,7 @@
 | [`handoff/DECISIONS.md`](handoff/DECISIONS.md) | почему сделано именно так (ADR) |
 | [`handoff/SOURCES.md`](handoff/SOURCES.md) | источники: что дают, как парсятся, где лимиты |
 | [`handoff/CONNECT-SOCIAL.md`](handoff/CONNECT-SOCIAL.md) | как подключить VK и Telegram |
+| [`handoff/PREFERENCES.md`](handoff/PREFERENCES.md) | вкусы: профиль, ползунки, лайки, обучение |
 | [`handoff/BACKLOG.md`](handoff/BACKLOG.md) | что делать дальше, по приоритетам |
 | [`API-RESEARCH.md`](API-RESEARCH.md) | разбор API площадок и цен |
 | [`WORKLOG.md`](WORKLOG.md) | хронология по раундам |

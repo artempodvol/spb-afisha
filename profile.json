@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "comment": "Профиль вкусов. Правьте profile.local.json (он в .gitignore), здесь — значения по умолчанию.",
+  "categories": {
+    "dance": 9,
+    "musical": 9,
+    "cinema": 6,
+    "theatre": 7,
+    "concert": 7,
+    "museum": 5,
+    "active": 4,
+    "craft": 5,
+    "lecture": 3,
+    "games": 4,
+    "food": 5
+  },
+  "budget": {
+    "preferred": 2000,
+    "max": 3000,
+    "freeBoost": 1.0
+  },
+  "travel": {
+    "comfort": 45,
+    "max": 90
+  },
+  "sources": {
+    "Яндекс Афиша": 1.0,
+    "Timepad": 1.0,
+    "Театр музыкальной комедии": 1.0,
+    "Аврора": 1.0,
+    "Casa Latina": 1.0,
+    "АРТМУЗА": 0.8,
+    "KudaGo": 0.7,
+    "VK": 0.2,
+    "Telegram": 0.2
+  },
+  "exploration": 0.5,
+  "diversity": 0.6,
+  "learned": {
+    "enabled": true,
+    "weight": 1.0,
+    "halfLifeDays": 45
+  },
+  "filters": {
+    "excludeCategories": [],
+    "excludeKeywords": [],
+    "excludeVenues": [],
+    "onlyFree": false,
+    "minScore": -2
+  }
+}

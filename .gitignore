@@ -16,3 +16,6 @@ probe-*.mjs
 
 # личные точки для расчёта дороги
 config.local.mjs
+
+# личный профиль вкусов
+profile.local.json
