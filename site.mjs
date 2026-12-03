@@ -8,6 +8,19 @@ import { dedupeEvents } from './lib/dedupe.mjs';
 import { isLowQuality, isBare, isOutOfCity } from './lib/quality.mjs';
 import { rateEvent } from './lib/event-rating.mjs';
 
+const SOURCE_LINKS = {
+    'Timepad': 'https://spb.timepad.ru/',
+    'KudaGo': 'https://kudago.com/spb/',
+    'Яндекс Афиша': 'https://afisha.yandex.ru/saint-petersburg',
+    'АРТМУЗА': 'https://artmuza.spb.ru/',
+    'Kassir.ru': 'https://spb.kassir.ru/',
+    'Gorbilet': 'https://gorbilet.com/',
+    'Афиша КП': 'https://www.kp.ru/afisha/spb/',
+    'Аврора': 'https://avrora.spb.ru/',
+    'Casa Latina': 'https://casalatindance.com/',
+    'Театр музыкальной комедии': 'https://muzcomedy.ru/',
+};
+
 const now = new Date();
 const from = new Date(now.getTime() - 12 * 3600e3).toISOString();
 const to = new Date(now.getTime() + 30 * 864e5).toISOString();
@@ -67,7 +80,142 @@ function mergeWithPrevious(current, fromIso, toIso) {
 mkdirSync('docs', { recursive: true });
 writeFileSync(join('docs', 'events.json'), JSON.stringify({ generated: now.toISOString(), events }, null, 1), 'utf8');
 writeFileSync(join('docs', 'index.html'), page(events), 'utf8');
+writeFileSync(join('docs', 'sources.html'), sourcesPage(), 'utf8');
 console.log(`docs/index.html: ${events.length} событий`);
+
+function escapeHtml(value) {
+    return String(value ?? '').replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
+}
+
+function sourceLink(name) {
+    if (SOURCE_LINKS[name]) return SOURCE_LINKS[name];
+    if (name.startsWith('Telegram @')) {
+        const slug = name.slice('Telegram @'.length);
+        return /^[A-Za-z0-9_]+$/.test(slug) ? 'https://t.me/' + slug : null;
+    }
+    if (name.startsWith('VK ')) {
+        const slug = name.slice(3);
+        return /^[A-Za-z0-9_.]+$/.test(slug) ? 'https://vk.com/' + slug : null;
+    }
+    if (name === 'VK') return 'https://vk.com/';
+    return null;
+}
+
+function sourcesPage() {
+    const rows = db.prepare(`SELECT source, COUNT(*) AS count, MAX(checked) AS checked
+        FROM events GROUP BY source ORDER BY count DESC`).all();
+    let registry = [];
+    try {
+        registry = JSON.parse(readFileSync('sources/registry.json', 'utf8')).sources || [];
+    } catch (error) { registry = []; }
+    const verified = registry.filter(item => item.enabled)
+        .sort((a, b) => (a.name || '').localeCompare(b.name || '', 'ru'));
+
+    const fmtChecked = iso => {
+        if (!iso) return '—';
+        const date = new Date(iso);
+        return Number.isNaN(date.getTime()) ? '—'
+            : new Intl.DateTimeFormat('ru-RU', { timeZone: 'Europe/Moscow', day: 'numeric', month: 'short' }).format(date);
+    };
+
+    const rowsHtml = rows.map(row => {
+        const link = sourceLink(row.source);
+        const name = link
+            ? `<a href="${escapeHtml(link)}" target="_blank" rel="noopener noreferrer">${escapeHtml(row.source)}</a>`
+            : escapeHtml(row.source);
+        return `<tr><td>${name}</td><td class="num">${row.count}</td><td class="num muted">${fmtChecked(row.checked)}</td></tr>`;
+    }).join('');
+
+    const verifiedHtml = verified.map(item => {
+        const category = CATEGORY_LABELS[item.category] || item.category || 'события';
+        const date = item.verifiedAt
+            ? new Intl.DateTimeFormat('ru-RU', { day: 'numeric', month: 'long' }).format(new Date(item.verifiedAt))
+            : '';
+        return `<li><a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(item.name)}</a>
+            <span class="badge">${escapeHtml(category)}</span>
+            ${date ? `<span class="muted small">проверено ${escapeHtml(date)}</span>` : ''}</li>`;
+    }).join('');
+
+    return `<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Источники · Афиша Петербурга</title>
+<meta name="description" content="Из каких источников собирается афиша Петербурга: площадки, сообщества и проверенные официальные сайты.">
+<style>
+  :root { color-scheme:light; --bg:#FAFAFA; --card:#fff; --ink:#1A1A1A; --muted:#6B7280; --line:#E5E7EB; --accent:#2D5A3D; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.6 "Inter",-apple-system,"Segoe UI",sans-serif; }
+  header { position:sticky; top:0; background:rgba(250,250,250,.92); backdrop-filter:blur(10px);
+           border-bottom:1px solid var(--line); padding:14px 28px; display:flex; align-items:center; gap:16px; }
+  header .logo { font:700 20px/1.2 "Inter",sans-serif; color:var(--ink); text-decoration:none; }
+  header nav { margin-left:auto; display:flex; gap:16px; font-size:14px; }
+  header nav a { color:var(--muted); text-decoration:none; }
+  header nav a:hover { color:var(--ink); }
+  main { max-width:880px; margin:0 auto; padding:40px 28px 64px; }
+  h1 { font:700 40px/1.1 "Inter",sans-serif; letter-spacing:-.03em; margin:0 0 10px; }
+  .lead { color:var(--muted); margin:0 0 32px; }
+  h2 { font:600 20px/1.3 "Inter",sans-serif; margin:36px 0 12px; }
+  section { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:8px 20px 16px; }
+  table { width:100%; border-collapse:collapse; }
+  th, td { text-align:left; padding:10px 0; border-bottom:1px solid var(--line); font-size:14px; }
+  tr:last-child td { border-bottom:0; }
+  th { color:var(--muted); font-weight:500; font-size:13px; }
+  .num { text-align:right; font-variant-numeric:tabular-nums; }
+  .muted { color:var(--muted); }
+  .small { font-size:12px; }
+  ul { list-style:none; margin:0; padding:0; }
+  li { display:flex; flex-wrap:wrap; align-items:center; gap:8px; padding:10px 0; border-bottom:1px solid var(--line); font-size:14px; }
+  li:last-child { border-bottom:0; }
+  section a, td a { color:var(--ink); text-decoration:none; }
+  section a:hover, td a:hover { color:var(--accent); text-decoration:underline; }
+  li a { color:var(--ink); text-decoration:none; font-weight:500; }
+  li a:hover { color:var(--accent); text-decoration:underline; }
+  .badge { background:#F3F4F6; color:#4B5563; border-radius:6px; padding:2px 8px; font-size:12px; }
+  .rules { margin:0; padding-left:18px; color:var(--muted); }
+  .rules li { display:list-item; border:0; padding:4px 0; }
+  footer { color:#9CA3AF; font-size:13px; text-align:center; padding:28px 20px 40px; }
+  @media (max-width:640px) { main { padding:24px 16px 48px; } h1 { font-size:30px; } header { padding:12px 16px; } }
+</style>
+</head>
+<body>
+<header>
+  <a class="logo" href="index.html">Афиша Петербурга</a>
+  <nav><a href="index.html">События</a><a href="sources.html" aria-current="page">Источники</a></nav>
+</header>
+<main>
+  <h1>Источники</h1>
+  <p class="lead">Афиша собирается автоматически из открытых источников — без языковых моделей
+     в ежедневной цепи. Каждое событие ссылается на первоисточник.</p>
+
+  <h2>В ежедневном сборе</h2>
+  <section>
+    <table>
+      <thead><tr><th>Источник</th><th class="num">Событий</th><th class="num">Проверен</th></tr></thead>
+      <tbody>${rowsHtml || '<tr><td colspan="3" class="muted">Пока пусто.</td></tr>'}</tbody>
+    </table>
+  </section>
+
+  <h2>Проверенные официальные площадки</h2>
+  <section>
+    <ul>${verifiedHtml || '<li class="muted">Список пополняется.</li>'}</ul>
+  </section>
+
+  <h2>Как это устроено</h2>
+  <section>
+    <ul class="rules">
+      <li>Сбор запускается каждый день в 08:00 по Москве.</li>
+      <li>Цены, адреса и часы берутся только из источника; если данных нет — пишем «цену уточнить по ссылке».</li>
+      <li>Личные адреса и координаты в публичную страницу не попадают.</li>
+      <li>Источник, который перестал отвечать, не стирает свою афишу — она остаётся до следующей успешной проверки.</li>
+    </ul>
+  </section>
+</main>
+<footer>Собрано автоматически · <a href="index.html">вернуться к афише</a></footer>
+</body>
+</html>`;
+}
 
 function page(items) {
     const data = JSON.stringify(items).replace(/</g, '\\u003c');
@@ -478,7 +626,7 @@ function page(items) {
     </div>
   </form>
 </dialog>
-<footer>Собрано автоматически. Время и цены — по данным площадок; перед выходом сверяйтесь со ссылкой.<br><a href="https://github.com/artempodvol/spb-afisha">Исходники и правила отбора</a></footer>
+<footer>Собрано автоматически. Время и цены — по данным площадок; перед выходом сверяйтесь со ссылкой.<br><a href="sources.html">Источники</a> · <a href="https://github.com/artempodvol/spb-afisha">Исходники и правила отбора</a></footer>
 <script>
 const EVENTS = ${data};
 const GENERATED = ${JSON.stringify(generated)};
