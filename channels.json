@@ -9,5 +9,13 @@
   { "name": "spb_museum", "category": "museum", "enabled": true, "note": "Музей истории Петербурга" },
   { "name": "theatre_museum", "category": "museum", "enabled": true, "note": "Музей театра и музыки" },
   { "name": "erarta_museum", "category": "museum", "enabled": true, "note": "Эрарта" },
-  { "name": "rusmuseum", "category": "museum", "enabled": true, "note": "Русский музей" }
+  { "name": "rusmuseum", "category": "museum", "enabled": true, "note": "Русский музей" },
+  { "name": "bookclublermontov", "category": "lecture", "enabled": true, "note": "Читай-клуб Лермонтовки" },
+  { "name": "nationallibraryofrussia", "category": "lecture", "enabled": true, "note": "Российская национальная библиотека" },
+  { "name": "lovegogol", "category": "lecture", "enabled": true, "note": "Библиотека Гоголя" },
+  { "name": "polithistorymuseum", "category": "museum", "enabled": true, "note": "Музей политической истории России" },
+  { "name": "hermitage_museum", "category": "museum", "enabled": true, "note": "Эрмитаж" },
+  { "name": "anticafe12komnat", "category": "games", "enabled": true, "note": "Антикафе «12 Комнат»" },
+  { "name": "draft_place", "category": "games", "enabled": true, "note": "Draft Place" },
+  { "name": "plottwist_spb", "category": "games", "enabled": true, "note": "Сюжетный твист" }
 ]
