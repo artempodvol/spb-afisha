@@ -32,6 +32,8 @@ const fresh = rows.map(row => ({
     booking: row.booking,
     source: row.source,
     image: row.image,
+    summary: row.summary,
+    tags: JSON.parse(row.tags || '[]').filter(tag => tag !== 'сейчас' && !/^идёт до/.test(tag)),
     openNow: JSON.parse(row.tags || '[]').includes('сейчас'),
 }));
 
@@ -85,12 +87,12 @@ function page(items) {
   * { box-sizing: border-box; }
   body { margin:0; background:var(--bg); color:var(--ink); overflow-x:hidden;
          font:16px/1.45 -apple-system, "Segoe UI", Roboto, sans-serif; }
-  header { padding:28px 20px 12px; width:100%; max-width:980px; margin:0 auto; }
+  header { padding:28px 20px 12px; width:100%; max-width:1240px; margin:0 auto; }
   h1 { margin:0 0 4px; font-size:34px; letter-spacing:-0.02em; }
   .sub { color:var(--muted); font-size:15px; }
   .settings-toggle { margin-top:10px; }
   #settings { background:#111a21; border-bottom:1px solid #22303a; }
-  .settings-inner { width:100%; max-width:980px; margin:0 auto; padding:16px 20px 20px; }
+  .settings-inner { width:100%; max-width:1240px; margin:0 auto; padding:16px 20px 20px; }
   .settings-hint { color:var(--muted); font-size:13px; margin:0 0 14px; }
   .sliders { display:grid; grid-template-columns:repeat(auto-fill, minmax(300px, 1fr)); gap:10px 26px; }
   .slider-row { display:flex; align-items:center; gap:8px; font-size:14px; min-width:0; }
@@ -103,7 +105,7 @@ function page(items) {
   .settings-actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:16px; }
   .filters { position:sticky; top:0; z-index:5; background:rgba(14,20,24,.94);
              backdrop-filter:blur(8px); border-bottom:1px solid #22303a; }
-  .filters > div { width:100%; min-width:0; max-width:980px; margin:0 auto; padding:10px 20px; display:flex;
+  .filters > div { width:100%; min-width:0; max-width:1240px; margin:0 auto; padding:10px 20px; display:flex;
                    gap:8px; overflow-x:auto; scrollbar-width:none; }
   @media (min-width:720px) { .filters > div { flex-wrap:wrap; overflow-x:visible; } }
   .chip { border:1px solid #2b3a45; background:transparent; color:var(--ink);
@@ -111,19 +113,34 @@ function page(items) {
   .chip[aria-pressed="true"] { background:var(--accent); border-color:var(--accent); }
   input[type=search] { width:100%; margin-top:8px; padding:10px 14px; border-radius:10px;
           border:1px solid #2b3a45; background:#111a21; color:var(--ink); font-size:15px; }
-  main { width:100%; min-width:0; max-width:980px; margin:0 auto; padding:16px 20px 60px; }
+  main { width:100%; min-width:0; max-width:1240px; margin:0 auto; padding:16px 20px 60px; }
   .day { margin:26px 0 8px; font-size:14px; text-transform:uppercase; letter-spacing:.08em;
          color:var(--muted); }
-  article { background:var(--card); border-radius:14px; padding:16px 18px; margin-bottom:10px; overflow:hidden; }
-  .row { display:flex; justify-content:space-between; gap:12px; align-items:baseline; flex-wrap:wrap; }
-  h2 { margin:0; font-size:19px; line-height:1.3; min-width:0; overflow-wrap:anywhere; }
-  .time { color:var(--ink); font-variant-numeric:tabular-nums; font-size:16px; white-space:nowrap; margin-left:auto; }
-  .meta { color:var(--muted); font-size:14px; margin-top:6px; }
-  .thumb { float:right; width:88px; height:88px; object-fit:cover; border-radius:10px; margin:0 0 8px 12px; background:#22303a; }
-  @media (max-width:520px) { .thumb { width:64px; height:64px; margin-left:8px; } .filters > div { flex-wrap:nowrap; } }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(300px, 1fr)); gap:14px; }
+  @media (max-width: 680px) { .grid { grid-template-columns:1fr; } }
+  .card { background:var(--card); border-radius:14px; overflow:hidden; display:flex; flex-direction:column; }
+  .cover { position:relative; aspect-ratio:16/7; background:#1b2733; display:block; overflow:hidden; }
+  .cover img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block; }
+  .cover.no-image { aspect-ratio:16/7; }
+  .cover.no-image .fallback { font-size:22px; opacity:.55; }
+  .cover .fallback { position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
+                     font:600 34px/1 -apple-system, "Segoe UI", sans-serif; color:#2e8f7d; background:#16202a; }
+  .card .body { padding:14px 16px 16px; display:flex; flex-direction:column; gap:8px; flex:1; }
+  .card h2 { margin:0; font-size:17px; line-height:1.35; overflow-wrap:anywhere; }
+  .when { color:var(--ink); font-size:13px; font-variant-numeric:tabular-nums; }
+  .desc { margin:0; color:var(--muted); font-size:14px; line-height:1.4; display:-webkit-box;
+          -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+  .place { color:var(--muted); font-size:13px; overflow-wrap:anywhere; }
+  .card .foot { margin-top:auto; display:flex; align-items:center; justify-content:space-between; gap:10px; padding-top:6px; }
+  .price { font-weight:600; font-size:15px; }
+  .cta { background:var(--accent); color:#08110f; border-radius:9px; padding:8px 14px;
+         font-size:14px; font-weight:600; white-space:nowrap; }
+  .cta:hover { text-decoration:none; filter:brightness(1.08); }
   .badge { display:inline-block; font-size:12px; padding:3px 9px; border-radius:999px;
            border:1px solid #2b3a45; color:var(--muted); margin-right:6px; }
-  .links { margin-top:10px; display:flex; gap:14px; flex-wrap:wrap; }
+  .cat-bar { display:contents; }
+  .tags { display:flex; flex-wrap:wrap; gap:6px; }
+  .tags .badge { margin-right:0; }
   a { color:#7fd6c2; text-decoration:none; font-size:14px; }
   a:hover { text-decoration:underline; }
   .empty { color:var(--muted); padding:40px 0; }
@@ -156,9 +173,11 @@ function page(items) {
 <div class="filters">
   <div>
     <button class="chip" data-range="today">Сегодня</button>
+    <button class="chip" data-range="weekend">Выходные</button>
     <button class="chip" data-range="week" aria-pressed="true">7 дней</button>
     <button class="chip" data-range="all">Всё</button>
-    <button class="chip" data-cat="all" aria-pressed="true">Все категории</button>
+    <button class="chip" id="freeOnly" aria-pressed="false">Бесплатно</button>
+    <div id="catBar" class="cat-bar"></div>
   </div>
   <div style="display:block">
     <input type="search" id="q" placeholder="Поиск по названию, месту, адресу">
@@ -173,10 +192,12 @@ const PROFILE = ${JSON.stringify(profile)};
 const CAT_LABELS = ${JSON.stringify(CATEGORY_LABELS)};
 const list = document.getElementById('list');
 const q = document.getElementById('q');
-const state = { range: 'week', cat: 'all', text: '', byTaste: false };
+const state = { range: 'week', cat: 'all', text: '', byTaste: false, freeOnly: false };
 
 const msk = iso => new Date(iso);
 const dayKey = d => new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Moscow' }).format(d);
+const weekdayShort = d => new Intl.DateTimeFormat('en-US', { timeZone: 'Europe/Moscow', weekday: 'short' }).format(d);
+const isWeekend = d => ['Sat', 'Sun'].includes(weekdayShort(d));
 const dayLabel = d => new Intl.DateTimeFormat('ru-RU', { timeZone: 'Europe/Moscow',
   weekday: 'long', day: 'numeric', month: 'long' }).format(d);
 const timeLabel = d => new Intl.DateTimeFormat('ru-RU', { timeZone: 'Europe/Moscow',
@@ -198,6 +219,8 @@ function visible() {
     const start = msk(e.start);
     if (state.range === 'today' && dayKey(start) !== today) return false;
     if (state.range === 'week' && start > week) return false;
+    if (state.range === 'weekend' && !isWeekend(start)) return false;
+    if (state.freeOnly && !e.free) return false;
     if (state.cat !== 'all' && e.category !== state.cat) return false;
     // «Выключено» ползунком — категория исчезает со страницы
     if (weightOf(e.category) <= 1) return false;
@@ -207,6 +230,56 @@ function visible() {
     }
     return true;
   });
+}
+
+function safeUrl(value) {
+  const text = String(value || '');
+  return /^https?:\/\//i.test(text) ? text : '';
+}
+
+function coverFor(event) {
+  const image = safeUrl(event.image);
+  const target = safeUrl(event.url) || safeUrl(event.booking);
+  const letter = esc((event.categoryLabel || '•').slice(0, 1));
+  const inner = '<span class="fallback">' + letter + '</span>' +
+    (image ? '<img src="' + esc(image) + '" alt="" loading="lazy" decoding="async" ' +
+      'referrerpolicy="no-referrer" onerror="this.parentElement.classList.add(&#39;no-image&#39;);this.remove()">' : '');
+  const className = image ? 'cover' : 'cover no-image';
+  return target
+    ? '<a class="' + className + '" href="' + esc(target) + '" target="_blank" rel="noopener noreferrer">' + inner + '</a>'
+    : '<div class="' + className + '">' + inner + '</div>';
+}
+
+function cardFor(event) {
+  const when = event.openNow ? 'сейчас'
+    : event.finish ? 'до ' + new Intl.DateTimeFormat('ru-RU', { day: 'numeric', month: 'long' }).format(msk(event.finish))
+    : timeLabel(msk(event.start));
+  const place = [event.venue, event.address].filter(Boolean).join(', ');
+  const link = safeUrl(event.url);
+  const booking = safeUrl(event.booking);
+  const seenTags = new Set([String(event.categoryLabel).toLowerCase(), String(event.source || '').toLowerCase()]);
+  const extraTags = (event.tags || []).filter(tag => {
+    const key = String(tag).toLowerCase();
+    if (!key || seenTags.has(key)) return false;
+    seenTags.add(key);
+    return true;
+  }).slice(0, 2);
+  const tags = '<span class="badge">' + esc(event.categoryLabel) + '</span>' +
+    (event.source ? '<span class="badge">' + esc(event.source) + '</span>' : '') +
+    extraTags.map(tag => '<span class="badge">' + esc(tag) + '</span>').join('');
+
+  return '<article class="card">' + coverFor(event) +
+    '<div class="body">' +
+      '<div class="when">' + esc(when) + '</div>' +
+      '<h2>' + esc(event.title) + '</h2>' +
+      (event.summary ? '<p class="desc">' + esc(event.summary) + '</p>' : '') +
+      (place ? '<div class="place">· ' + esc(place) + '</div>' : '') +
+      '<div class="tags">' + tags + '</div>' +
+      '<div class="foot"><span class="price">' + esc(priceText(event)) + '</span>' +
+        (link ? '<a class="cta" href="' + esc(link) + '" target="_blank" rel="noopener noreferrer">Подробнее</a>'
+              : booking ? '<a class="cta" href="' + esc(booking) + '" target="_blank" rel="noopener noreferrer">Билеты</a>' : '') +
+      '</div>' +
+    '</div></article>';
 }
 
 function render() {
@@ -223,27 +296,10 @@ function render() {
     list.innerHTML = '<div class="empty">Ничего не нашлось. Сбросьте фильтры.</div>';
     return;
   }
-  list.innerHTML = [...groups].map(([key, list_]) => {
-    const head = '<div class="day">' + dayLabel(msk(list_[0].start)) + '</div>';
-    const ordered = state.byTaste ? [...list_].sort((a, b) => tasteScore(b) - tasteScore(a)) : list_;
-    return head + ordered.map(e => {
-      const when = e.openNow ? 'сейчас'
-        : e.finish ? 'до ' + new Intl.DateTimeFormat('ru-RU', { day: 'numeric', month: 'long' }).format(msk(e.finish))
-        : timeLabel(msk(e.start));
-      const place = [e.venue, e.address].filter(Boolean).join(', ');
-      const thumb = e.image
-        ? '<img class="thumb" src="' + esc(e.image) + '" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display=&#39;none&#39;">'
-        : '';
-      return '<article>' + thumb +
-        '<div class="row"><h2>' + esc(e.title) + '</h2><div class="time">' + esc(when) + '</div></div>' +
-        '<div class="meta"><span class="badge">' + esc(e.categoryLabel) + '</span>' +
-        (place ? esc(place) + ' · ' : '') + esc(priceText(e)) + '</div>' +
-        '<div class="links">' +
-        (e.url ? '<a href="' + esc(e.url) + '" target="_blank" rel="noopener">Подробнее</a>' : '') +
-        (e.booking ? '<a href="' + esc(e.booking) + '" target="_blank" rel="noopener">Билеты</a>' : '') +
-        '<span class="badge">' + esc(e.source) + '</span>' +
-        '</div></article>';
-    }).join('');
+  list.innerHTML = [...groups].map(([key, dayEvents]) => {
+    const ordered = state.byTaste ? [...dayEvents].sort((a, b) => tasteScore(b) - tasteScore(a)) : dayEvents;
+    return '<div class="day">' + dayLabel(msk(dayEvents[0].start)) + '</div>' +
+      '<div class="grid">' + ordered.map(cardFor).join('') + '</div>';
   }).join('');
 }
 
@@ -257,7 +313,7 @@ document.querySelectorAll('[data-range]').forEach(button => button.onclick = () 
   state.range = button.dataset.range; render();
 });
 const cats = ['all', ...new Set(EVENTS.map(e => e.category))];
-const catBar = document.querySelector('[data-cat]').parentElement;
+const catBar = document.getElementById('catBar');
 catBar.innerHTML = '';
 for (const cat of cats) {
   const button = document.createElement('button');
@@ -273,6 +329,11 @@ for (const cat of cats) {
   catBar.append(button);
 }
 q.oninput = () => { state.text = q.value.trim().toLowerCase(); render(); };
+document.getElementById('freeOnly').onclick = (event) => {
+  state.freeOnly = !state.freeOnly;
+  event.target.setAttribute('aria-pressed', String(state.freeOnly));
+  render();
+};
 
 // --- настройки вкусов: ползунки, импорт/экспорт профиля ---
 const DEFAULT_PROFILE = PROFILE;
