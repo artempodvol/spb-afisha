@@ -2,5 +2,7 @@
   { "name": "votkuda", "category": "museum", "enabled": true, "note": "Афиша культурных событий" },
   { "name": "spb_muzcomedy", "category": "musical", "enabled": true, "note": "Театр музыкальной комедии" },
   { "name": "buro_cultura", "category": "cinema", "enabled": true, "note": "Бюро Культуры" },
-  { "name": "casalatina_admin", "category": "dance", "enabled": true, "note": "Casa Latina" }
+  { "name": "casalatina_admin", "category": "dance", "enabled": true, "note": "Casa Latina" },
+  { "name": "spb_kuda", "category": "theatre", "enabled": true, "note": "Городская афиша, проверено 3 декабря" },
+  { "name": "kudavspb", "category": "museum", "enabled": true, "note": "Куда сходить в Петербурге, проверено 3 декабря" }
 ]

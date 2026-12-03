@@ -1,0 +1,362 @@
+{
+  "comment": "Официальные источники: только проверенные вручную/скриптом tools/verify-sources.mjs. enabled=true ставится после проверки.",
+  "sources": [
+    {
+      "id": "mayakovka",
+      "name": "Библиотека им. Маяковского",
+      "url": "https://pl.spb.ru/afisha/",
+      "category": "lecture",
+      "enabled": false,
+      "note": "дат в тексте: 1"
+    },
+    {
+      "id": "lermontovka",
+      "name": "Библиотека им. Лермонтова",
+      "url": "https://lermontovka-spb.ru/events/",
+      "category": "lecture",
+      "enabled": true,
+      "verifiedAt": "2026-12-03",
+      "note": "дат в тексте: 10"
+    },
+    {
+      "id": "erarta",
+      "name": "Музей Эрарта",
+      "url": "https://www.erarta.com/ru/calendar/",
+      "category": "museum",
+      "enabled": true,
+      "verifiedAt": "2026-12-03",
+      "note": "дат в тексте: 54"
+    },
+    {
+      "id": "faberge",
+      "name": "Музей Фаберже",
+      "url": "https://fabergemuseum.ru/events",
+      "category": "museum",
+      "enabled": false,
+      "note": "HTTP 404"
+    },
+    {
+      "id": "rusmuseum",
+      "name": "Русский музей",
+      "url": "https://rusmuseum.ru/events/",
+      "category": "museum",
+      "enabled": false,
+      "note": "HTTP 404"
+    },
+    {
+      "id": "hermitage",
+      "name": "Эрмитаж",
+      "url": "https://www.hermitagemuseum.org/wps/portal/hermitage/what-s-on/",
+      "category": "museum",
+      "enabled": false,
+      "note": "fetch failed"
+    },
+    {
+      "id": "akhmatova",
+      "name": "Музей Анны Ахматовой",
+      "url": "https://akhmatova.spb.ru/afisha",
+      "category": "museum",
+      "enabled": true,
+      "verifiedAt": "2026-12-03",
+      "note": "дат в тексте: 44"
+    },
+    {
+      "id": "dostoevsky",
+      "name": "Музей Достоевского",
+      "url": "https://dostoevskymuseum.ru/events",
+      "category": "museum",
+      "enabled": false,
+      "note": "fetch failed"
+    },
+    {
+      "id": "sevcableport",
+      "name": "Севкабель Порт",
+      "url": "https://sevcableport.ru/afisha/",
+      "category": "concert",
+      "enabled": true,
+      "verifiedAt": "2026-12-03",
+      "note": "дат в тексте: 13"
+    },
+    {
+      "id": "newholland",
+      "name": "Новая Голландия",
+      "url": "https://www.newhollandsp.ru/events/",
+      "category": "concert",
+      "enabled": false,
+      "note": "дат в тексте: 0"
+    },
+    {
+      "id": "ziferblat",
+      "name": "Циферблат",
+      "url": "https://spb.ziferblat.net/",
+      "category": "games",
+      "enabled": false,
+      "note": "fetch failed"
+    },
+    {
+      "id": "anticafe-kubik",
+      "name": "Антикафе Кубик",
+      "url": "https://kubik.spb.ru/",
+      "category": "games",
+      "enabled": false,
+      "note": "fetch failed"
+    },
+    {
+      "id": "artmuza",
+      "name": "АРТМУЗА",
+      "url": "https://artmuza.spb.ru/events/",
+      "category": "museum",
+      "enabled": true,
+      "verifiedAt": "2026-12-03",
+      "note": "дат в тексте: 4"
+    },
+    {
+      "id": "muzcomedy",
+      "name": "Театр музыкальной комедии",
+      "url": "https://muzcomedy.ru/playbill/",
+      "category": "musical",
+      "enabled": true,
+      "verifiedAt": "2026-12-03",
+      "note": "дат в тексте: 204"
+    },
+    {
+      "id": "lenfilm",
+      "name": "Ленфильм",
+      "url": "https://lenfilm.ru/events",
+      "category": "cinema",
+      "enabled": false,
+      "note": "HTTP 404"
+    },
+    {
+      "id": "planetarium",
+      "name": "Планетарий №1",
+      "url": "https://planetary.spb.ru/",
+      "category": "lecture",
+      "enabled": false,
+      "note": "fetch failed"
+    },
+    {
+      "id": "spbopera",
+      "name": "Театр оперы и балета",
+      "url": "https://spbopera.ru/afisha",
+      "category": "theatre",
+      "enabled": true,
+      "verifiedAt": "2026-12-03",
+      "note": "дат в тексте: 4"
+    },
+    {
+      "id": "bdt",
+      "name": "БДТ им. Товстоногова",
+      "url": "https://bdt.spb.ru/afisha/",
+      "category": "theatre",
+      "enabled": false,
+      "note": "дат в тексте: 0"
+    },
+    {
+      "id": "manege",
+      "name": "Манеж",
+      "url": "https://manege.spb.ru/events/",
+      "category": "museum",
+      "enabled": false,
+      "note": "дат в тексте: 1"
+    },
+    {
+      "id": "ethnography",
+      "name": "Этнографический музей",
+      "url": "https://www.ethnography.ru/events",
+      "category": "museum",
+      "enabled": false,
+      "note": "HTTP 410"
+    },
+    {
+      "id": "polymus",
+      "name": "Политех",
+      "url": "https://polymus.ru/ru/events/",
+      "category": "lecture",
+      "enabled": true,
+      "verifiedAt": "2026-12-03",
+      "note": "дат в тексте: 25"
+    },
+    {
+      "id": "spbmuseum",
+      "name": "Музей истории Петербурга",
+      "url": "https://spbmuseum.ru/events/",
+      "category": "museum",
+      "enabled": false,
+      "note": "дат в тексте: 2"
+    },
+    {
+      "id": "teatr-lit",
+      "name": "Театр на Литейном",
+      "url": "https://teatr-lit.ru/afisha/",
+      "category": "theatre",
+      "enabled": false,
+      "note": "fetch failed"
+    },
+    {
+      "id": "priut",
+      "name": "Приют комедианта",
+      "url": "https://priut.ru/afisha/",
+      "category": "theatre",
+      "enabled": false,
+      "note": "HTTP 500 for https://priut.ru/afisha/"
+    },
+    {
+      "id": "baltic-house",
+      "name": "Балтийский дом",
+      "url": "https://baltic-house.ru/afisha/",
+      "category": "theatre",
+      "enabled": false,
+      "note": "дат в тексте: 0"
+    },
+    {
+      "id": "muzichall",
+      "name": "Мюзик-Холл",
+      "url": "https://muzichall.spb.ru/afisha/",
+      "category": "concert",
+      "enabled": false,
+      "note": "fetch failed"
+    },
+    {
+      "id": "philharmonia",
+      "name": "Филармония",
+      "url": "https://philharmonia.spb.ru/afisha/",
+      "category": "concert",
+      "enabled": true,
+      "verifiedAt": "2026-12-03",
+      "note": "дат в тексте: 21"
+    },
+    {
+      "id": "alexandrinsky",
+      "name": "Александринский театр",
+      "url": "https://alexandrinsky.ru/afisha/",
+      "category": "theatre",
+      "enabled": false,
+      "note": "HTTP 404"
+    },
+    {
+      "id": "planetarium1",
+      "name": "Планетарий 1",
+      "url": "https://planetarium1.ru/",
+      "category": "lecture",
+      "enabled": false,
+      "note": "fetch failed"
+    },
+    {
+      "id": "zazerkalye",
+      "name": "Театр «Зазеркалье»",
+      "url": "https://zazerkalye.ru/afisha/",
+      "category": "theatre",
+      "enabled": false,
+      "note": "fetch failed"
+    },
+    {
+      "id": "lensoveta",
+      "name": "Театр им. Ленсовета",
+      "url": "https://lensov-theatre.spb.ru/afisha/",
+      "category": "theatre",
+      "enabled": true,
+      "verifiedAt": "2026-12-03",
+      "note": "дат в тексте: 66"
+    },
+    {
+      "id": "komedianty",
+      "name": "Театр «Комедианты»",
+      "url": "https://komedianty.ru/afisha/",
+      "category": "theatre",
+      "enabled": false,
+      "note": "fetch failed"
+    },
+    {
+      "id": "p10",
+      "name": "Арт-центр «Пушкинская-10»",
+      "url": "https://p-10.ru/events/",
+      "category": "museum",
+      "enabled": false,
+      "note": "дат в тексте: 0"
+    },
+    {
+      "id": "lendok",
+      "name": "Лендок",
+      "url": "https://lendok.ru/events/",
+      "category": "cinema",
+      "enabled": false,
+      "note": "дат в тексте: 0"
+    },
+    {
+      "id": "avrora",
+      "name": "Кинотеатр «Аврора»",
+      "url": "https://avrora.spb.ru/",
+      "category": "cinema",
+      "enabled": false,
+      "note": "дат в тексте: 0"
+    },
+    {
+      "id": "estrada",
+      "name": "Театр Эстрады",
+      "url": "https://estrada.spb.ru/afisha/",
+      "category": "concert",
+      "enabled": false,
+      "note": "дат в тексте: 0"
+    },
+    {
+      "id": "puppet",
+      "name": "Кукольный театр сказки",
+      "url": "https://puppetm.ru/afisha/",
+      "category": "theatre",
+      "enabled": false,
+      "note": "fetch failed"
+    },
+    {
+      "id": "mariinsky",
+      "name": "Мариинский театр",
+      "url": "https://www.mariinsky.ru/playbill/",
+      "category": "theatre",
+      "enabled": false,
+      "note": "дат в тексте: 0"
+    },
+    {
+      "id": "mikhailovsky",
+      "name": "Михайловский театр",
+      "url": "https://mikhailovsky.ru/afisha/",
+      "category": "theatre",
+      "enabled": false,
+      "note": "дат в тексте: 0"
+    },
+    {
+      "id": "buff",
+      "name": "Театр «Буфф»",
+      "url": "https://buffspb.ru/afisha/",
+      "category": "theatre",
+      "enabled": true,
+      "verifiedAt": "2026-12-03",
+      "note": "дат в тексте: 3"
+    },
+    {
+      "id": "alexandrinsky2",
+      "name": "Александринский театр",
+      "url": "https://alexandrinsky.ru/playbill/",
+      "category": "theatre",
+      "enabled": false,
+      "note": "HTTP 404"
+    },
+    {
+      "id": "mayakovka2",
+      "name": "Библиотека Маяковского",
+      "url": "https://pl.spb.ru/",
+      "category": "lecture",
+      "enabled": true,
+      "verifiedAt": "2026-12-03",
+      "note": "дат в тексте: 11"
+    },
+    {
+      "id": "casalatina",
+      "name": "Casa Latina",
+      "url": "https://casalatindance.com/parties/",
+      "category": "dance",
+      "enabled": true,
+      "verifiedAt": "2026-12-03",
+      "note": "дат в тексте: 7"
+    }
+  ]
+}
