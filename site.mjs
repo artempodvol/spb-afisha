@@ -146,16 +146,81 @@ function page(items) {
   a:hover { text-decoration:underline; }
   .empty { color:var(--muted); padding:40px 0; }
   footer { color:#5d6f6a; font-size:13px; text-align:center; padding:28px 20px 40px; }
+  :root { --bg:#faf8f3; --ink:#20352d; --accent:#17654d; }
+  header { max-width:1420px; padding:44px 28px 26px; }
+  h1 { font-family:Georgia,serif; font-size:clamp(38px,5vw,66px); font-weight:500; line-height:1; }
+  .layout { max-width:1420px; margin:auto; padding:0 28px; display:grid;
+            grid-template-columns:270px minmax(0,1fr); gap:28px; align-items:start; }
+  .sidebar { position:sticky; top:16px; max-height:calc(100vh - 32px); overflow:auto;
+             background:white; border:1px solid #e4e6dc; border-radius:20px; padding:16px; }
+  .sidebar h2 { font-size:18px; margin:0 0 8px; }
+  .filters { position:static; background:none; border:0; }
+  .filters > div { padding:6px 0; flex-wrap:wrap; overflow:visible; }
+  .cat-bar { display:flex; flex-wrap:wrap; gap:6px; }
+  #settings { background:none; border:0; border-top:1px solid #e4e6dc; margin-top:12px; }
+  .settings-inner { padding:12px 0 0; }
+  .sliders { grid-template-columns:1fr; gap:8px; }
+  .slider-row span { flex-basis:102px; }
+  .settings-row { display:grid; gap:12px; }
+  .settings-row label { display:grid; grid-template-columns:1fr auto; gap:4px 8px; }
+  .settings-row input[type=range] { width:100%; grid-row:2; grid-column:1 / -1; margin:0; }
+  .settings-row output { grid-row:1; grid-column:2; }
+  .settings-actions { display:grid; }
+  main { padding:0 0 40px; }
+  .day { font-size:15px; color:var(--ink); margin:24px 0 14px; font-weight:700; letter-spacing:.045em; }
+  .day:first-child { margin-top:4px; }
+  .grid { grid-template-columns:repeat(auto-fit,minmax(min(100%, 265px),1fr)); gap:18px; }
+  .card { border-radius:18px; box-shadow:0 5px 16px #2842320a; }
+  .cover { aspect-ratio:16/9; }
+  .card .body { padding:18px; gap:10px; }
+  .card h2 { font-family:Georgia,serif; font-size:22px; font-weight:600; }
+  .when { font-weight:700; color:#17654d; }
+  .desc { -webkit-line-clamp:3; }
+  .card details { font-size:14px; }
+  .card summary { cursor:pointer; color:var(--accent); }
+  .card [data-hide] { align-self:flex-start; font-size:12px; padding:4px 10px; color:var(--muted); }
+  .card .foot { flex-wrap:wrap; }
+  .pair-button { display:inline-block; background:var(--accent); color:#fff; border:0; margin-top:10px; }
+  dialog { width:min(440px,calc(100% - 32px)); border:1px solid #d5e0d7; border-radius:20px;
+           color:var(--ink); background:var(--card); padding:22px; box-shadow:0 12px 50px #17372b40; }
+  dialog::backdrop { background:#17372b70; }
+  dialog h2 { font-family:Georgia,serif; font-size:26px; margin:0 0 12px; }
+  .pair-fields { display:grid; gap:12px; }
+  .pair-fields label { display:grid; gap:4px; font-size:14px; font-weight:600; }
+  .pair-fields input,.pair-fields select { width:100%; min-height:40px; padding:6px 10px;
+         border:1px solid #b9ccc2; border-radius:8px; background:#fff; color:inherit; font:inherit; }
+  .pair-actions { display:flex; gap:8px; margin-top:16px; }
+  @media (max-width:760px) {
+    header { padding:26px 16px 16px; }
+    .layout { display:block; padding:0 16px; }
+    .sidebar { position:static; max-height:none; margin-bottom:20px; }
+  }
 </style>
 </head>
 <body>
 <header>
   <h1>Афиша Петербурга</h1>
   <div class="sub" id="sub"></div>
-  <button class="chip settings-toggle" id="settingsToggle" aria-expanded="false">⚙ Настроить вкусы</button>
+  <button class="chip pair-button" id="pairOpen">Подобрать на двоих сегодня</button>
+  <button class="chip settings-toggle" id="settingsToggle" aria-expanded="true" aria-controls="settings">Настройки вкусов</button>
   <button class="chip settings-toggle" id="hiddenToggle" aria-pressed="false">Скрытые события</button>
 </header>
-<section id="settings" hidden>
+<div class="layout"><aside class="sidebar" aria-label="Фильтры афиши">
+<h2>Фильтры</h2>
+<div class="filters">
+  <div style="display:block">
+    <input type="search" id="q" aria-label="Поиск событий" placeholder="Название, место, адрес">
+  </div>
+  <div>
+    <button class="chip" data-range="today">Сегодня</button>
+    <button class="chip" data-range="weekend">Выходные</button>
+    <button class="chip" data-range="week" aria-pressed="true">7 дней</button>
+    <button class="chip" data-range="all">Всё</button>
+    <button class="chip" id="freeOnly" aria-pressed="false">Бесплатно</button>
+    <div id="catBar" class="cat-bar"></div>
+  </div>
+</div>
+<section id="settings">
   <div class="settings-inner">
     <p class="settings-hint">Ползунки меняют порядок и фильтрацию на этой странице.
       Чтобы выпуск в MAX учитывал вкусы — скачайте файл и положите его в папку проекта.</p>
@@ -172,20 +237,22 @@ function page(items) {
     </div>
   </div>
 </section>
-<div class="filters">
-  <div>
-    <button class="chip" data-range="today">Сегодня</button>
-    <button class="chip" data-range="weekend">Выходные</button>
-    <button class="chip" data-range="week" aria-pressed="true">7 дней</button>
-    <button class="chip" data-range="all">Всё</button>
-    <button class="chip" id="freeOnly" aria-pressed="false">Бесплатно</button>
-    <div id="catBar" class="cat-bar"></div>
-  </div>
-  <div style="display:block">
-    <input type="search" id="q" placeholder="Поиск по названию, месту, адресу">
-  </div>
-</div>
-<main id="list"></main>
+</aside><main id="list"></main></div>
+<dialog id="pairDialog" aria-labelledby="pairTitle">
+  <form id="pairForm">
+    <h2 id="pairTitle">Планы на двоих сегодня</h2>
+    <div class="pair-fields">
+      <label>Чего хочется Артёму<select id="pairArtem"></select></label>
+      <label>Чего хочется Лизе<select id="pairLiza"></select></label>
+      <label>Бюджет на двоих, ₽<input id="pairBudget" type="number" min="0" max="5000" step="100" required></label>
+      <label>Начало не раньше, МСК<input id="pairTime" type="time" value="18:00" required></label>
+    </div>
+    <div class="pair-actions">
+      <button class="chip pair-button" type="submit">Показать варианты</button>
+      <button class="chip" id="pairCancel" type="button">Отмена</button>
+    </div>
+  </form>
+</dialog>
 <footer>Собрано автоматически. Время и цены — по данным площадок; перед выходом сверяйтесь со ссылкой.<br><a href="https://github.com/artempodvol/spb-afisha">Исходники и правила отбора</a></footer>
 <script>
 const EVENTS = ${data};
@@ -223,6 +290,11 @@ function visible() {
     if (hidden) return false;
     const start = msk(e.start);
     if (state.range === 'today' && dayKey(start) !== today) return false;
+    if (state.pair && !e.openNow && !e.finish && (
+      Date.parse(e.start) < now || timeLabel(start) < state.pair.time
+    )) return false;
+    const minForTwo = e.free ? 0 : e.priceMin == null ? null : e.priceMin * 2;
+    if (state.pair && minForTwo != null && minForTwo > state.pair.budget) return false;
     if (state.range === 'week' && start > week) return false;
     if (state.range === 'weekend' && !isWeekend(start)) return false;
     if (state.freeOnly && !e.free) return false;
@@ -324,6 +396,7 @@ function esc(value) {
 }
 
 document.querySelectorAll('[data-range]').forEach(button => button.onclick = () => {
+  state.pair = null;
   document.querySelectorAll('[data-range]').forEach(other => other.setAttribute('aria-pressed', 'false'));
   button.setAttribute('aria-pressed', 'true');
   state.range = button.dataset.range; render();
@@ -334,6 +407,7 @@ catBar.innerHTML = '';
 for (const cat of cats) {
   const button = document.createElement('button');
   button.className = 'chip';
+  button.dataset.cat = cat;
   button.textContent = cat === 'all' ? 'Все категории' : (CAT_LABELS[cat] || cat);
   button.setAttribute('aria-pressed', String(cat === state.cat));
   button.onclick = () => {
@@ -397,6 +471,10 @@ function tasteScore(event) {
   if (event.free) score += 1;
   else if (forTwo != null) score += forTwo <= budget.preferred ? 0.9 : forTwo <= budget.max ? 0.2 : -2;
   if (event.finish) score -= 0.5;
+  if (state.pair) {
+    score += (state.pair.artem === event.category ? 2 : 0) + (state.pair.liza === event.category ? 2 : 0);
+    if (forTwo == null) score -= 0.8;
+  }
   return score;
 }
 
@@ -429,6 +507,45 @@ function buildSliders() {
 const budgetRange = document.getElementById('budgetRange');
 const explorationRange = document.getElementById('explorationRange');
 const diversityRange = document.getElementById('diversityRange');
+const pairDialog = document.getElementById('pairDialog');
+for (const id of ['pairArtem', 'pairLiza']) {
+  const select = document.getElementById(id);
+  select.add(new Option('Открыт к разному', ''));
+  for (const [key, label] of Object.entries(CAT_LABELS)) select.add(new Option(label, key));
+}
+document.getElementById('pairOpen').onclick = () => {
+  document.getElementById('pairBudget').value = profile.budget?.preferred ?? 2000;
+  pairDialog.showModal();
+};
+document.getElementById('pairCancel').onclick = () => pairDialog.close();
+document.getElementById('pairForm').onsubmit = event => {
+  event.preventDefault();
+  const artem = document.getElementById('pairArtem').value;
+  const liza = document.getElementById('pairLiza').value;
+  const budget = document.getElementById('pairBudget').valueAsNumber;
+  profile.categories = Object.fromEntries(Object.keys(CAT_LABELS).map(key =>
+    [key, key === artem && key === liza ? 10 : key === artem || key === liza ? 9 : 5]));
+  profile.budget = { ...profile.budget, preferred: budget, max: budget };
+  budgetRange.value = String(budget);
+  document.getElementById('budgetOut').textContent = budget + ' ₽';
+  document.querySelector('[data-range="today"]').click();
+  state.cat = 'all';
+  state.text = '';
+  q.value = '';
+  state.freeOnly = budget === 0;
+  document.getElementById('freeOnly').setAttribute('aria-pressed', String(state.freeOnly));
+  document.querySelectorAll('#catBar [data-cat]').forEach(button =>
+    button.setAttribute('aria-pressed', String(button.dataset.cat === 'all')));
+  showHidden = false;
+  document.getElementById('hiddenToggle').setAttribute('aria-pressed', 'false');
+  state.byTaste = true;
+  state.pair = { artem, liza, budget, time: document.getElementById('pairTime').value };
+  document.getElementById('tasteToggle').setAttribute('aria-pressed', 'true');
+  buildSliders();
+  writeProfile();
+  pairDialog.close();
+  render();
+};
 
 budgetRange.value = String((profile.budget || {}).preferred || 2000);
 explorationRange.value = String(profile.exploration == null ? 0.5 : profile.exploration);
