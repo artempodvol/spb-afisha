@@ -1181,7 +1181,8 @@ list.addEventListener('click', event => {
 
 function readPlans() {
   try {
-    const raw = localStorage.getItem(PLAN_KEY);
+    // переносим старые отметки «Избранное», если планов ещё нет
+    const raw = localStorage.getItem(PLAN_KEY) || localStorage.getItem('afisha-favorites');
     const list = raw ? JSON.parse(raw) : [];
     return new Set(Array.isArray(list) ? list : []);
   } catch (error) { return new Set(); }
