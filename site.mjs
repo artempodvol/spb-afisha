@@ -141,7 +141,7 @@ function page(items) {
   .cover { position:relative; aspect-ratio:16/7; background:#e4eee6; display:block; overflow:hidden; }
   .cover img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block; }
   .cover.no-image { aspect-ratio:16/7; }
-  .cover.no-image .fallback { font-size:22px; opacity:.55; }
+  .cover.no-image .fallback { font-size:22px; }
   .cover .fallback { position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
                      font:600 34px/1 -apple-system, "Segoe UI", sans-serif; color:#176b59; background:#e4eee6; }
   .card .body { padding:14px 16px 16px; display:flex; flex-direction:column; gap:8px; flex:1; }
@@ -181,6 +181,7 @@ function page(items) {
   .slider-row span { flex-basis:102px; }
   .settings-row { display:grid; gap:12px; }
   .settings-row label { display:grid; grid-template-columns:1fr auto; gap:4px 8px; }
+  .settings-row label .slider-hint { grid-column:1 / -1; }
   .settings-row input[type=range] { width:100%; grid-row:2; grid-column:1 / -1; margin:0; }
   .settings-row output { grid-row:1; grid-column:2; }
   .settings-actions { display:grid; }
@@ -238,9 +239,9 @@ function page(items) {
 
   /* Заглушка обложки: буква + категория */
   .cover .fallback { flex-direction:column; gap:6px; }
-  .cover .fallback .letter { font:700 42px/1 "Inter",sans-serif; color:#B9C2BC; }
+  .cover .fallback .letter { font:700 42px/1 "Inter",sans-serif; color:rgba(255,255,255,.92); }
   .cover .fallback .cat-label { font:500 11px/1 "Inter",sans-serif; text-transform:uppercase;
-                                letter-spacing:.1em; color:#A8B2AC; }
+                                letter-spacing:.1em; color:rgba(255,255,255,.72); }
   .brand h1, header h1 { font:700 30px/1.15 "Inter","Manrope",sans-serif; letter-spacing:-.02em;
            margin:0; color:var(--ink); }
   .sub, header .sub { font:13px/1.4 "Inter",sans-serif; color:var(--soft); }
@@ -325,15 +326,21 @@ function page(items) {
   .cta:hover { opacity:.9; }
   .cta:active { transform:scale(.98); }
   .card-actions { display:flex; gap:6px; align-items:center; }
-  .icon-btn { border:1px solid var(--line); background:#fff; border-radius:9px; width:36px; height:36px;
-              display:inline-flex; align-items:center; justify-content:center; cursor:pointer; font-size:15px;
-              color:var(--muted); transition:background .2s,color .2s; }
-  .icon-btn:hover { background:var(--chip); }
+  .icon-btn { border:0; background:transparent; border-radius:9px; width:34px; height:34px;
+              display:inline-flex; align-items:center; justify-content:center; cursor:pointer; font-size:16px;
+              color:var(--faint); transition:background .2s,color .2s; }
+  .icon-btn:hover { background:var(--chip); color:var(--ink); }
   .icon-btn[aria-pressed="true"] { color:#DC2626; border-color:#FCA5A5; background:#FEF2F2; }
-  .hidden-toggle { align-self:flex-start; border:0; background:none; color:var(--soft); font:12px "Inter",sans-serif;
-                   cursor:pointer; padding:0; text-decoration:underline; }
+  .hidden-toggle { align-self:flex-start; border:0; background:none; color:var(--faint); font:12px "Inter",sans-serif;
+                   cursor:pointer; padding:0; text-decoration:none; opacity:.8; transition:opacity .2s,color .2s; }
+  .hidden-toggle:hover { opacity:1; color:var(--muted); }
 
-  .empty { color:var(--muted); padding:60px 0; text-align:center; }
+  .empty { color:var(--muted); padding:52px 24px; text-align:center; background:var(--card);
+           border:1px solid var(--line); border-radius:14px; }
+  .empty h3 { font:600 18px/1.3 "Inter",sans-serif; color:var(--ink); margin:0 0 8px; }
+  .empty p { margin:0 0 16px; }
+  .empty-actions { display:flex; gap:10px; justify-content:center; flex-wrap:wrap; }
+  .slider-hint { display:block; font:12px/1.4 "Inter",sans-serif; color:var(--muted); margin-top:2px; }
   dialog { border:0; border-radius:16px; padding:24px; box-shadow:0 20px 60px rgba(0,0,0,.18); max-width:560px; width:92vw; }
   dialog h2 { font:600 22px/1.3 "Inter",sans-serif; margin:0 0 16px; }
   footer { color:var(--soft); font:13px/1.6 "Inter",sans-serif; text-align:center; padding:32px 20px 48px; border-top:1px solid var(--line); }
@@ -404,6 +411,7 @@ function page(items) {
       <label class="filter-title" for="sortBy">Сортировка</label>
       <select id="sortBy">
         <option value="date">По дате</option>
+        <option value="recommended">Рекомендуем</option>
         <option value="rating">По оценке</option>
         <option value="price">По цене</option>
       </select>
@@ -418,8 +426,10 @@ function page(items) {
     <div id="sliders" class="sliders"></div>
     <div class="settings-row">
       <label>Бюджет на двоих, ₽<input type="range" id="budgetRange" min="0" max="5000" step="100"><output id="budgetOut"></output></label>
-      <label>Новизна<input type="range" id="explorationRange" min="0" max="1" step="0.05"><output id="explorationOut"></output></label>
-      <label>Разнообразие<input type="range" id="diversityRange" min="0" max="1" step="0.05"><output id="diversityOut"></output></label>
+      <label>Новизна<input type="range" id="explorationRange" min="0" max="1" step="0.05"><output id="explorationOut"></output>
+        <span class="slider-hint" id="explorationHint"></span></label>
+      <label>Разнообразие<input type="range" id="diversityRange" min="0" max="1" step="0.05"><output id="diversityOut"></output>
+        <span class="slider-hint" id="diversityHint"></span></label>
     </div>
     <div class="settings-actions">
       <button class="chip" id="tasteToggle" aria-pressed="false">Сначала интересное</button>
@@ -466,11 +476,17 @@ const timeLabel = d => new Intl.DateTimeFormat('ru-RU', { timeZone: 'Europe/Mosc
   hour: '2-digit', minute: '2-digit' }).format(d);
 const money = v => new Intl.NumberFormat('ru-RU').format(v) + ' ₽';
 
+const PAIR_CATEGORIES = new Set(['cinema', 'musical', 'concert', 'theatre', 'dance']);
+
 function priceText(e) {
   if (e.free) return 'бесплатно';
   if (e.priceMin == null) return 'цена по ссылке';
-  const min = e.priceMin * 2, max = (e.priceMax ?? e.priceMin) * 2;
-  return (min === max ? money(min) : money(min) + '–' + money(max)) + ' на двоих';
+  const pair = PAIR_CATEGORIES.has(e.category);
+  const factor = pair ? 2 : 1;
+  const min = e.priceMin * factor;
+  const max = (e.priceMax ?? e.priceMin) * factor;
+  const money2 = v => new Intl.NumberFormat('ru-RU').format(v) + ' ₽';
+  return (min === max ? money2(min) : money2(min) + '–' + money2(max)) + (pair ? ' на двоих' : '');
 }
 
 function visible() {
@@ -510,13 +526,28 @@ function safeUrl(value) {
   } catch { return ''; }
 }
 
+const COVER_GRADIENTS = {
+  cinema: 'linear-gradient(135deg,#1E2A4A,#2B3E6B)',
+  theatre: 'linear-gradient(135deg,#4A1E28,#6B2B3A)',
+  concert: 'linear-gradient(135deg,#3A2450,#57307A)',
+  musical: 'linear-gradient(135deg,#3A2A5A,#5A3F86)',
+  games: 'linear-gradient(135deg,#1B4D3E,#2D5A3D)',
+  museum: 'linear-gradient(135deg,#6B4E1E,#8A6A2F)',
+  dance: 'linear-gradient(135deg,#4A2A1E,#7A4530)',
+  active: 'linear-gradient(135deg,#1E4A3A,#2E6B52)',
+  craft: 'linear-gradient(135deg,#4A3A1E,#6B5630)',
+  lecture: 'linear-gradient(135deg,#2A3A4A,#3E566B)',
+  food: 'linear-gradient(135deg,#5A2A1E,#7A4030)',
+};
+
 function coverFor(event) {
   const image = safeUrl(event.image);
   const target = safeUrl(event.url) || safeUrl(event.booking);
   const letter = esc((event.categoryLabel || '•').slice(0, 1));
   const category = esc(event.categoryLabel || '');
-  const inner = '<span class="fallback" aria-hidden="true"><span class="letter">' + letter +
-    '</span><span class="cat-label">' + category + '</span></span>' +
+  const gradient = COVER_GRADIENTS[event.category] || 'linear-gradient(135deg,#3A4440,#54605A)';
+  const inner = '<span class="fallback" aria-hidden="true" style="background:' + gradient + '">' +
+    '<span class="letter">' + letter + '</span><span class="cat-label">' + category + '</span></span>' +
     (image ? '<img src="' + esc(image) + '" alt="" loading="lazy" decoding="async" ' +
       'referrerpolicy="no-referrer" onerror="this.remove()">' : '');
   const className = image ? 'cover' : 'cover no-image';
@@ -577,6 +608,17 @@ function cardFor(event) {
 function sortEvents(items) {
   const byDate = (a, b) => Date.parse(a.start) - Date.parse(b.start);
   if (state.byTaste) return [...items].sort((a, b) => tasteScore(b) - tasteScore(a) || byDate(a, b));
+  if (state.sort === 'recommended') {
+    const ranked = [...items].sort((a, b) => (b.rating?.score || 0) - (a.rating?.score || 0) || byDate(a, b));
+    const seen = new Set();
+    const best = [];
+    const rest = [];
+    for (const item of ranked) {
+      if (!seen.has(item.category)) { seen.add(item.category); best.push(item); }
+      else rest.push(item);
+    }
+    return [...best, ...rest];
+  }
   if (state.sort === 'rating') {
     return [...items].sort((a, b) => (b.rating?.score || 0) - (a.rating?.score || 0) || byDate(a, b));
   }
@@ -605,11 +647,25 @@ function activeFilterChips() {
 function render() {
   const items = sortEvents(visible());
   activeFilterChips();
+  const scoreOption = document.querySelector('#sortBy option[value="rating"]');
+  if (scoreOption) {
+    const scores = items.map(event => event.rating?.score).filter(value => typeof value === 'number');
+    scoreOption.textContent = state.sort === 'rating' && scores.length
+      ? 'По оценке (' + Math.min(...scores) + '–' + Math.max(...scores) + ')'
+      : 'По оценке';
+  }
   document.getElementById('sub').textContent =
     items.length + (items.length % 10 === 1 && items.length % 100 !== 11 ? ' событие' : ' событий') +
     ' · обновлено ' + new Date(GENERATED).toLocaleString('ru-RU', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' });
   if (!items.length) {
-    list.innerHTML = '<div class="empty">Ничего не нашлось. Ослабьте фильтры или сбросьте их.</div>';
+    const names = [...state.cats].map(category => CAT_LABELS[category] || category);
+    const hint = names.length
+      ? 'Попробуйте снять «' + names.join('», «') + '» или расширить период.'
+      : 'Попробуйте расширить период или снять фильтры.';
+    list.innerHTML = '<div class="empty"><h3>По вашим фильтрам ничего не нашлось</h3>' +
+      '<p>' + esc(hint) + '</p>' +
+      '<div class="empty-actions"><button type="button" class="chip primary" id="emptyReset">Сбросить фильтры</button></div></div>';
+    document.getElementById('emptyReset').onclick = () => document.getElementById('resetFilters').click();
     return;
   }
   // По дате — с заголовками дней; другие сортировки — единой сеткой.
@@ -866,13 +922,13 @@ document.getElementById('pairForm').onsubmit = event => {
   budgetRange.value = String(budget);
   document.getElementById('budgetOut').textContent = budget + ' ₽';
   document.querySelector('[data-range="today"]').click();
-  state.cat = 'all';
+  state.cats.clear();
   state.text = '';
   q.value = '';
+  qTop.value = '';
   state.freeOnly = budget === 0;
   document.getElementById('freeOnly').setAttribute('aria-pressed', String(state.freeOnly));
-  document.querySelectorAll('#catBar [data-cat]').forEach(button =>
-    button.setAttribute('aria-pressed', String(button.dataset.cat === 'all')));
+  buildCategories();
   showHidden = false;
   document.getElementById('hiddenToggle').setAttribute('aria-pressed', 'false');
   state.byTaste = true;
@@ -898,14 +954,39 @@ budgetRange.oninput = () => {
   document.getElementById('budgetOut').textContent = budgetRange.value + ' ₽';
   writeProfile(); render();
 };
+
+// Подсказки: что именно изменится, если подвинуть ползунок
+function explorationHint(value) {
+  const level = Number(value);
+  if (level <= 0.25) return 'Только проверенные места, без сюрпризов';
+  if (level <= 0.55) return 'Баланс между проверенным и новым';
+  if (level <= 0.8) return 'Больше новых событий, меньше повторений';
+  return 'Только свежие события';
+}
+function diversityHint(value) {
+  const level = Number(value);
+  if (level <= 0.25) return 'Похожие события подряд';
+  if (level <= 0.6) return 'Умеренное разнообразие';
+  return 'Максимально разные категории';
+}
+function updateHints() {
+  const exploration = document.getElementById('explorationHint');
+  const diversity = document.getElementById('diversityHint');
+  if (exploration) exploration.textContent = explorationHint(explorationRange.value);
+  if (diversity) diversity.textContent = diversityHint(diversityRange.value);
+}
+updateHints();
+
 explorationRange.oninput = () => {
   profile.exploration = Number(explorationRange.value);
   document.getElementById('explorationOut').textContent = explorationRange.value;
+  updateHints();
   writeProfile(); render();
 };
 diversityRange.oninput = () => {
   profile.diversity = Number(diversityRange.value);
   document.getElementById('diversityOut').textContent = diversityRange.value;
+  updateHints();
   writeProfile(); render();
 };
 
