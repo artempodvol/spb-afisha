@@ -5,6 +5,7 @@ import { join } from 'node:path';
 import { db } from './lib/db.mjs';
 import { CATEGORY_LABELS } from './lib/candidate.mjs';
 import { dedupeEvents } from './lib/dedupe.mjs';
+import { isLowQuality, isBare, isOutOfCity } from './lib/quality.mjs';
 
 const now = new Date();
 const from = new Date(now.getTime() - 12 * 3600e3).toISOString();
@@ -28,13 +29,15 @@ const fresh = rows.map(row => ({
     booking: row.booking,
     source: row.source,
     image: row.image,
+    openNow: JSON.parse(row.tags || '[]').includes('сейчас'),
 }));
 
 // Если сбор в этот раз ничего не дал (чужая сеть, блокировка площадки),
 // страница не должна опустеть: подмешиваем прошлый снимок. Но когда свежих
 // событий достаточно, показываем только их — иначе страница копит снятые.
 const merged = fresh.length >= 20 ? fresh : mergeWithPrevious(fresh, from, to);
-const { events, merged: duplicates } = dedupeEvents(merged);
+const clean = merged.filter(event => !isLowQuality(event) && !isBare(event) && !isOutOfCity(event));
+const { events, merged: duplicates } = dedupeEvents(clean);
 if (duplicates) console.log(`Дублей склеено: ${duplicates}`);
 if (fresh.length < 20) console.log(`Свежих событий мало (${fresh.length}) — подмешиваю прошлый снимок.`);
 
@@ -68,33 +71,40 @@ function page(items) {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Афиша Петербурга: события на неделю по датам — концерты, театр, выставки, танцы, мастер-классы. Собрано автоматически из открытых источников.">
+<meta property="og:title" content="Афиша Петербурга">
+<meta property="og:description" content="События города по датам: театр, концерты, выставки, танцы, мастер-классы.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232e8f7d'/%3E%3Ctext x='50%25' y='58%25' font-size='36' text-anchor='middle' fill='%23f4e9d8' font-family='Segoe UI,Arial'%3EА%3C/text%3E%3C/svg%3E">
 <title>Афиша · Санкт-Петербург</title>
 <style>
   :root { --bg:#0e1418; --card:#16202a; --ink:#f2ead9; --muted:#8fa6a0; --accent:#2e8f7d; }
   * { box-sizing: border-box; }
-  body { margin:0; background:var(--bg); color:var(--ink);
+  body { margin:0; background:var(--bg); color:var(--ink); overflow-x:hidden;
          font:16px/1.45 -apple-system, "Segoe UI", Roboto, sans-serif; }
-  header { padding:28px 20px 12px; max-width:980px; margin:0 auto; }
+  header { padding:28px 20px 12px; width:100%; max-width:980px; margin:0 auto; }
   h1 { margin:0 0 4px; font-size:34px; letter-spacing:-0.02em; }
   .sub { color:var(--muted); font-size:15px; }
   .filters { position:sticky; top:0; z-index:5; background:rgba(14,20,24,.94);
              backdrop-filter:blur(8px); border-bottom:1px solid #22303a; }
-  .filters > div { max-width:980px; margin:0 auto; padding:10px 20px; display:flex;
-                   gap:8px; overflow-x:auto; }
+  .filters > div { width:100%; min-width:0; max-width:980px; margin:0 auto; padding:10px 20px; display:flex;
+                   gap:8px; overflow-x:auto; scrollbar-width:none; }
+  @media (min-width:720px) { .filters > div { flex-wrap:wrap; overflow-x:visible; } }
   .chip { border:1px solid #2b3a45; background:transparent; color:var(--ink);
           border-radius:999px; padding:7px 13px; font-size:14px; white-space:nowrap; cursor:pointer; }
   .chip[aria-pressed="true"] { background:var(--accent); border-color:var(--accent); }
   input[type=search] { width:100%; margin-top:8px; padding:10px 14px; border-radius:10px;
           border:1px solid #2b3a45; background:#111a21; color:var(--ink); font-size:15px; }
-  main { max-width:980px; margin:0 auto; padding:16px 20px 60px; }
+  main { width:100%; min-width:0; max-width:980px; margin:0 auto; padding:16px 20px 60px; }
   .day { margin:26px 0 8px; font-size:14px; text-transform:uppercase; letter-spacing:.08em;
          color:var(--muted); }
-  article { background:var(--card); border-radius:14px; padding:16px 18px; margin-bottom:10px; }
-  .row { display:flex; justify-content:space-between; gap:12px; align-items:baseline; }
-  h2 { margin:0; font-size:19px; line-height:1.3; }
-  .time { color:var(--ink); font-variant-numeric:tabular-nums; font-size:16px; white-space:nowrap; }
+  article { background:var(--card); border-radius:14px; padding:16px 18px; margin-bottom:10px; overflow:hidden; }
+  .row { display:flex; justify-content:space-between; gap:12px; align-items:baseline; flex-wrap:wrap; }
+  h2 { margin:0; font-size:19px; line-height:1.3; min-width:0; overflow-wrap:anywhere; }
+  .time { color:var(--ink); font-variant-numeric:tabular-nums; font-size:16px; white-space:nowrap; margin-left:auto; }
   .meta { color:var(--muted); font-size:14px; margin-top:6px; }
-  .thumb { float:right; width:96px; height:96px; object-fit:cover; border-radius:10px; margin:0 0 8px 12px; }
+  .thumb { float:right; width:88px; height:88px; object-fit:cover; border-radius:10px; margin:0 0 8px 12px; background:#22303a; }
+  @media (max-width:520px) { .thumb { width:64px; height:64px; margin-left:8px; } .filters > div { flex-wrap:nowrap; } }
   .badge { display:inline-block; font-size:12px; padding:3px 9px; border-radius:999px;
            border:1px solid #2b3a45; color:var(--muted); margin-right:6px; }
   .links { margin-top:10px; display:flex; gap:14px; flex-wrap:wrap; }
@@ -121,7 +131,7 @@ function page(items) {
   </div>
 </div>
 <main id="list"></main>
-<footer>Собрано автоматически. Время и цены — по данным площадок; перед выходом сверяйтесь со ссылкой.</footer>
+<footer>Собрано автоматически. Время и цены — по данным площадок; перед выходом сверяйтесь со ссылкой.<br><a href="https://github.com/artempodvol/spb-afisha">Исходники и правила отбора</a></footer>
 <script>
 const EVENTS = ${data};
 const GENERATED = ${JSON.stringify(generated)};
@@ -179,11 +189,12 @@ function render() {
   list.innerHTML = [...groups].map(([key, list_]) => {
     const head = '<div class="day">' + dayLabel(msk(list_[0].start)) + '</div>';
     return head + list_.map(e => {
-      const when = e.finish ? 'до ' + new Intl.DateTimeFormat('ru-RU', { day: 'numeric', month: 'long' }).format(msk(e.finish))
-                            : timeLabel(msk(e.start));
+      const when = e.openNow ? 'сейчас'
+        : e.finish ? 'до ' + new Intl.DateTimeFormat('ru-RU', { day: 'numeric', month: 'long' }).format(msk(e.finish))
+        : timeLabel(msk(e.start));
       const place = [e.venue, e.address].filter(Boolean).join(', ');
       const thumb = e.image
-        ? '<img class="thumb" src="' + esc(e.image) + '" alt="" loading="lazy" referrerpolicy="no-referrer">'
+        ? '<img class="thumb" src="' + esc(e.image) + '" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display=&#39;none&#39;">'
         : '';
       return '<article>' + thumb +
         '<div class="row"><h2>' + esc(e.title) + '</h2><div class="time">' + esc(when) + '</div></div>' +

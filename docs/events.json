@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-03T07:57:33.743Z",
+ "generated": "2026-12-03T08:10:32.127Z",
  "events": [
   {
    "id": "a38b0736cf1f2c3b",
@@ -16,27 +16,8 @@
    "url": "https://ostinofficial.timepad.ru/event/4266646/",
    "booking": null,
    "source": "Timepad",
-   "image": null
-  },
-  {
-   "id": "a565516bdf34f978",
-   "title": "экскурсии",
-   "category": "games",
-   "categoryLabel": "Игры",
-   "venue": "«Музея МАФ»",
-   "address": "ул. Политехническая, 2",
-   "start": "2026-12-03T07:00:00.000Z",
-   "finish": "2026-12-03T08:00:00.000Z",
-   "priceMin": null,
-   "priceMax": null,
-   "free": false,
-   "url": "https://spbstuni.timepad.ru/event/4276866/",
-   "booking": null,
-   "source": "Timepad",
-   "image": "https://media.kudago.com/images/event/55/7e/557e1cd9d8ea7bdcd6a7197c64af85fe.jpg",
-   "mergedFrom": [
-    "KudaGo"
-   ]
+   "image": null,
+   "openNow": false
   },
   {
    "id": "d6e24b4e7bec8c74",
@@ -54,63 +35,13 @@
    "booking": null,
    "source": "Timepad",
    "image": null,
+   "openNow": false,
    "mergedFrom": [
     "Timepad",
     "Timepad",
     "Timepad",
     "Timepad"
    ]
-  },
-  {
-   "id": "ee42c51eb5c9f3bf",
-   "title": "Парк Альпак в Санкт-Петербурге",
-   "category": "games",
-   "categoryLabel": "Игры",
-   "venue": null,
-   "address": "курорт Охта Парк, ул. Людмилы Кедриной, 20, деревня Мистолово, Ленинградская область",
-   "start": "2026-12-03T07:00:00.000Z",
-   "finish": "2026-12-03T18:00:00.000Z",
-   "priceMin": null,
-   "priceMax": null,
-   "free": false,
-   "url": "https://park-alpak-simba-spb.timepad.ru/event/4325891/",
-   "booking": null,
-   "source": "Timepad",
-   "image": null
-  },
-  {
-   "id": "fdc93e4eedff6980",
-   "title": "Расписание бесплатных экскурсий с 30 ноября по 6 декабря 2026 года",
-   "category": "games",
-   "categoryLabel": "Игры",
-   "venue": null,
-   "address": "Санкт-Петербург",
-   "start": "2026-12-03T07:00:00.000Z",
-   "finish": "2026-12-04T07:00:00.000Z",
-   "priceMin": null,
-   "priceMax": null,
-   "free": false,
-   "url": "https://excava.timepad.ru/event/4332808/",
-   "booking": null,
-   "source": "Timepad",
-   "image": null
-  },
-  {
-   "id": "83f9b98a5e05b236",
-   "title": "В Стрельне до 3 декабря принимают гуманитарную помощь для участников СВО Во Львовском…",
-   "category": "theatre",
-   "categoryLabel": "Театр",
-   "venue": null,
-   "address": "шоссе, 69",
-   "start": "2026-12-03T07:00:00.000Z",
-   "finish": null,
-   "priceMin": null,
-   "priceMax": null,
-   "free": false,
-   "url": "https://vk.com/wall-130827986_45704",
-   "booking": null,
-   "source": "VK gorod_petergof",
-   "image": null
   },
   {
    "id": "0f4ec216c18bef7f",
@@ -128,6 +59,7 @@
    "booking": null,
    "source": "Timepad",
    "image": null,
+   "openNow": false,
    "mergedFrom": [
     "Timepad",
     "Timepad",
@@ -149,7 +81,8 @@
    "url": "https://burocultura.ru/cinemas/avrora",
    "booking": null,
    "source": "Аврора",
-   "image": "https://kassa.rambler.ru/s/StaticContent/P/Aimg/2610/30/261030081707258.jpg"
+   "image": "https://kassa.rambler.ru/s/StaticContent/P/Aimg/2610/30/261030081707258.jpg",
+   "openNow": false
   },
   {
    "id": "12a05c5cf4572057",
@@ -166,7 +99,8 @@
    "url": "https://artmuza.spb.ru/events/3243-vystavka-eleny-ipatovoj-hrupkost-zhizni.html",
    "booking": null,
    "source": "АРТМУЗА",
-   "image": "https://artmuza.spb.ru/uploads/posts/2026-10/elena-ipatova.jpg"
+   "image": "https://artmuza.spb.ru/uploads/posts/2026-10/elena-ipatova.jpg",
+   "openNow": true
   },
   {
    "id": "974cd668f36f853d",
@@ -183,7 +117,26 @@
    "url": "https://artmuza.spb.ru/events/3240-grani-reportazha.html",
    "booking": null,
    "source": "АРТМУЗА",
-   "image": "https://artmuza.spb.ru/uploads/posts/2026-10/svh-media-1.jpg"
+   "image": "https://artmuza.spb.ru/uploads/posts/2026-10/svh-media-1.jpg",
+   "openNow": true
+  },
+  {
+   "id": "ce6d23a6b09913a1",
+   "title": "Экскурсии в музее МАФ",
+   "category": "museum",
+   "categoryLabel": "Выставка",
+   "venue": "«Музея МАФ»",
+   "address": "Наб. Обводного канала, д. 118С, Vokzal 1853",
+   "start": "2026-12-03T07:56:02.210Z",
+   "finish": "2027-05-31T19:00:00.000Z",
+   "priceMin": null,
+   "priceMax": null,
+   "free": false,
+   "url": "https://kudago.com/spb/event/vyistavka-ekskursii-v-muzee-art-i-faktyi/",
+   "booking": null,
+   "source": "KudaGo",
+   "image": "https://media.kudago.com/images/event/55/7e/557e1cd9d8ea7bdcd6a7197c64af85fe.jpg",
+   "openNow": false
   },
   {
    "id": "ed8da39af40481b0",
@@ -200,7 +153,8 @@
    "url": "https://kudago.com/spb/event/psihologicheskie-vyistavki/",
    "booking": null,
    "source": "KudaGo",
-   "image": "https://media.kudago.com/images/event/92/4a/924a7c8d623696bb2b0f06d3da449e06.jpg"
+   "image": "https://media.kudago.com/images/event/92/4a/924a7c8d623696bb2b0f06d3da449e06.jpg",
+   "openNow": false
   },
   {
    "id": "1767fc0ea8eaad42",
@@ -217,7 +171,8 @@
    "url": "https://kudago.com/spb/event/festival-svetskij-vintazh/",
    "booking": null,
    "source": "KudaGo",
-   "image": "https://media.kudago.com/images/event/2f/0c/2f0c1ed6f112105bbd2b812f6529896d.jpg"
+   "image": "https://media.kudago.com/images/event/2f/0c/2f0c1ed6f112105bbd2b812f6529896d.jpg",
+   "openNow": false
   },
   {
    "id": "4a9cd4303abb38f2",
@@ -234,7 +189,8 @@
    "url": "https://kudago.com/spb/event/vyistavka-harley-davidson-duh-svobodyi/",
    "booking": null,
    "source": "KudaGo",
-   "image": "https://media.kudago.com/images/event/f4/0c/f40c206f4fac0337e31975b6685d71d7.jpg"
+   "image": "https://media.kudago.com/images/event/f4/0c/f40c206f4fac0337e31975b6685d71d7.jpg",
+   "openNow": false
   },
   {
    "id": "bfb745957ec1cdfe",
@@ -251,24 +207,8 @@
    "url": "https://kudago.com/spb/event/vyistavka-propavshie-v-kinohronike/",
    "booking": null,
    "source": "KudaGo",
-   "image": "https://media.kudago.com/images/event/f4/c3/f4c39c85f67e8ef2a5e164c97dd74751.jpg"
-  },
-  {
-   "id": "a694651730052776",
-   "title": "Зимний отдых на всесезонном курорте «Охта Парк»",
-   "category": "active",
-   "categoryLabel": "Активный отдых",
-   "venue": "всесезонного курорта «Охта Парк»",
-   "address": "обл. Ленинградская, р-н Всеволожский, дер. Мистолово, ул. Людмилы Кедриной",
-   "start": "2026-12-03T07:56:13.087Z",
-   "finish": "2027-02-14T21:00:00.000Z",
-   "priceMin": null,
-   "priceMax": null,
-   "free": false,
-   "url": "https://kudago.com/spb/event/prazdnik-novogodnie-prazdniki-v-ohta-parke/",
-   "booking": null,
-   "source": "KudaGo",
-   "image": "https://media.kudago.com/images/event/74/86/74867fe02e736af2547b3ce10e58850e.jpg"
+   "image": "https://media.kudago.com/images/event/f4/c3/f4c39c85f67e8ef2a5e164c97dd74751.jpg",
+   "openNow": false
   },
   {
    "id": "dc3934d64ffbeb1e",
@@ -285,41 +225,8 @@
    "url": "https://kudago.com/spb/event/recreation-zbs-shou/",
    "booking": null,
    "source": "KudaGo",
-   "image": "https://media.kudago.com/images/event/a1/92/a19274ed834ebd9fc4f1f039212ac3ed.jpg"
-  },
-  {
-   "id": "d9706eb8f1abbe06",
-   "title": "Семейное путешествие «Всей семьёй в Новый год!» в Ленинградской области",
-   "category": "active",
-   "categoryLabel": "Активный отдых",
-   "venue": "базы отдыха «Радуга»",
-   "address": "Ленинградская обл., пос. Мичуринское ул. Льва Кириллова, д. 5",
-   "start": "2026-12-03T07:56:17.510Z",
-   "finish": "2027-01-03T21:00:00.000Z",
-   "priceMin": 36400,
-   "priceMax": 36400,
-   "free": false,
-   "url": "https://kudago.com/spb/event/prazdnik-vsej-semyoj-v-novyij-god/",
-   "booking": null,
-   "source": "KudaGo",
-   "image": "https://media.kudago.com/images/event/81/2c/812c4a3d046b14d8adb0cbee85caae65.png"
-  },
-  {
-   "id": "584ddc2e956d57af",
-   "title": "Рождественская ярмарка",
-   "category": "games",
-   "categoryLabel": "Игры",
-   "venue": null,
-   "address": null,
-   "start": "2026-12-03T07:56:19.713Z",
-   "finish": "2027-01-10T21:00:00.000Z",
-   "priceMin": null,
-   "priceMax": null,
-   "free": false,
-   "url": "https://kudago.com/spb/event/prazdnik-rozhdestvenskaya-yarmarka-na-manezhnoj-ploschadi/",
-   "booking": null,
-   "source": "KudaGo",
-   "image": "https://media.kudago.com/images/event/4d/30/4d30ea696ee39c6d3fd922be8d6cc018.jpg"
+   "image": "https://media.kudago.com/images/event/a1/92/a19274ed834ebd9fc4f1f039212ac3ed.jpg",
+   "openNow": false
   },
   {
    "id": "53940f5af779c4e3",
@@ -336,7 +243,8 @@
    "url": "https://kudago.com/spb/event/kontsert-legendarnyie-rok-hityi/",
    "booking": null,
    "source": "KudaGo",
-   "image": "https://media.kudago.com/images/event/07/61/0761fef75519b24b9ec2f8d7090c0097.jpg"
+   "image": "https://media.kudago.com/images/event/07/61/0761fef75519b24b9ec2f8d7090c0097.jpg",
+   "openNow": false
   },
   {
    "id": "53da8949d938d771",
@@ -353,7 +261,8 @@
    "url": "https://kudago.com/spb/event/kontsert-madam-boom/",
    "booking": null,
    "source": "KudaGo",
-   "image": "https://media.kudago.com/images/event/66/62/6662232c9f402af6519ad97e339c944f.png"
+   "image": "https://media.kudago.com/images/event/66/62/6662232c9f402af6519ad97e339c944f.png",
+   "openNow": false
   },
   {
    "id": "aeb6dcef8349b13c",
@@ -370,7 +279,8 @@
    "url": "https://grup-spb.timepad.ru/event/4242161/",
    "booking": null,
    "source": "Timepad",
-   "image": null
+   "image": null,
+   "openNow": false
   },
   {
    "id": "a0ca2ae3b4b38e6f",
@@ -388,6 +298,7 @@
    "booking": null,
    "source": "Timepad",
    "image": null,
+   "openNow": false,
    "mergedFrom": [
     "Timepad",
     "Timepad",
@@ -409,7 +320,8 @@
    "url": "https://vystavka-zhivykh-tr-event.timepad.ru/event/4307002/",
    "booking": null,
    "source": "Timepad",
-   "image": null
+   "image": null,
+   "openNow": false
   },
   {
    "id": "96b9c15ef724b702",
@@ -426,7 +338,8 @@
    "url": "https://eusp.timepad.ru/event/4309856/",
    "booking": null,
    "source": "Timepad",
-   "image": null
+   "image": null,
+   "openNow": false
   },
   {
    "id": "39413de5978e8849",
@@ -444,6 +357,7 @@
    "booking": null,
    "source": "Timepad",
    "image": null,
+   "openNow": false,
    "mergedFrom": [
     "Timepad",
     "Timepad",
@@ -469,7 +383,8 @@
    "url": "https://toponimicheskiy-portal.timepad.ru/event/4323349/",
    "booking": null,
    "source": "Timepad",
-   "image": null
+   "image": null,
+   "openNow": false
   },
   {
    "id": "e64a7e4b87824b74",
@@ -487,6 +402,7 @@
    "booking": null,
    "source": "Timepad",
    "image": null,
+   "openNow": false,
    "mergedFrom": [
     "Timepad"
    ]
@@ -506,7 +422,8 @@
    "url": "https://vk.com/wall-235090862_2187",
    "booking": "https://vk.ru/anspbr",
    "source": "VK",
-   "image": null
+   "image": null,
+   "openNow": false
   },
   {
    "id": "f20f813599559202",
@@ -524,111 +441,10 @@
    "booking": null,
    "source": "Аврора",
    "image": "https://cdn.burocultura.ru/movies/mazerati-2026/poster-original-52013a0b.webp",
+   "openNow": false,
    "mergedFrom": [
     "Аврора"
    ]
-  },
-  {
-   "id": "338fb034c7a7d728",
-   "title": "Обзорная с посещением Исаакиевского собора",
-   "category": "games",
-   "categoryLabel": "Игры",
-   "venue": null,
-   "address": "Лиговский пр. 43-45",
-   "start": "2026-12-03T08:30:00.000Z",
-   "finish": "2026-12-03T12:00:00.000Z",
-   "priceMin": null,
-   "priceMax": null,
-   "free": false,
-   "url": "https://grup-spb.timepad.ru/event/4241367/",
-   "booking": null,
-   "source": "Timepad",
-   "image": null
-  },
-  {
-   "id": "a0c564113d94686c",
-   "title": "Обзорная экскурсия с посещением собора Спас на Крови",
-   "category": "games",
-   "categoryLabel": "Игры",
-   "venue": null,
-   "address": "Лиговский пр. 43-45",
-   "start": "2026-12-03T08:30:00.000Z",
-   "finish": "2026-12-03T12:30:00.000Z",
-   "priceMin": null,
-   "priceMax": null,
-   "free": false,
-   "url": "https://grup-spb.timepad.ru/event/4241529/",
-   "booking": null,
-   "source": "Timepad",
-   "image": null
-  },
-  {
-   "id": "38adce94d40a5684",
-   "title": "Обзорная экскурсия с посещением Петропавловской крепости",
-   "category": "games",
-   "categoryLabel": "Игры",
-   "venue": null,
-   "address": "Лиговский пр. 43-45",
-   "start": "2026-12-03T08:30:00.000Z",
-   "finish": "2026-12-03T12:00:00.000Z",
-   "priceMin": null,
-   "priceMax": null,
-   "free": false,
-   "url": "https://grup-spb.timepad.ru/event/4241632/",
-   "booking": null,
-   "source": "Timepad",
-   "image": null
-  },
-  {
-   "id": "f545e87a9fdf812d",
-   "title": "Обзорная экскурсия с посещением крейсера \"Аврора\"",
-   "category": "games",
-   "categoryLabel": "Игры",
-   "venue": null,
-   "address": "Лиговский пр. 43-45",
-   "start": "2026-12-03T08:30:00.000Z",
-   "finish": "2026-12-03T12:00:00.000Z",
-   "priceMin": null,
-   "priceMax": null,
-   "free": false,
-   "url": "https://grup-spb.timepad.ru/event/4241734/",
-   "booking": null,
-   "source": "Timepad",
-   "image": null
-  },
-  {
-   "id": "6ac808a8bd48eb79",
-   "title": "Обзорная экскурсия с посещением Эрмитажа",
-   "category": "games",
-   "categoryLabel": "Игры",
-   "venue": null,
-   "address": "Лиговский пр. 43-45",
-   "start": "2026-12-03T08:30:00.000Z",
-   "finish": "2026-12-03T13:30:00.000Z",
-   "priceMin": null,
-   "priceMax": null,
-   "free": false,
-   "url": "https://grup-spb.timepad.ru/event/4241819/",
-   "booking": null,
-   "source": "Timepad",
-   "image": null
-  },
-  {
-   "id": "a709b20f1d469c22",
-   "title": "«Консервация и реставрация памятников из камня». Научный теоретический семинар",
-   "category": "lecture",
-   "categoryLabel": "Лекция",
-   "venue": null,
-   "address": "Ленинградская обл., м. о. Гатчинский, с. Рождествено, Музейная ул., д. 2",
-   "start": "2026-12-03T08:30:00.000Z",
-   "finish": "2026-12-03T12:00:00.000Z",
-   "priceMin": null,
-   "priceMax": null,
-   "free": false,
-   "url": "https://gaukmcr.timepad.ru/event/4314466/",
-   "booking": null,
-   "source": "Timepad",
-   "image": null
   },
   {
    "id": "1589d4a9c906d2dc",
@@ -645,7 +461,8 @@
    "url": "https://ssskh.timepad.ru/event/4248682/",
    "booking": null,
    "source": "Timepad",
-   "image": null
+   "image": null,
+   "openNow": false
   },
   {
    "id": "2a529ea46c763944",
@@ -662,7 +479,8 @@
    "url": "https://sobo-gallery.timepad.ru/event/4282955/",
    "booking": null,
    "source": "Timepad",
-   "image": null
+   "image": null,
+   "openNow": false
   },
   {
    "id": "85d5ce84b59e2af9",
@@ -680,6 +498,7 @@
    "booking": null,
    "source": "Timepad",
    "image": null,
+   "openNow": false,
    "mergedFrom": [
     "Timepad",
     "Timepad"
@@ -701,6 +520,7 @@
    "booking": null,
    "source": "Timepad",
    "image": null,
+   "openNow": false,
    "mergedFrom": [
     "Timepad",
     "Timepad",
@@ -723,6 +543,7 @@
    "booking": null,
    "source": "Timepad",
    "image": null,
+   "openNow": false,
    "mergedFrom": [
     "Timepad"
    ]
@@ -743,6 +564,7 @@
    "booking": null,
    "source": "Timepad",
    "image": null,
+   "openNow": false,
    "mergedFrom": [
     "Timepad"
    ]
@@ -762,7 +584,8 @@
    "url": "https://grup-spb.timepad.ru/event/4240288/",
    "booking": null,
    "source": "Timepad",
-   "image": null
+   "image": null,
+   "openNow": false
   },
   {
    "id": "bc93d784deb68867",
@@ -779,7 +602,8 @@
    "url": "https://grup-spb.timepad.ru/event/4240389/",
    "booking": null,
    "source": "Timepad",
-   "image": null
+   "image": null,
+   "openNow": false
   },
   {
    "id": "595fdab1ca905292",
@@ -797,6 +621,7 @@
    "booking": null,
    "source": "Аврора",
    "image": "https://kassa.rambler.ru/s/StaticContent/P/Aimg/2611/11/261111161720764.jpg",
+   "openNow": false,
    "mergedFrom": [
     "Аврора"
    ]
@@ -816,7 +641,8 @@
    "url": "https://bkts-nota-org.timepad.ru/event/4302355/",
    "booking": null,
    "source": "Timepad",
-   "image": null
+   "image": null,
+   "openNow": false
   },
   {
    "id": "88c3cd6e1eee1ae3",
@@ -833,7 +659,8 @@
    "url": "https://biblioteka-lastochka.timepad.ru/event/4307418/",
    "booking": null,
    "source": "Timepad",
-   "image": null
+   "image": null,
+   "openNow": false
   },
   {
    "id": "066951ed9792f558",
@@ -850,7 +677,8 @@
    "url": "https://vk.com/wall-158241670_13032",
    "booking": null,
    "source": "VK",
-   "image": null
+   "image": null,
+   "openNow": false
   },
   {
    "id": "7eaa365bd5297ed2",
@@ -867,7 +695,8 @@
    "url": "https://burocultura.ru/cinemas/avrora",
    "booking": null,
    "source": "Аврора",
-   "image": "https://kassa.rambler.ru/s/StaticContent/P/Aimg/2612/01/261201162210219.jpg"
+   "image": "https://kassa.rambler.ru/s/StaticContent/P/Aimg/2612/01/261201162210219.jpg",
+   "openNow": false
   },
   {
    "id": "ed529a7141562f20",
@@ -884,7 +713,8 @@
    "url": "https://pravobibl.timepad.ru/event/4257584/",
    "booking": null,
    "source": "Timepad",
-   "image": null
+   "image": null,
+   "openNow": false
   },
   {
    "id": "bf6242477c1929f6",
@@ -901,7 +731,8 @@
    "url": "https://burocultura.ru/cinemas/avrora",
    "booking": null,
    "source": "Аврора",
-   "image": "https://cdn.burocultura.ru/movies/rozhdenie-imperii-2026/poster-original-874ef473.webp"
+   "image": "https://cdn.burocultura.ru/movies/rozhdenie-imperii-2026/poster-original-874ef473.webp",
+   "openNow": false
   },
   {
    "id": "33baca12adcf9590",
@@ -918,7 +749,8 @@
    "url": "https://pravobibl.timepad.ru/event/4257596/",
    "booking": null,
    "source": "Timepad",
-   "image": null
+   "image": null,
+   "openNow": false
   },
   {
    "id": "38977a0d11630586",
@@ -935,7 +767,8 @@
    "url": "https://pravobibl.timepad.ru/event/4257612/",
    "booking": null,
    "source": "Timepad",
-   "image": null
+   "image": null,
+   "openNow": false
   },
   {
    "id": "f539ac26f8d9ee7e",
@@ -952,7 +785,8 @@
    "url": "https://burocultura.ru/cinemas/avrora",
    "booking": null,
    "source": "Аврора",
-   "image": "https://cdn.burocultura.ru/movies/lilya-2026/poster-original-163cc4e3.webp"
+   "image": "https://cdn.burocultura.ru/movies/lilya-2026/poster-original-163cc4e3.webp",
+   "openNow": false
   },
   {
    "id": "48a0bd4f4c98b29e",
@@ -969,7 +803,8 @@
    "url": "https://grup-spb.timepad.ru/event/4240837/",
    "booking": null,
    "source": "Timepad",
-   "image": null
+   "image": null,
+   "openNow": false
   },
   {
    "id": "870831501cc653fc",
@@ -986,7 +821,8 @@
    "url": "https://crb-petrogradka.timepad.ru/event/4303174/",
    "booking": null,
    "source": "Timepad",
-   "image": null
+   "image": null,
+   "openNow": false
   },
   {
    "id": "1931550744d53665",
@@ -1003,7 +839,8 @@
    "url": "https://eusp.timepad.ru/event/4322853/",
    "booking": null,
    "source": "Timepad",
-   "image": null
+   "image": null,
+   "openNow": false
   },
   {
    "id": "d0ed16d9ae69f6ef",
@@ -1020,7 +857,8 @@
    "url": "https://tur-po-baram-org.timepad.ru/event/4323026/",
    "booking": null,
    "source": "Timepad",
-   "image": null
+   "image": null,
+   "openNow": false
   },
   {
    "id": "6ec491b43df23c69",
@@ -1037,7 +875,8 @@
    "url": "https://tsentr-kubatura.timepad.ru/event/4325130/",
    "booking": null,
    "source": "Timepad",
-   "image": null
+   "image": null,
+   "openNow": false
   },
   {
    "id": "dba611ba06a061b2",
@@ -1054,7 +893,8 @@
    "url": "https://vgbkarpinsky.timepad.ru/event/4326165/",
    "booking": null,
    "source": "Timepad",
-   "image": null
+   "image": null,
+   "openNow": false
   },
   {
    "id": "92c9116888da0362",
@@ -1071,7 +911,8 @@
    "url": "https://lib-tolstogo.timepad.ru/event/4338490/",
    "booking": null,
    "source": "Timepad",
-   "image": null
+   "image": null,
+   "openNow": false
   },
   {
    "id": "4b0d867366c28fc9",
@@ -1088,7 +929,8 @@
    "url": "https://burocultura.ru/cinemas/avrora",
    "booking": null,
    "source": "Аврора",
-   "image": "https://kassa.rambler.ru/s/StaticContent/P/Aimg/2611/17/261117183037631.jpg"
+   "image": "https://kassa.rambler.ru/s/StaticContent/P/Aimg/2611/17/261117183037631.jpg",
+   "openNow": false
   },
   {
    "id": "1ad0e9b44bf19480",
@@ -1105,7 +947,8 @@
    "url": "https://kasugai.timepad.ru/event/4305760/",
    "booking": null,
    "source": "Timepad",
-   "image": null
+   "image": null,
+   "openNow": false
   },
   {
    "id": "6509f8d9d2ad0128",
@@ -1122,7 +965,8 @@
    "url": "https://eusp.timepad.ru/event/4316246/",
    "booking": null,
    "source": "Timepad",
-   "image": null
+   "image": null,
+   "openNow": false
   },
   {
    "id": "fa8d4f614dd96ec5",
@@ -1139,7 +983,8 @@
    "url": "https://vk.com/wall-77964548_80290",
    "booking": "https://bisbilet.ru/afisha/tickets/985/",
    "source": "VK",
-   "image": null
+   "image": null,
+   "openNow": false
   },
   {
    "id": "e486c0964143393c",
@@ -1156,7 +1001,8 @@
    "url": "https://muzcomedy.ru/playbill/playbill/2026/december/3/peter_the_great3/",
    "booking": "https://tickets.muzcomedy.ru/ru/performance/4060/",
    "source": "Театр музыкальной комедии",
-   "image": null
+   "image": null,
+   "openNow": false
   },
   {
    "id": "0884c7dfafac07d0",
@@ -1173,7 +1019,8 @@
    "url": "https://afisha.yandex.ru/saint-petersburg/standup/bitva-pokolenii-34",
    "booking": null,
    "source": "Яндекс Афиша",
-   "image": "https://avatars.mds.yandex.net/get-afishanew/4768735/c7cfec0f17d0e92ae7506e65846df1b1/orig"
+   "image": "https://avatars.mds.yandex.net/get-afishanew/4768735/c7cfec0f17d0e92ae7506e65846df1b1/orig",
+   "openNow": false
   },
   {
    "id": "dd4b7dce591b741c",
@@ -1190,7 +1037,8 @@
    "url": "https://burocultura.ru/cinemas/avrora",
    "booking": null,
    "source": "Аврора",
-   "image": "https://cdn.burocultura.ru/movies/golodnye-igry-rassvet-zhatvy-2026/poster-original-ee4cdce8.webp"
+   "image": "https://cdn.burocultura.ru/movies/golodnye-igry-rassvet-zhatvy-2026/poster-original-ee4cdce8.webp",
+   "openNow": false
   },
   {
    "id": "e3b415e9522362f2",
@@ -1207,7 +1055,8 @@
    "url": "https://burocultura.ru/cinemas/avrora",
    "booking": null,
    "source": "Аврора",
-   "image": "https://kassa.rambler.ru/s/StaticContent/P/Aimg/2611/12/261112152621121.jpg"
+   "image": "https://kassa.rambler.ru/s/StaticContent/P/Aimg/2611/12/261112152621121.jpg",
+   "openNow": false
   },
   {
    "id": "db8a3ce4f88e98ab",
@@ -1224,7 +1073,8 @@
    "url": "https://vk.com/wall-25787631_39269",
    "booking": null,
    "source": "VK visitpetersburg",
-   "image": null
+   "image": null,
+   "openNow": false
   },
   {
    "id": "ba6782913718df7a",
@@ -1241,7 +1091,8 @@
    "url": "https://vk.com/wall-162718884_738",
    "booking": "https://vk.ru/ddtsestr",
    "source": "VK",
-   "image": null
+   "image": null,
+   "openNow": false
   },
   {
    "id": "5c63ad12c301c187",
@@ -1258,7 +1109,8 @@
    "url": "https://vk.com/wall-178613088_87562",
    "booking": null,
    "source": "VK afishaspbfree",
-   "image": null
+   "image": null,
+   "openNow": false
   },
   {
    "id": "836c35fb5c842cc1",
@@ -1275,7 +1127,8 @@
    "url": "https://muzcomedy.ru/playbill/playbill/2026/december/4/luxembourg1/",
    "booking": "https://tickets.muzcomedy.ru/ru/performance/4072/",
    "source": "Театр музыкальной комедии",
-   "image": null
+   "image": null,
+   "openNow": false
   },
   {
    "id": "b6bce59be497c33b",
@@ -1292,7 +1145,8 @@
    "url": "https://muzcomedy.ru/playbill/playbill/2026/december/4/obyknovennoe_chudo_teatr_na_yugozapade/",
    "booking": "https://tickets.muzcomedy.ru/ru/performance/4127/",
    "source": "Театр музыкальной комедии",
-   "image": null
+   "image": null,
+   "openNow": false
   },
   {
    "id": "e022a9c7264a0cc6",
@@ -1309,7 +1163,8 @@
    "url": "https://vk.com/wall-33598432_162902",
    "booking": null,
    "source": "VK nbrod",
-   "image": null
+   "image": null,
+   "openNow": false
   },
   {
    "id": "1535aa5a9ef02378",
@@ -1326,7 +1181,8 @@
    "url": "https://vk.com/wall-33598432_162899",
    "booking": null,
    "source": "VK nbrod",
-   "image": null
+   "image": null,
+   "openNow": false
   },
   {
    "id": "d8019aba680579b9",
@@ -1343,7 +1199,8 @@
    "url": "https://vk.com/wall-64834011_279048",
    "booking": null,
    "source": "VK 1afishaspb",
-   "image": null
+   "image": null,
+   "openNow": false
   },
   {
    "id": "4758a919a80ae9fb",
@@ -1360,7 +1217,8 @@
    "url": "https://vk.com/wall-37579890_457712",
    "booking": "https://danceinsight.timepad.ru/event/4337941/",
    "source": "VK piter_events",
-   "image": null
+   "image": null,
+   "openNow": false
   },
   {
    "id": "32064a62167cbb47",
@@ -1377,7 +1235,8 @@
    "url": "https://vk.com/wall-33598432_162933",
    "booking": null,
    "source": "VK nbrod",
-   "image": null
+   "image": null,
+   "openNow": false
   },
   {
    "id": "80fec4c9094d8cd8",
@@ -1394,7 +1253,8 @@
    "url": "https://casalatindance.com/parties/milonga-salsa",
    "booking": null,
    "source": "Casa Latina",
-   "image": "https://casalatindance.com/uploads/parties/nVV4gMRJ2brZ3PzWmKFYXuUMiuWyKmrxp-7cgPaQ9u2_3Z8yKedPjn3dNw9ZwGfiRp_Fkrgse7kHSYm2-RAB5Ni0.jpg"
+   "image": "https://casalatindance.com/uploads/parties/nVV4gMRJ2brZ3PzWmKFYXuUMiuWyKmrxp-7cgPaQ9u2_3Z8yKedPjn3dNw9ZwGfiRp_Fkrgse7kHSYm2-RAB5Ni0.jpg",
+   "openNow": false
   },
   {
    "id": "8617e0f97d5aca7c",
@@ -1411,7 +1271,8 @@
    "url": "https://afisha.yandex.ru/saint-petersburg/concert/organ-pri-svechakh-minimalizm-saundtreki-i-miry-bakha",
    "booking": null,
    "source": "Яндекс Афиша",
-   "image": "https://avatars.mds.yandex.net/get-afishanew/5109582/a525f5946dd4847cecbc194cde5023ba/orig"
+   "image": "https://avatars.mds.yandex.net/get-afishanew/5109582/a525f5946dd4847cecbc194cde5023ba/orig",
+   "openNow": false
   },
   {
    "id": "5a6d1081fed24ec0",
@@ -1428,7 +1289,8 @@
    "url": "https://vk.com/wall-33598432_162889",
    "booking": "https://vk.ru/kronmus|Музей",
    "source": "VK nbrod",
-   "image": null
+   "image": null,
+   "openNow": false
   },
   {
    "id": "057dd01844657297",
@@ -1445,7 +1307,8 @@
    "url": "https://muzcomedy.ru/playbill/playbill/2026/december/5/two_captains4/",
    "booking": "https://tickets.muzcomedy.ru/ru/performance/4069/",
    "source": "Театр музыкальной комедии",
-   "image": null
+   "image": null,
+   "openNow": false
   },
   {
    "id": "b40845d7dc503a2a",
@@ -1462,7 +1325,8 @@
    "url": "https://vk.com/wall-33598432_162925",
    "booking": null,
    "source": "VK nbrod",
-   "image": null
+   "image": null,
+   "openNow": false
   },
   {
    "id": "257b9f99592fbc70",
@@ -1479,7 +1343,8 @@
    "url": "https://vk.com/wall-33598432_162909",
    "booking": null,
    "source": "VK nbrod",
-   "image": null
+   "image": null,
+   "openNow": false
   },
   {
    "id": "e43cfcab8d26c914",
@@ -1496,7 +1361,8 @@
    "url": "https://casalatindance.com/parties/salsa-swing",
    "booking": null,
    "source": "Casa Latina",
-   "image": "https://casalatindance.com/uploads/contacts-video.jpg"
+   "image": "https://casalatindance.com/uploads/contacts-video.jpg",
+   "openNow": false
   },
   {
    "id": "e50490a52cac8f19",
@@ -1513,7 +1379,8 @@
    "url": "https://afisha.yandex.ru/saint-petersburg/concert/betsy-novogodnee-shou-2027",
    "booking": null,
    "source": "Яндекс Афиша",
-   "image": "https://avatars.mds.yandex.net/get-afishanew/4487581/77b9e4266bc6314bae5acb2d985e7e41/orig"
+   "image": "https://avatars.mds.yandex.net/get-afishanew/4487581/77b9e4266bc6314bae5acb2d985e7e41/orig",
+   "openNow": false
   },
   {
    "id": "da6b57bc4486013f",
@@ -1531,6 +1398,7 @@
    "booking": "https://tickets.muzcomedy.ru/ru/performance/4071/",
    "source": "Театр музыкальной комедии",
    "image": null,
+   "openNow": false,
    "mergedFrom": [
     "Театр музыкальной комедии"
    ]
@@ -1550,7 +1418,8 @@
    "url": "https://vk.com/wall-25787631_39249",
    "booking": "https://vk.ru/club241895975|предварительной",
    "source": "VK visitpetersburg",
-   "image": null
+   "image": null,
+   "openNow": false
   },
   {
    "id": "deebc3e30e30daaa",
@@ -1567,7 +1436,8 @@
    "url": "https://vk.com/wall-75348244_371262",
    "booking": null,
    "source": "VK afichaspb",
-   "image": null
+   "image": null,
+   "openNow": false
   },
   {
    "id": "64202a7372c37613",
@@ -1584,7 +1454,8 @@
    "url": "https://vk.com/wall-33598432_162914",
    "booking": null,
    "source": "VK nbrod",
-   "image": null
+   "image": null,
+   "openNow": false
   },
   {
    "id": "a84ce5874b2ff85f",
@@ -1601,7 +1472,8 @@
    "url": "https://vk.com/wall-33598432_162923",
    "booking": null,
    "source": "VK nbrod",
-   "image": null
+   "image": null,
+   "openNow": false
   },
   {
    "id": "3b6ef4782b39c6f9",
@@ -1618,7 +1490,8 @@
    "url": "https://vk.com/wall-64834011_278952",
    "booking": null,
    "source": "VK 1afishaspb",
-   "image": null
+   "image": null,
+   "openNow": false
   },
   {
    "id": "95fc0eade18aa5f4",
@@ -1635,7 +1508,8 @@
    "url": "https://vk.com/wall-40766972_314163",
    "booking": null,
    "source": "VK piter_tomorrow",
-   "image": null
+   "image": null,
+   "openNow": false
   },
   {
    "id": "f57bae660f7e9c4f",
@@ -1652,7 +1526,8 @@
    "url": "https://vk.com/wall-178613088_87553",
    "booking": null,
    "source": "VK afishaspbfree",
-   "image": null
+   "image": null,
+   "openNow": false
   },
   {
    "id": "9dba9f0978f3229d",
@@ -1669,7 +1544,8 @@
    "url": "https://casalatindance.com/parties/milonga-praktika",
    "booking": null,
    "source": "Casa Latina",
-   "image": "https://casalatindance.com/uploads/parties/milonga_praktika.jpg"
+   "image": "https://casalatindance.com/uploads/parties/milonga_praktika.jpg",
+   "openNow": false
   },
   {
    "id": "cf45d6f88f75f495",
@@ -1686,7 +1562,8 @@
    "url": "https://casalatindance.com/parties/friendly-party",
    "booking": null,
    "source": "Casa Latina",
-   "image": "https://casalatindance.com/uploads/FriendlyParty/eo285inbj5RQNR4i9Hfxn-cOWg-wo0LOeii8hVdjln5p4hJTmgog1Nfx8AldpDP_voKBGD3op8tN5HKal71OnUnZ.jpg"
+   "image": "https://casalatindance.com/uploads/FriendlyParty/eo285inbj5RQNR4i9Hfxn-cOWg-wo0LOeii8hVdjln5p4hJTmgog1Nfx8AldpDP_voKBGD3op8tN5HKal71OnUnZ.jpg",
+   "openNow": false
   },
   {
    "id": "505fcff05fd69850",
@@ -1703,7 +1580,8 @@
    "url": "https://afisha.yandex.ru/saint-petersburg/concert/sanpete-specialists-noisy-river",
    "booking": null,
    "source": "Яндекс Афиша",
-   "image": "https://avatars.mds.yandex.net/get-afishanew/31447/f3784f114ace10b54daee64dc01ca0dc/orig"
+   "image": "https://avatars.mds.yandex.net/get-afishanew/31447/f3784f114ace10b54daee64dc01ca0dc/orig",
+   "openNow": false
   },
   {
    "id": "104f352cde53448b",
@@ -1720,7 +1598,8 @@
    "url": "https://afisha.yandex.ru/saint-petersburg/concert/ansambl-sofi-shustrovoi-dzhaz-klub-igoria-butmana-spb",
    "booking": null,
    "source": "Яндекс Афиша",
-   "image": "https://avatars.mds.yandex.net/get-afishanew/4768735/de847169e7a48aa8e236f7afc52f0d23/orig"
+   "image": "https://avatars.mds.yandex.net/get-afishanew/4768735/de847169e7a48aa8e236f7afc52f0d23/orig",
+   "openNow": false
   },
   {
    "id": "23d01d20a150180a",
@@ -1737,7 +1616,8 @@
    "url": "https://vk.com/wall-124208482_209979",
    "booking": "https://spb.qtickets.events/279488-vstrecha-biznes-kluba-sibiryak",
    "source": "VK",
-   "image": null
+   "image": null,
+   "openNow": false
   },
   {
    "id": "3d6b71a61b428a12",
@@ -1754,7 +1634,8 @@
    "url": "https://muzcomedy.ru/playbill/playbill/2026/december/8/princessa_cirka1/",
    "booking": "https://tickets.muzcomedy.ru/ru/performance/4063/",
    "source": "Театр музыкальной комедии",
-   "image": null
+   "image": null,
+   "openNow": false
   },
   {
    "id": "e4a27c8c2e117461",
@@ -1771,7 +1652,8 @@
    "url": "https://muzcomedy.ru/playbill/playbill/2026/december/9/the_bat1/",
    "booking": "https://tickets.muzcomedy.ru/ru/performance/4073/",
    "source": "Театр музыкальной комедии",
-   "image": null
+   "image": null,
+   "openNow": false
   },
   {
    "id": "01e2d31b39d37967",
@@ -1788,7 +1670,8 @@
    "url": "https://afisha.yandex.ru/saint-petersburg/concert/cardinparis",
    "booking": null,
    "source": "Яндекс Афиша",
-   "image": "https://avatars.mds.yandex.net/get-afishanew/5109582/ed4c13c081558120d0ab45068feea7f6/orig"
+   "image": "https://avatars.mds.yandex.net/get-afishanew/5109582/ed4c13c081558120d0ab45068feea7f6/orig",
+   "openNow": false
   },
   {
    "id": "6730d374ae15b7bd",
@@ -1805,7 +1688,8 @@
    "url": "https://afisha.yandex.ru/saint-petersburg/concert/code80",
    "booking": null,
    "source": "Яндекс Афиша",
-   "image": "https://avatars.mds.yandex.net/get-afishanew/5109582/5e502f27b473c6d7a0a918bdb4cbedf2/orig"
+   "image": "https://avatars.mds.yandex.net/get-afishanew/5109582/5e502f27b473c6d7a0a918bdb4cbedf2/orig",
+   "openNow": false
   },
   {
    "id": "565c3611ad7379ef",
@@ -1822,7 +1706,8 @@
    "url": "https://muzcomedy.ru/playbill/playbill/2026/december/11/kabare1/",
    "booking": "https://tickets.muzcomedy.ru/ru/performance/4052/",
    "source": "Театр музыкальной комедии",
-   "image": null
+   "image": null,
+   "openNow": false
   },
   {
    "id": "fad4725e3ad2e954",
@@ -1839,7 +1724,8 @@
    "url": "https://vk.com/wall-75348244_371272",
    "booking": "https://vk.ru/danceinsightstudio",
    "source": "VK afichaspb",
-   "image": null
+   "image": null,
+   "openNow": false
   },
   {
    "id": "d4a37ff47b9a72c4",
@@ -1856,7 +1742,8 @@
    "url": "https://vk.com/wall-37579890_457746",
    "booking": null,
    "source": "VK piter_events",
-   "image": null
+   "image": null,
+   "openNow": false
   },
   {
    "id": "f0f7e887856d55cc",
@@ -1873,7 +1760,8 @@
    "url": "https://vk.com/wall-23511752_110022",
    "booking": null,
    "source": "VK mk_spb",
-   "image": null
+   "image": null,
+   "openNow": false
   },
   {
    "id": "f982c51f5848af81",
@@ -1890,7 +1778,8 @@
    "url": "https://vk.com/wall-173505101_1786",
    "booking": null,
    "source": "VK",
-   "image": null
+   "image": null,
+   "openNow": false
   },
   {
    "id": "f949d360cc8f1e05",
@@ -1907,7 +1796,8 @@
    "url": "https://muzcomedy.ru/playbill/playbill/2026/december/12/summer_of_love1/",
    "booking": "https://tickets.muzcomedy.ru/ru/performance/4053/",
    "source": "Театр музыкальной комедии",
-   "image": null
+   "image": null,
+   "openNow": false
   },
   {
    "id": "fe50dd58a3cbbd7e",
@@ -1924,7 +1814,8 @@
    "url": "https://afisha.yandex.ru/saint-petersburg/concert/sting-dzhazovyi-tribiut-pri-svechakh-v-starinnom-sobore",
    "booking": null,
    "source": "Яндекс Афиша",
-   "image": "https://avatars.mds.yandex.net/get-afishanew/5098259/8582575c3edbc3c1333db72aacd31861/orig"
+   "image": "https://avatars.mds.yandex.net/get-afishanew/5098259/8582575c3edbc3c1333db72aacd31861/orig",
+   "openNow": false
   },
   {
    "id": "ce519a879f737923",
@@ -1941,7 +1832,8 @@
    "url": "https://afisha.yandex.ru/saint-petersburg/concert/marakesh-tour",
    "booking": null,
    "source": "Яндекс Афиша",
-   "image": "https://avatars.mds.yandex.net/get-afishanew/5109582/2825a149f62c9a6f33191fa8ac49e42e/orig"
+   "image": "https://avatars.mds.yandex.net/get-afishanew/5109582/2825a149f62c9a6f33191fa8ac49e42e/orig",
+   "openNow": false
   },
   {
    "id": "d9a81c4398be6e0f",
@@ -1958,7 +1850,8 @@
    "url": "https://afisha.yandex.ru/saint-petersburg/concert/dva-geniya-bakh-i-tariverdiyev",
    "booking": null,
    "source": "Яндекс Афиша",
-   "image": "https://avatars.mds.yandex.net/get-afishanew/5098259/dd9a2e45a180a8b7d8d113c0ed6a3471/orig"
+   "image": "https://avatars.mds.yandex.net/get-afishanew/5098259/dd9a2e45a180a8b7d8d113c0ed6a3471/orig",
+   "openNow": false
   },
   {
    "id": "4ec55d961526cbf1",
@@ -1975,7 +1868,8 @@
    "url": "https://muzcomedy.ru/playbill/playbill/2026/december/13/baroness_lili1/",
    "booking": "https://tickets.muzcomedy.ru/ru/performance/4054/",
    "source": "Театр музыкальной комедии",
-   "image": null
+   "image": null,
+   "openNow": false
   },
   {
    "id": "551cdeedb44d4d12",
@@ -1992,7 +1886,8 @@
    "url": "https://afisha.yandex.ru/saint-petersburg/sport/hockey-khl-shankhai-dregons-lokomotiv",
    "booking": null,
    "source": "Яндекс Афиша",
-   "image": "https://avatars.mds.yandex.net/get-afishanew/14837015/bbf5e73d12464d47ee38a0ff5aa0a23f/orig"
+   "image": "https://avatars.mds.yandex.net/get-afishanew/14837015/bbf5e73d12464d47ee38a0ff5aa0a23f/orig",
+   "openNow": false
   },
   {
    "id": "bb386e557d4bbb79",
@@ -2009,7 +1904,8 @@
    "url": "https://vk.com/wall-33598432_162926",
    "booking": "https://vk.cc/d4vzq1",
    "source": "VK nbrod",
-   "image": null
+   "image": null,
+   "openNow": false
   },
   {
    "id": "566aec8d6ac5e5a3",
@@ -2026,7 +1922,8 @@
    "url": "https://afisha.yandex.ru/saint-petersburg/sport/basketball-zenit-lokomotiv-kuban",
    "booking": null,
    "source": "Яндекс Афиша",
-   "image": "https://avatars.mds.yandex.net/get-afishanew/23222/1bb91fa8f34ec692c1b7681936093b7f/orig"
+   "image": "https://avatars.mds.yandex.net/get-afishanew/23222/1bb91fa8f34ec692c1b7681936093b7f/orig",
+   "openNow": false
   },
   {
    "id": "3ae0c71a37282505",
@@ -2043,7 +1940,8 @@
    "url": "https://afisha.yandex.ru/saint-petersburg/concert/b-a-c-h-stena",
    "booking": null,
    "source": "Яндекс Афиша",
-   "image": "https://avatars.mds.yandex.net/get-afishanew/14837015/29e76b0c4fece4523586beeec1bb52d6/orig"
+   "image": "https://avatars.mds.yandex.net/get-afishanew/14837015/29e76b0c4fece4523586beeec1bb52d6/orig",
+   "openNow": false
   },
   {
    "id": "4ceafe868cf56972",
@@ -2060,7 +1958,8 @@
    "url": "https://muzcomedy.ru/playbill/playbill/2026/december/18/myunhgauzen_russkaya_igra/",
    "booking": "https://tickets.muzcomedy.ru/ru/performance/4077/",
    "source": "Театр музыкальной комедии",
-   "image": null
+   "image": null,
+   "openNow": false
   },
   {
    "id": "bad3e206b9d15368",
@@ -2078,6 +1977,7 @@
    "booking": "https://tickets.muzcomedy.ru/ru/performance/4080/",
    "source": "Театр музыкальной комедии",
    "image": null,
+   "openNow": false,
    "mergedFrom": [
     "Театр музыкальной комедии"
    ]
@@ -2097,7 +1997,8 @@
    "url": "https://vk.com/wall-33598432_162938",
    "booking": "https://vk.cc/d4wghZ",
    "source": "VK nbrod",
-   "image": null
+   "image": null,
+   "openNow": false
   },
   {
    "id": "01852eaa5d65da85",
@@ -2114,7 +2015,8 @@
    "url": "https://afisha.yandex.ru/saint-petersburg/concert/feodoq-kh-letie-krasnogo-feodoka",
    "booking": null,
    "source": "Яндекс Афиша",
-   "image": "https://avatars.mds.yandex.net/get-afishanew/18327892/c56a226b377893dc1a547556cc4c3108/orig"
+   "image": "https://avatars.mds.yandex.net/get-afishanew/18327892/c56a226b377893dc1a547556cc4c3108/orig",
+   "openNow": false
   },
   {
    "id": "22a988a0263ad463",
@@ -2132,6 +2034,7 @@
    "booking": "https://tickets.muzcomedy.ru/ru/performance/4081/",
    "source": "Театр музыкальной комедии",
    "image": null,
+   "openNow": false,
    "mergedFrom": [
     "Театр музыкальной комедии"
    ]
@@ -2151,7 +2054,8 @@
    "url": "https://muzcomedy.ru/playbill/playbill/2026/december/22/kapitanskaya_dochka5/",
    "booking": "https://tickets.muzcomedy.ru/ru/performance/4061/",
    "source": "Театр музыкальной комедии",
-   "image": null
+   "image": null,
+   "openNow": false
   },
   {
    "id": "dbbaf31c99e4435a",
@@ -2168,7 +2072,8 @@
    "url": "https://muzcomedy.ru/playbill/playbill/2026/december/23/kapitanskaya_dochka6/",
    "booking": "https://tickets.muzcomedy.ru/ru/performance/4062/",
    "source": "Театр музыкальной комедии",
-   "image": null
+   "image": null,
+   "openNow": false
   },
   {
    "id": "85cb425d7802cdfb",
@@ -2185,7 +2090,8 @@
    "url": "https://afisha.yandex.ru/saint-petersburg/concert/snezhnyi-vals-2026-12-24",
    "booking": null,
    "source": "Яндекс Афиша",
-   "image": "https://avatars.mds.yandex.net/get-afishanew/4395007/ae5a6cb03e0d7dcc4403c3575d1ca5dc/orig"
+   "image": "https://avatars.mds.yandex.net/get-afishanew/4395007/ae5a6cb03e0d7dcc4403c3575d1ca5dc/orig",
+   "openNow": false
   },
   {
    "id": "2a1c7dcc37e458a4",
@@ -2202,7 +2108,8 @@
    "url": "https://muzcomedy.ru/playbill/playbill/2026/december/24/the_csardas_princess1/",
    "booking": "https://tickets.muzcomedy.ru/ru/performance/4075/",
    "source": "Театр музыкальной комедии",
-   "image": null
+   "image": null,
+   "openNow": false
   },
   {
    "id": "c80d04bf17596c8d",
@@ -2219,7 +2126,8 @@
    "url": "https://muzcomedy.ru/playbill/playbill/2026/december/25/hozyajka_mednoj_gory1/",
    "booking": "https://tickets.muzcomedy.ru/ru/performance/4064/",
    "source": "Театр музыкальной комедии",
-   "image": null
+   "image": null,
+   "openNow": false
   },
   {
    "id": "3861575743919e3e",
@@ -2237,6 +2145,7 @@
    "booking": "https://tickets.muzcomedy.ru/ru/performance/4067/",
    "source": "Театр музыкальной комедии",
    "image": null,
+   "openNow": false,
    "mergedFrom": [
     "Театр музыкальной комедии"
    ]
@@ -2257,6 +2166,7 @@
    "booking": "https://tickets.muzcomedy.ru/ru/performance/4068/",
    "source": "Театр музыкальной комедии",
    "image": null,
+   "openNow": false,
    "mergedFrom": [
     "Театр музыкальной комедии"
    ]
@@ -2276,7 +2186,8 @@
    "url": "https://muzcomedy.ru/playbill/playbill/2026/december/29/stojkij_olovyannyj_soldatik1/",
    "booking": "https://tickets.muzcomedy.ru/ru/performance/4055/",
    "source": "Театр музыкальной комедии",
-   "image": null
+   "image": null,
+   "openNow": false
   },
   {
    "id": "74932e07ca73cbbb",
@@ -2293,7 +2204,8 @@
    "url": "https://muzcomedy.ru/playbill/playbill/2026/december/29/marica1/",
    "booking": "https://tickets.muzcomedy.ru/ru/performance/4076/",
    "source": "Театр музыкальной комедии",
-   "image": null
+   "image": null,
+   "openNow": false
   },
   {
    "id": "3e1879b1dfaa9124",
@@ -2310,7 +2222,8 @@
    "url": "https://afisha.yandex.ru/saint-petersburg/concert/snezhnaia-koroleva-novogodnii-muzykalnyi-spektakl-s-pesochnoi-animatsiei",
    "booking": null,
    "source": "Яндекс Афиша",
-   "image": "https://avatars.mds.yandex.net/get-afishanew/14837015/d3f71d12fe27a531677e8fafbd11cdaf/orig"
+   "image": "https://avatars.mds.yandex.net/get-afishanew/14837015/d3f71d12fe27a531677e8fafbd11cdaf/orig",
+   "openNow": false
   },
   {
    "id": "ea4d9f7934092b5a",
@@ -2327,7 +2240,8 @@
    "url": "https://afisha.yandex.ru/saint-petersburg/concert/ot-vivaldi-do-jingle-bells-tsentr-iskusstv",
    "booking": null,
    "source": "Яндекс Афиша",
-   "image": "https://avatars.mds.yandex.net/get-afishanew/5109582/6ee858ef14978a47a5ba98a2abe9528d/orig"
+   "image": "https://avatars.mds.yandex.net/get-afishanew/5109582/6ee858ef14978a47a5ba98a2abe9528d/orig",
+   "openNow": false
   },
   {
    "id": "3dfd99549674726b",
@@ -2345,6 +2259,7 @@
    "booking": "https://tickets.muzcomedy.ru/ru/performance/4057/",
    "source": "Театр музыкальной комедии",
    "image": null,
+   "openNow": false,
    "mergedFrom": [
     "Театр музыкальной комедии"
    ]
@@ -2364,7 +2279,8 @@
    "url": "https://muzcomedy.ru/playbill/playbill/2026/december/30/the_bat2/",
    "booking": "https://tickets.muzcomedy.ru/ru/performance/4074/",
    "source": "Театр музыкальной комедии",
-   "image": null
+   "image": null,
+   "openNow": false
   },
   {
    "id": "64b2d2192db5e746",
@@ -2381,7 +2297,8 @@
    "url": "https://afisha.yandex.ru/saint-petersburg/concert/roial-pod-zvezdami-rozhdestvenskaia-muzyka-iz-kino-planetarii-spb",
    "booking": null,
    "source": "Яндекс Афиша",
-   "image": "https://avatars.mds.yandex.net/get-afishanew/14837015/d4a458ab25cc479234911d290553a181/orig"
+   "image": "https://avatars.mds.yandex.net/get-afishanew/14837015/d4a458ab25cc479234911d290553a181/orig",
+   "openNow": false
   },
   {
    "id": "546d8deb1a221c0e",
@@ -2399,6 +2316,7 @@
    "booking": "https://tickets.muzcomedy.ru/ru/performance/4082/",
    "source": "Театр музыкальной комедии",
    "image": null,
+   "openNow": false,
    "mergedFrom": [
     "Театр музыкальной комедии",
     "Театр музыкальной комедии"
@@ -2419,7 +2337,8 @@
    "url": "https://afisha.yandex.ru/saint-petersburg/concert/frenk-sinatra-novogodnii-kontsert-s-ekskursiei",
    "booking": null,
    "source": "Яндекс Афиша",
-   "image": "https://avatars.mds.yandex.net/get-afishanew/5109582/bfa9077e4b4b437e2a7c9295ca286619/orig"
+   "image": "https://avatars.mds.yandex.net/get-afishanew/5109582/bfa9077e4b4b437e2a7c9295ca286619/orig",
+   "openNow": false
   }
  ]
 }
