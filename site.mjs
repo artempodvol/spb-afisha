@@ -634,6 +634,31 @@ function page(items) {
     .mobile-bar .chip { width:100%; justify-content:center; padding:14px; background:var(--ink);
                         color:#fff; border-color:var(--ink); box-shadow:0 8px 24px rgba(0,0,0,.18); }
   }
+
+  .plan-btn { border:1px solid var(--line); background:#fff; color:var(--ink); border-radius:9px;
+              padding:8px 12px; font:600 13px "Inter",sans-serif; cursor:pointer; white-space:nowrap;
+              transition:background .2s, color .2s, border-color .2s; }
+  .plan-btn:hover { background:var(--chip); }
+  .plan-btn[aria-pressed="true"] { background:var(--accent-soft); border-color:transparent; color:var(--accent); }
+  .plans-head { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+  .plans-head h2 { margin:0; }
+  .plans-cal { margin:14px 0 16px; }
+  .cal-head { display:flex; align-items:center; gap:8px; font:600 14px "Inter",sans-serif; margin-bottom:10px; }
+  .cal-head span { flex:1; text-align:center; text-transform:capitalize; }
+  .cal-grid { display:grid; grid-template-columns:repeat(7,1fr); gap:4px; }
+  .cal-dow { font:600 11px "Inter",sans-serif; color:var(--soft); text-align:center; padding-bottom:4px; }
+  .cal-day { height:36px; display:flex; align-items:center; justify-content:center; border-radius:8px;
+             border:1px solid transparent; font:13px "Inter",sans-serif; color:var(--ink); }
+  .cal-day.has-plan { background:var(--accent-soft); color:var(--accent); font-weight:600; }
+  .cal-day.today { border-color:var(--accent); }
+  .cal-day.empty { color:transparent; }
+  .plans-list { display:flex; flex-direction:column; gap:8px; max-height:220px; overflow:auto; }
+  .plan-row { display:flex; align-items:center; gap:10px; border:1px solid var(--line); border-radius:10px; padding:8px 10px; }
+  .plan-when { font:600 12px "Inter",sans-serif; color:var(--accent); white-space:nowrap; }
+  .plan-title { flex:1; min-width:0; font:14px "Inter",sans-serif; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .plans-empty { color:var(--muted); font:14px "Inter",sans-serif; margin:4px 0; }
+  .plans-actions { display:flex; gap:8px; flex-wrap:wrap; margin-top:16px; }
+  .plans-note { font:12px "Inter",sans-serif; color:var(--muted); min-height:16px; margin:10px 0 0; }
 </style>
 <header>
   <a class="brand" href="#top" aria-label="Афиша Петербурга — на главную">
@@ -645,7 +670,7 @@ function page(items) {
     <input type="search" id="qTop" aria-label="Поиск событий" placeholder="Найти событие, место или адрес">
   </div>
   <div class="header-actions">
-    <button class="chip" id="favToggle" aria-pressed="false" aria-label="Только избранное">♥ Избранное</button>
+    <button class="chip" id="plansToggle" aria-label="Мои планы">Сходить · <span id="plansCount">0</span></button>
     <button class="chip" id="pairOpen">Подобрать на двоих</button>
     <button class="chip" id="settingsToggle" aria-expanded="false" aria-controls="settings">Настройки</button>
     <button class="chip" id="hiddenToggle" aria-pressed="false">Скрытые</button>
@@ -723,6 +748,21 @@ function page(items) {
     </div>
   </form>
 </dialog>
+
+<dialog id="plansDialog" aria-labelledby="plansTitle">
+  <div class="plans-head">
+    <h2 id="plansTitle">Мои планы</h2>
+    <button type="button" class="icon-btn" id="plansClose" aria-label="Закрыть">✕</button>
+  </div>
+  <div class="plans-cal" id="plansCal"></div>
+  <div class="plans-list" id="plansList"></div>
+  <div class="plans-actions">
+    <button type="button" class="chip primary" id="plansIcs">В календарь (.ics)</button>
+    <button type="button" class="chip" id="plansCopy">Скопировать для MAX</button>
+    <button type="button" class="chip" id="plansTelegram">В Telegram</button>
+  </div>
+  <p class="plans-note" id="plansNote" role="status"></p>
+</dialog>
 <footer>Собрано автоматически. Время и цены — по данным площадок; перед выходом сверяйтесь со ссылкой.<br><a href="sources.html">Источники</a> · <a href="https://github.com/artempodvol/spb-afisha">Исходники и правила отбора</a></footer>
 <script>
 const EVENTS = ${data};
@@ -732,10 +772,10 @@ const CAT_LABELS = ${JSON.stringify(CATEGORY_LABELS)};
 const GENRES = ${JSON.stringify(GENRES)};
 const list = document.getElementById('list');
 const q = document.getElementById('q');
-const state = { range: 'week', cats: new Set(), text: '', byTaste: false, freeOnly: false, sort: 'date', favOnly: false, view: 'grid', genre: null };
-const FAV_KEY = 'afisha-favorites';
+const state = { range: 'week', cats: new Set(), text: '', byTaste: false, freeOnly: false, sort: 'date', plansOnly: false, view: 'grid', genre: null };
+const PLAN_KEY = 'afisha-plans';
 const VIEW_KEY = 'afisha-view';
-let favorites = readFavorites();
+let plans = readPlans();
 
 function applyView(view) {
   state.view = view === 'list' ? 'list' : 'grid';
@@ -797,7 +837,7 @@ function visible() {
     if (state.freeOnly && !e.free) return false;
     if (state.cats.size && !state.cats.has(e.category)) return false;
     if (state.genre && (e.category !== 'concert' || !(e.genres || []).includes(state.genre))) return false;
-    if (state.favOnly && !favorites.has(e.id)) return false;
+    if (state.plansOnly && !plans.has(e.id)) return false;
     // «Выключено» ползунком — категория исчезает со страницы
     if (weightOf(e.category) <= 1) return false;
     if (state.text) {
@@ -872,7 +912,7 @@ function cardFor(event) {
     Object.entries(rating.criteria).map(([key, part]) =>
       '<div>' + esc(labels[key]) + ' · ' + esc(part.points) + '/' + esc(part.max) +
       ' · ' + esc(part.note) + '</div>').join('') + '</details>' : '';
-  const isFav = favorites.has(event.id);
+  const inPlans = plans.has(event.id);
   return '<article class="card" id="' + esc(event.id) + '">' + coverFor(event) +
     '<div class="body">' +
       '<div class="when">' + esc(when) + '</div>' +
@@ -885,8 +925,8 @@ function cardFor(event) {
       breakdown +
       '<div class="foot"><span class="price">' + esc(priceText(event)) + '</span>' +
         '<div class="card-actions">' +
-          '<button type="button" class="icon-btn" data-fav="' + esc(event.id) + '" aria-pressed="' + String(isFav) +
-            '" aria-label="' + (isFav ? 'Убрать из избранного' : 'В избранное') + '">♥</button>' +
+          '<button type="button" class="plan-btn" data-plan="' + esc(event.id) + '" aria-pressed="' + String(inPlans) +
+            '">' + (inPlans ? 'В планах ✓' : 'Сходить') + '</button>' +
           '<button type="button" class="icon-btn" data-share="' + esc(event.id) + '" aria-label="Поделиться событием">↗</button>' +
           (link ? '<a class="cta" href="' + esc(link) + '" target="_blank" rel="noopener noreferrer">Подробнее →</a>'
                 : booking ? '<a class="cta" href="' + esc(booking) + '" target="_blank" rel="noopener noreferrer">Билеты →</a>' : '') +
@@ -930,7 +970,7 @@ function activeFilterChips() {
   for (const category of state.cats) chips.push(['cat:' + category, CAT_LABELS[category] || category]);
   if (state.text) chips.push(['text', '«' + state.text + '»']);
   if (state.genre) chips.push(['genre', 'Жанр: ' + (GENRES[state.genre] || state.genre)]);
-  if (state.favOnly) chips.push(['fav', 'Избранное']);
+  if (state.plansOnly) chips.push(['plans', 'Мои планы']);
   host.innerHTML = chips.map(([key, label]) =>
     '<button type="button" class="chip" data-clear="' + esc(key) + '" aria-label="Убрать фильтр ' + esc(label) + '">' +
     esc(label) + ' ✕</button>').join('');
@@ -1070,13 +1110,14 @@ document.getElementById('resetFilters').onclick = () => {
   state.cats.clear();
   state.genre = null;
   state.freeOnly = false;
-  state.favOnly = false;
+  state.plansOnly = false;
   state.text = '';
   state.sort = 'date';
   document.querySelectorAll('[data-range]').forEach(button =>
     button.setAttribute('aria-pressed', String(button.dataset.range === 'week')));
   document.getElementById('freeOnly').setAttribute('aria-pressed', 'false');
-  document.getElementById('favToggle').setAttribute('aria-pressed', 'false');
+  document.getElementById('plansToggle').setAttribute('aria-pressed', 'false');
+  updatePlansCount();
   document.getElementById('sortBy').value = 'date';
   applySearch('');
   buildCategories();
@@ -1084,11 +1125,7 @@ document.getElementById('resetFilters').onclick = () => {
   render();
 };
 
-document.getElementById('favToggle').onclick = (event) => {
-  state.favOnly = !state.favOnly;
-  event.currentTarget.setAttribute('aria-pressed', String(state.favOnly));
-  render();
-};
+document.getElementById('plansToggle').onclick = () => { renderPlans(); plansDialog.showModal(); };
 
 document.getElementById('openFilters').onclick = () => document.body.classList.add('drawer-open');
 document.getElementById('closeFilters').onclick = () => document.body.classList.remove('drawer-open');
@@ -1098,7 +1135,7 @@ document.getElementById('activeChips').addEventListener('click', (event) => {
   if (!button) return;
   const key = button.dataset.clear;
   if (key === 'free') state.freeOnly = false;
-  else if (key === 'fav') state.favOnly = false;
+  else if (key === 'plans') state.plansOnly = false;
   else if (key === 'text') { state.text = ''; q.value = ''; qTop.value = ''; }
   else if (key === 'range') {
     state.range = 'all';
@@ -1119,11 +1156,12 @@ document.getElementById('hiddenToggle').onclick = event => {
   render();
 };
 list.addEventListener('click', event => {
-  const favButton = event.target.closest('button[data-fav]');
-  if (favButton) {
-    const id = favButton.dataset.fav;
-    if (favorites.has(id)) favorites.delete(id); else favorites.add(id);
-    writeFavorites();
+  const planButton = event.target.closest('button[data-plan]');
+  if (planButton) {
+    const id = planButton.dataset.plan;
+    if (plans.has(id)) plans.delete(id); else plans.add(id);
+    writePlans();
+    updatePlansCount();
     render();
     return;
   }
@@ -1141,17 +1179,180 @@ list.addEventListener('click', event => {
   render();
 });
 
-function readFavorites() {
+function readPlans() {
   try {
-    const raw = localStorage.getItem(FAV_KEY);
+    const raw = localStorage.getItem(PLAN_KEY);
     const list = raw ? JSON.parse(raw) : [];
     return new Set(Array.isArray(list) ? list : []);
   } catch (error) { return new Set(); }
 }
 
-function writeFavorites() {
-  try { localStorage.setItem(FAV_KEY, JSON.stringify([...favorites])); } catch (error) { /* приватный режим */ }
+function writePlans() {
+  try { localStorage.setItem(PLAN_KEY, JSON.stringify([...plans])); } catch (error) { /* приватный режим */ }
 }
+
+function updatePlansCount() {
+  const counter = document.getElementById('plansCount');
+  if (counter) counter.textContent = String(plans.size);
+}
+
+const plansDialog = document.getElementById('plansDialog');
+const plansList = document.getElementById('plansList');
+const plansCal = document.getElementById('plansCal');
+const plansNote = document.getElementById('plansNote');
+let calMonth = new Date();
+
+function plansEvents() {
+  return EVENTS.filter(event => plans.has(event.id))
+    .sort((a, b) => Date.parse(a.start) - Date.parse(b.start));
+}
+
+function renderPlansCalendar(chosen) {
+  const byDay = new Map();
+  for (const event of chosen) {
+    const key = dayKey(msk(event.start));
+    byDay.set(key, (byDay.get(key) || 0) + 1);
+  }
+  const first = new Date(calMonth.getFullYear(), calMonth.getMonth(), 1);
+  const offset = (first.getDay() + 6) % 7;
+  const total = new Date(calMonth.getFullYear(), calMonth.getMonth() + 1, 0).getDate();
+  const monthName = new Intl.DateTimeFormat('ru-RU', { month: 'long', year: 'numeric' }).format(first);
+  const dow = ['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Вс'].map(day => '<div class="cal-dow">' + day + '</div>').join('');
+  let cells = '';
+  for (let i = 0; i < offset; i += 1) cells += '<div class="cal-day empty"></div>';
+  for (let day = 1; day <= total; day += 1) {
+    const key = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Moscow' })
+      .format(new Date(calMonth.getFullYear(), calMonth.getMonth(), day, 12));
+    const count = byDay.get(key) || 0;
+    const today = key === dayKey(new Date()) ? ' today' : '';
+    cells += '<div class="cal-day' + (count ? ' has-plan' : '') + today + '" title="' +
+      (count ? 'Планов: ' + count : '') + '">' + day + '</div>';
+  }
+  plansCal.innerHTML = '<div class="cal-head"><button type="button" class="icon-btn" id="calPrev" aria-label="Предыдущий месяц">‹</button>' +
+    '<span>' + esc(monthName) + '</span>' +
+    '<button type="button" class="icon-btn" id="calNext" aria-label="Следующий месяц">›</button></div>' +
+    '<div class="cal-grid">' + dow + cells + '</div>';
+  document.getElementById('calPrev').onclick = () => { calMonth = new Date(calMonth.getFullYear(), calMonth.getMonth() - 1, 1); renderPlans(); };
+  document.getElementById('calNext').onclick = () => { calMonth = new Date(calMonth.getFullYear(), calMonth.getMonth() + 1, 1); renderPlans(); };
+}
+
+function renderPlans() {
+  updatePlansCount();
+  const chosen = plansEvents();
+  renderPlansCalendar(chosen);
+  plansList.innerHTML = chosen.length ? chosen.map(event =>
+    '<div class="plan-row">' +
+      '<span class="plan-when">' + esc(dayLabel(msk(event.start))) + ', ' + esc(timeLabel(msk(event.start))) + '</span>' +
+      '<span class="plan-title">' + esc(event.title) + '</span>' +
+      '<button type="button" class="icon-btn" data-plan-remove="' + esc(event.id) + '" aria-label="Убрать из планов">✕</button>' +
+    '</div>').join('')
+    : '<p class="plans-empty">Пока пусто. Нажмите «Сходить» на карточке — событие появится здесь и в календаре.</p>';
+  plansNote.textContent = chosen.length ? 'Событий в планах: ' + chosen.length : '';
+}
+
+function icsStamp(value) {
+  return new Date(value).toISOString().slice(0, 19).replace(/-/g, '').replace(/:/g, '') + 'Z';
+}
+
+function icsText(value) {
+  const BS = String.fromCharCode(92);
+  const text = String(value == null ? '' : value);
+  return text.split(BS).join(BS + BS)
+    .split(';').join(BS + ';')
+    .split(',').join(BS + ',')
+    .split(String.fromCharCode(13)).join(BS + 'n')
+    .split(String.fromCharCode(10)).join(BS + 'n');
+}
+
+function buildIcs(list) {
+  const lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Afisha SPb//RU', 'CALSCALE:GREGORIAN'];
+  for (const event of list) {
+    lines.push('BEGIN:VEVENT');
+    lines.push('UID:' + event.id + '@spb-afisha');
+    lines.push('DTSTAMP:' + icsStamp(new Date()));
+    lines.push('DTSTART:' + icsStamp(event.start));
+    const end = event.finish || new Date(Date.parse(event.start) + 2 * 3600e3).toISOString();
+    lines.push('DTEND:' + icsStamp(end));
+    lines.push('SUMMARY:' + icsText(event.title));
+    const place = [event.venue, event.address].filter(Boolean).join(', ');
+    if (place) lines.push('LOCATION:' + icsText(place));
+    const description = [event.summary, event.url].filter(Boolean).join(String.fromCharCode(10));
+    if (description) lines.push('DESCRIPTION:' + icsText(description));
+    if (event.url) lines.push('URL:' + event.url);
+    lines.push('END:VEVENT');
+  }
+  lines.push('END:VCALENDAR');
+  return lines.join(String.fromCharCode(13, 10));
+}
+
+function downloadIcs(list) {
+  const blob = new Blob([buildIcs(list)], { type: 'text/calendar;charset=utf-8' });
+  const link = document.createElement('a');
+  link.href = URL.createObjectURL(blob);
+  link.download = 'afisha-plans.ics';
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+}
+
+function plansText(list) {
+  const NL = String.fromCharCode(10);
+  return 'Мои планы (' + list.length + '):' + list.map(event =>
+    NL + '• ' + dayLabel(msk(event.start)) + ', ' + timeLabel(msk(event.start)) + ' — ' + event.title +
+    (event.venue ? ', ' + event.venue : '') + (event.url ? NL + '  ' + event.url : '')).join('');
+}
+
+async function notifyMax(text) {
+  try {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 1800);
+    const response = await fetch('http://127.0.0.1:8787/plan', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ text }),
+      signal: controller.signal,
+    });
+    clearTimeout(timer);
+    return response.ok;
+  } catch (error) {
+    return false;
+  }
+}
+
+document.getElementById('plansClose').onclick = () => plansDialog.close();
+document.getElementById('plansIcs').onclick = () => {
+  const list = plansEvents();
+  if (!list.length) { plansNote.textContent = 'Сначала добавьте события кнопкой «Сходить».'; return; }
+  downloadIcs(list);
+  plansNote.textContent = 'Файл .ics скачан — откройте его в календаре.';
+};
+document.getElementById('plansCopy').onclick = async () => {
+  const list = plansEvents();
+  if (!list.length) { plansNote.textContent = 'Сначала добавьте события кнопкой «Сходить».'; return; }
+  const text = plansText(list);
+  let copied = false;
+  try { await navigator.clipboard.writeText(text); copied = true; } catch (error) { copied = false; }
+  const sent = await notifyMax(text);
+  plansNote.textContent = sent
+    ? 'Отправлено в бот MAX' + (copied ? ' и скопировано.' : '.')
+    : (copied ? 'Скопировано. Чтобы бот MAX прислал сообщение, запустите локально: node tools/plan-relay.mjs'
+              : 'Не удалось скопировать — откройте сайт по https.');
+};
+document.getElementById('plansTelegram').onclick = () => {
+  const list = plansEvents();
+  if (!list.length) { plansNote.textContent = 'Сначала добавьте события кнопкой «Сходить».'; return; }
+  const url = 'https://t.me/share/url?url=' + encodeURIComponent(location.href.split('#')[0]) +
+    '&text=' + encodeURIComponent(plansText(list));
+  window.open(url, '_blank', 'noopener');
+};
+plansList.addEventListener('click', (event) => {
+  const button = event.target.closest('[data-plan-remove]');
+  if (!button) return;
+  plans.delete(button.dataset.planRemove);
+  writePlans();
+  renderPlans();
+  render();
+});
+updatePlansCount();
 
 async function shareEvent(id) {
   const event = EVENTS.find(item => item.id === id);
