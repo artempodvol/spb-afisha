@@ -60,6 +60,14 @@ function Write-Log([string] $message) {
 }
 
 try {
+    # Токен нужен уже синхронизации реакций, а не только публикации.
+    $secret = Join-Path $env:LOCALAPPDATA 'MaxChatPublisher/token.dpapi'
+    if (-not $env:MAX_BOT_TOKEN -and (Test-Path -LiteralPath $secret)) {
+        $secure = (Get-Content -LiteralPath $secret -Raw).Trim() | ConvertTo-SecureString
+        $env:MAX_BOT_TOKEN = [System.Net.NetworkCredential]::new('', $secure).Password
+    }
+    if (-not $env:MAX_BOT_TOKEN) { throw 'Нет токена MAX (переменная MAX_BOT_TOKEN или token.dpapi).' }
+
     Write-Log 'Синхронизация реакций из MAX'
     try {
         $syncOutput = & $node (Join-Path $PSScriptRoot 'feedback-sync.mjs') 2>&1
@@ -131,13 +139,6 @@ try {
     } catch {
         Write-Log "Не удалось обновить страницу на GitHub: $($_.Exception.Message)"
     }
-
-    $secret = Join-Path $env:LOCALAPPDATA 'MaxChatPublisher/token.dpapi'
-    if (-not $env:MAX_BOT_TOKEN -and (Test-Path -LiteralPath $secret)) {
-        $secure = (Get-Content -LiteralPath $secret -Raw).Trim() | ConvertTo-SecureString
-        $env:MAX_BOT_TOKEN = [System.Net.NetworkCredential]::new('', $secure).Password
-    }
-    if (-not $env:MAX_BOT_TOKEN) { throw 'Нет токена MAX (переменная MAX_BOT_TOKEN или token.dpapi).' }
 
     $arguments = @($parts | ForEach-Object { $_.FullName })
     if ($image) { $arguments += @('--image', $image) }
