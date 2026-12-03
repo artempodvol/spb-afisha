@@ -49,6 +49,7 @@ const fresh = rows.map(row => ({
     summary: row.summary,
     tags: JSON.parse(row.tags || '[]').filter(tag => tag !== 'сейчас' && !/^идёт до/.test(tag)),
     openNow: JSON.parse(row.tags || '[]').includes('сейчас'),
+    checked: row.checked,
 }));
 
 // Если сбор в этот раз ничего не дал (чужая сеть, блокировка площадки),
@@ -84,7 +85,7 @@ function mergeWithPrevious(current, fromIso, toIso) {
 mkdirSync('docs', { recursive: true });
 writeFileSync(join('docs', 'events.json'), JSON.stringify({ generated: now.toISOString(), events }, null, 1), 'utf8');
 writeFileSync(join('docs', 'index.html'), page(events), 'utf8');
-writeFileSync(join('docs', 'sources.html'), sourcesPage(), 'utf8');
+writeFileSync(join('docs', 'sources.html'), sourcesPage(events), 'utf8');
 console.log(`docs/index.html: ${events.length} событий`);
 
 function escapeHtml(value) {
@@ -105,9 +106,15 @@ function sourceLink(name) {
     return null;
 }
 
-function sourcesPage() {
-    const rows = db.prepare(`SELECT source, COUNT(*) AS count, MAX(checked) AS checked
-        FROM events GROUP BY source ORDER BY count DESC`).all();
+function sourcesPage(list) {
+    const bySource = new Map();
+    for (const event of list || []) {
+        const entry = bySource.get(event.source) || { source: event.source, count: 0, checked: null };
+        entry.count += 1;
+        if (event.checked && (!entry.checked || event.checked > entry.checked)) entry.checked = event.checked;
+        bySource.set(event.source, entry);
+    }
+    const rows = [...bySource.values()].sort((a, b) => b.count - a.count);
     let registry = [];
     try {
         registry = JSON.parse(readFileSync('sources/registry.json', 'utf8')).sources || [];
@@ -177,6 +184,13 @@ function sourcesPage() {
   li a { color:var(--ink); text-decoration:none; font-weight:500; }
   li a:hover { color:var(--accent); text-decoration:underline; }
   .badge { background:#F3F4F6; color:#4B5563; border-radius:6px; padding:2px 8px; font-size:12px; }
+  .section-head { display:flex; align-items:center; gap:12px; }
+  .refresh { margin-left:auto; border:1px solid var(--line); background:#fff; color:var(--ink);
+             border-radius:9px; padding:7px 14px; font:500 13px "Inter",sans-serif; cursor:pointer;
+             transition:background .2s, opacity .2s; }
+  .refresh:hover { background:#F3F4F6; }
+  .refresh[disabled] { opacity:.55; cursor:progress; }
+  .refresh-status { margin:10px 0 0; font-size:13px; color:var(--muted); min-height:18px; }
   .rules { margin:0; padding-left:18px; color:var(--muted); }
   .rules li { display:list-item; border:0; padding:4px 0; }
   footer { color:#9CA3AF; font-size:13px; text-align:center; padding:28px 20px 40px; }
@@ -193,12 +207,15 @@ function sourcesPage() {
   <p class="lead">Афиша собирается автоматически из открытых источников — без языковых моделей
      в ежедневной цепи. Каждое событие ссылается на первоисточник.</p>
 
-  <h2>В ежедневном сборе</h2>
+  <h2 class="section-head">В ежедневном сборе
+    <button type="button" class="refresh" id="refreshSources" aria-label="Обновить перечень источников">↻ Обновить</button>
+  </h2>
   <section>
     <table>
       <thead><tr><th>Источник</th><th class="num">Событий</th><th class="num">Проверен</th></tr></thead>
-      <tbody>${rowsHtml || '<tr><td colspan="3" class="muted">Пока пусто.</td></tr>'}</tbody>
+      <tbody id="sourcesBody">${rowsHtml || '<tr><td colspan="3" class="muted">Пока пусто.</td></tr>'}</tbody>
     </table>
+    <p class="refresh-status" id="refreshStatus" role="status" aria-live="polite"></p>
   </section>
 
   <h2>Проверенные официальные площадки</h2>
@@ -217,6 +234,74 @@ function sourcesPage() {
   </section>
 </main>
 <footer>Собрано автоматически · <a href="index.html">вернуться к афише</a></footer>
+<script>
+const SOURCE_LINKS_CLIENT = ${JSON.stringify(SOURCE_LINKS)};
+
+function escHtml(value) {
+  return String(value == null ? '' : value).replace(/[&<>"]/g, function (ch) {
+    return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch];
+  });
+}
+
+function clientSourceLink(name) {
+  if (SOURCE_LINKS_CLIENT[name]) return SOURCE_LINKS_CLIENT[name];
+  if (name.indexOf('Telegram @') === 0) {
+    var slug = name.slice(10);
+    return /^[A-Za-z0-9_]+$/.test(slug) ? 'https://t.me/' + slug : null;
+  }
+  if (name.indexOf('VK ') === 0) {
+    var vk = name.slice(3);
+    return /^[A-Za-z0-9_.]+$/.test(vk) ? 'https://vk.com/' + vk : null;
+  }
+  return null;
+}
+
+function fmtChecked(iso) {
+  if (!iso) return '—';
+  var date = new Date(iso);
+  if (isNaN(date.getTime())) return '—';
+  return new Intl.DateTimeFormat('ru-RU', { timeZone: 'Europe/Moscow', day: 'numeric', month: 'short' }).format(date);
+}
+
+async function refreshSources() {
+  var button = document.getElementById('refreshSources');
+  var status = document.getElementById('refreshStatus');
+  button.disabled = true;
+  button.textContent = 'Обновляем…';
+  status.textContent = 'Запрашиваем свежие данные…';
+  try {
+    var response = await fetch('events.json?t=' + Date.now(), { cache: 'no-store' });
+    if (!response.ok) throw new Error('HTTP ' + response.status);
+    var data = await response.json();
+    var map = new Map();
+    (data.events || []).forEach(function (event) {
+      var entry = map.get(event.source) || { count: 0, checked: null };
+      entry.count += 1;
+      if (event.checked && (!entry.checked || event.checked > entry.checked)) entry.checked = event.checked;
+      map.set(event.source, entry);
+    });
+    var rows = Array.from(map.entries()).sort(function (a, b) { return b[1].count - a[1].count; });
+    document.getElementById('sourcesBody').innerHTML = rows.map(function (pair) {
+      var name = pair[0], info = pair[1];
+      var link = clientSourceLink(name);
+      var title = link
+        ? '<a href="' + escHtml(link) + '" target="_blank" rel="noopener noreferrer">' + escHtml(name) + '</a>'
+        : escHtml(name);
+      return '<tr><td>' + title + '</td><td class="num">' + info.count +
+        '</td><td class="num muted">' + fmtChecked(info.checked) + '</td></tr>';
+    }).join('') || '<tr><td colspan="3" class="muted">Пока пусто.</td></tr>';
+    status.textContent = 'Обновлено в ' + new Date().toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' }) +
+      ' · источников: ' + rows.length;
+  } catch (error) {
+    status.textContent = 'Не удалось обновить: ' + error.message + '. Попробуйте ещё раз.';
+  } finally {
+    button.disabled = false;
+    button.textContent = '↻ Обновить';
+  }
+}
+
+document.getElementById('refreshSources').addEventListener('click', refreshSources);
+</script>
 </body>
 </html>`;
 }

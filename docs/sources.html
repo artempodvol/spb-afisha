@@ -35,6 +35,13 @@
   li a { color:var(--ink); text-decoration:none; font-weight:500; }
   li a:hover { color:var(--accent); text-decoration:underline; }
   .badge { background:#F3F4F6; color:#4B5563; border-radius:6px; padding:2px 8px; font-size:12px; }
+  .section-head { display:flex; align-items:center; gap:12px; }
+  .refresh { margin-left:auto; border:1px solid var(--line); background:#fff; color:var(--ink);
+             border-radius:9px; padding:7px 14px; font:500 13px "Inter",sans-serif; cursor:pointer;
+             transition:background .2s, opacity .2s; }
+  .refresh:hover { background:#F3F4F6; }
+  .refresh[disabled] { opacity:.55; cursor:progress; }
+  .refresh-status { margin:10px 0 0; font-size:13px; color:var(--muted); min-height:18px; }
   .rules { margin:0; padding-left:18px; color:var(--muted); }
   .rules li { display:list-item; border:0; padding:4px 0; }
   footer { color:#9CA3AF; font-size:13px; text-align:center; padding:28px 20px 40px; }
@@ -51,12 +58,15 @@
   <p class="lead">Афиша собирается автоматически из открытых источников — без языковых моделей
      в ежедневной цепи. Каждое событие ссылается на первоисточник.</p>
 
-  <h2>В ежедневном сборе</h2>
+  <h2 class="section-head">В ежедневном сборе
+    <button type="button" class="refresh" id="refreshSources" aria-label="Обновить перечень источников">↻ Обновить</button>
+  </h2>
   <section>
     <table>
       <thead><tr><th>Источник</th><th class="num">Событий</th><th class="num">Проверен</th></tr></thead>
-      <tbody><tr><td><a href="https://spb.timepad.ru/" target="_blank" rel="noopener noreferrer">Timepad</a></td><td class="num">66</td><td class="num muted">3 дек.</td></tr><tr><td><a href="https://muzcomedy.ru/" target="_blank" rel="noopener noreferrer">Театр музыкальной комедии</a></td><td class="num">32</td><td class="num muted">3 дек.</td></tr><tr><td><a href="https://afisha.yandex.ru/saint-petersburg" target="_blank" rel="noopener noreferrer">Яндекс Афиша</a></td><td class="num">21</td><td class="num muted">3 дек.</td></tr><tr><td><a href="https://spb.kassir.ru/" target="_blank" rel="noopener noreferrer">Kassir.ru</a></td><td class="num">16</td><td class="num muted">3 дек.</td></tr><tr><td><a href="https://kudago.com/spb/" target="_blank" rel="noopener noreferrer">KudaGo</a></td><td class="num">11</td><td class="num muted">3 дек.</td></tr><tr><td><a href="https://vk.com/nbrod" target="_blank" rel="noopener noreferrer">VK nbrod</a></td><td class="num">10</td><td class="num muted">3 дек.</td></tr><tr><td><a href="https://avrora.spb.ru/" target="_blank" rel="noopener noreferrer">Аврора</a></td><td class="num">9</td><td class="num muted">3 дек.</td></tr><tr><td><a href="https://vk.com/" target="_blank" rel="noopener noreferrer">VK</a></td><td class="num">6</td><td class="num muted">3 дек.</td></tr><tr><td>Telegram @Маяковка. События</td><td class="num">5</td><td class="num muted">3 дек.</td></tr><tr><td><a href="https://casalatindance.com/" target="_blank" rel="noopener noreferrer">Casa Latina</a></td><td class="num">4</td><td class="num muted">3 дек.</td></tr><tr><td><a href="https://t.me/spb_muzcomedy" target="_blank" rel="noopener noreferrer">Telegram @spb_muzcomedy</a></td><td class="num">3</td><td class="num muted">3 дек.</td></tr><tr><td><a href="https://artmuza.spb.ru/" target="_blank" rel="noopener noreferrer">АРТМУЗА</a></td><td class="num">2</td><td class="num muted">3 дек.</td></tr><tr><td><a href="https://vk.com/visitpetersburg" target="_blank" rel="noopener noreferrer">VK visitpetersburg</a></td><td class="num">2</td><td class="num muted">3 дек.</td></tr><tr><td><a href="https://vk.com/piter_events" target="_blank" rel="noopener noreferrer">VK piter_events</a></td><td class="num">2</td><td class="num muted">3 дек.</td></tr><tr><td><a href="https://vk.com/afishaspbfree" target="_blank" rel="noopener noreferrer">VK afishaspbfree</a></td><td class="num">2</td><td class="num muted">3 дек.</td></tr><tr><td><a href="https://vk.com/afichaspb" target="_blank" rel="noopener noreferrer">VK afichaspb</a></td><td class="num">2</td><td class="num muted">3 дек.</td></tr><tr><td><a href="https://vk.com/1afishaspb" target="_blank" rel="noopener noreferrer">VK 1afishaspb</a></td><td class="num">2</td><td class="num muted">3 дек.</td></tr><tr><td>Telegram @По поребрику в парадную</td><td class="num">2</td><td class="num muted">3 дек.</td></tr><tr><td>Telegram @Музей истории Петербурга</td><td class="num">2</td><td class="num muted">3 дек.</td></tr><tr><td>Telegram @Музей Эрарта</td><td class="num">2</td><td class="num muted">3 дек.</td></tr><tr><td>Горбилет · Telegram</td><td class="num">1</td><td class="num muted">3 дек.</td></tr><tr><td><a href="https://vk.com/piter_tomorrow" target="_blank" rel="noopener noreferrer">VK piter_tomorrow</a></td><td class="num">1</td><td class="num muted">3 дек.</td></tr><tr><td><a href="https://vk.com/mk_spb" target="_blank" rel="noopener noreferrer">VK mk_spb</a></td><td class="num">1</td><td class="num muted">3 дек.</td></tr><tr><td><a href="https://vk.com/gorod_petergof" target="_blank" rel="noopener noreferrer">VK gorod_petergof</a></td><td class="num">1</td><td class="num muted">3 дек.</td></tr><tr><td>Telegram @Эрмитаж</td><td class="num">1</td><td class="num muted">3 дек.</td></tr><tr><td>Telegram @Русский музей</td><td class="num">1</td><td class="num muted">3 дек.</td></tr><tr><td>Telegram @Музей театра и музыки</td><td class="num">1</td><td class="num muted">3 дек.</td></tr><tr><td><a href="https://t.me/votkuda" target="_blank" rel="noopener noreferrer">Telegram @votkuda</a></td><td class="num">1</td><td class="num muted">3 дек.</td></tr></tbody>
+      <tbody id="sourcesBody"><tr><td><a href="https://spb.timepad.ru/" target="_blank" rel="noopener noreferrer">Timepad</a></td><td class="num">32</td><td class="num muted">3 дек.</td></tr><tr><td><a href="https://muzcomedy.ru/" target="_blank" rel="noopener noreferrer">Театр музыкальной комедии</a></td><td class="num">24</td><td class="num muted">3 дек.</td></tr><tr><td><a href="https://afisha.yandex.ru/saint-petersburg" target="_blank" rel="noopener noreferrer">Яндекс Афиша</a></td><td class="num">21</td><td class="num muted">3 дек.</td></tr><tr><td><a href="https://spb.kassir.ru/" target="_blank" rel="noopener noreferrer">Kassir.ru</a></td><td class="num">16</td><td class="num muted">3 дек.</td></tr><tr><td><a href="https://vk.com/nbrod" target="_blank" rel="noopener noreferrer">VK nbrod</a></td><td class="num">10</td><td class="num muted">3 дек.</td></tr><tr><td><a href="https://kudago.com/spb/" target="_blank" rel="noopener noreferrer">KudaGo</a></td><td class="num">8</td><td class="num muted">3 дек.</td></tr><tr><td><a href="https://avrora.spb.ru/" target="_blank" rel="noopener noreferrer">Аврора</a></td><td class="num">8</td><td class="num muted">3 дек.</td></tr><tr><td><a href="https://vk.com/" target="_blank" rel="noopener noreferrer">VK</a></td><td class="num">6</td><td class="num muted">3 дек.</td></tr><tr><td>Telegram @Маяковка. События</td><td class="num">4</td><td class="num muted">3 дек.</td></tr><tr><td><a href="https://casalatindance.com/" target="_blank" rel="noopener noreferrer">Casa Latina</a></td><td class="num">4</td><td class="num muted">3 дек.</td></tr><tr><td><a href="https://artmuza.spb.ru/" target="_blank" rel="noopener noreferrer">АРТМУЗА</a></td><td class="num">2</td><td class="num muted">3 дек.</td></tr><tr><td><a href="https://vk.com/visitpetersburg" target="_blank" rel="noopener noreferrer">VK visitpetersburg</a></td><td class="num">2</td><td class="num muted">3 дек.</td></tr><tr><td><a href="https://vk.com/afishaspbfree" target="_blank" rel="noopener noreferrer">VK afishaspbfree</a></td><td class="num">2</td><td class="num muted">3 дек.</td></tr><tr><td><a href="https://vk.com/1afishaspb" target="_blank" rel="noopener noreferrer">VK 1afishaspb</a></td><td class="num">2</td><td class="num muted">3 дек.</td></tr><tr><td><a href="https://vk.com/piter_events" target="_blank" rel="noopener noreferrer">VK piter_events</a></td><td class="num">2</td><td class="num muted">3 дек.</td></tr><tr><td><a href="https://vk.com/afichaspb" target="_blank" rel="noopener noreferrer">VK afichaspb</a></td><td class="num">2</td><td class="num muted">3 дек.</td></tr><tr><td>Telegram @По поребрику в парадную</td><td class="num">2</td><td class="num muted">3 дек.</td></tr><tr><td><a href="https://t.me/votkuda" target="_blank" rel="noopener noreferrer">Telegram @votkuda</a></td><td class="num">1</td><td class="num muted">3 дек.</td></tr><tr><td><a href="https://vk.com/piter_tomorrow" target="_blank" rel="noopener noreferrer">VK piter_tomorrow</a></td><td class="num">1</td><td class="num muted">3 дек.</td></tr><tr><td><a href="https://vk.com/mk_spb" target="_blank" rel="noopener noreferrer">VK mk_spb</a></td><td class="num">1</td><td class="num muted">3 дек.</td></tr><tr><td>Telegram @Эрмитаж</td><td class="num">1</td><td class="num muted">3 дек.</td></tr><tr><td>Горбилет · Telegram</td><td class="num">1</td><td class="num muted">3 дек.</td></tr></tbody>
     </table>
+    <p class="refresh-status" id="refreshStatus" role="status" aria-live="polite"></p>
   </section>
 
   <h2>Проверенные официальные площадки</h2>
@@ -101,5 +111,73 @@
   </section>
 </main>
 <footer>Собрано автоматически · <a href="index.html">вернуться к афише</a></footer>
+<script>
+const SOURCE_LINKS_CLIENT = {"Timepad":"https://spb.timepad.ru/","KudaGo":"https://kudago.com/spb/","Яндекс Афиша":"https://afisha.yandex.ru/saint-petersburg","АРТМУЗА":"https://artmuza.spb.ru/","Kassir.ru":"https://spb.kassir.ru/","Gorbilet":"https://gorbilet.com/","Афиша КП":"https://www.kp.ru/afisha/spb/","Аврора":"https://avrora.spb.ru/","Casa Latina":"https://casalatindance.com/","Театр музыкальной комедии":"https://muzcomedy.ru/"};
+
+function escHtml(value) {
+  return String(value == null ? '' : value).replace(/[&<>"]/g, function (ch) {
+    return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch];
+  });
+}
+
+function clientSourceLink(name) {
+  if (SOURCE_LINKS_CLIENT[name]) return SOURCE_LINKS_CLIENT[name];
+  if (name.indexOf('Telegram @') === 0) {
+    var slug = name.slice(10);
+    return /^[A-Za-z0-9_]+$/.test(slug) ? 'https://t.me/' + slug : null;
+  }
+  if (name.indexOf('VK ') === 0) {
+    var vk = name.slice(3);
+    return /^[A-Za-z0-9_.]+$/.test(vk) ? 'https://vk.com/' + vk : null;
+  }
+  return null;
+}
+
+function fmtChecked(iso) {
+  if (!iso) return '—';
+  var date = new Date(iso);
+  if (isNaN(date.getTime())) return '—';
+  return new Intl.DateTimeFormat('ru-RU', { timeZone: 'Europe/Moscow', day: 'numeric', month: 'short' }).format(date);
+}
+
+async function refreshSources() {
+  var button = document.getElementById('refreshSources');
+  var status = document.getElementById('refreshStatus');
+  button.disabled = true;
+  button.textContent = 'Обновляем…';
+  status.textContent = 'Запрашиваем свежие данные…';
+  try {
+    var response = await fetch('events.json?t=' + Date.now(), { cache: 'no-store' });
+    if (!response.ok) throw new Error('HTTP ' + response.status);
+    var data = await response.json();
+    var map = new Map();
+    (data.events || []).forEach(function (event) {
+      var entry = map.get(event.source) || { count: 0, checked: null };
+      entry.count += 1;
+      if (event.checked && (!entry.checked || event.checked > entry.checked)) entry.checked = event.checked;
+      map.set(event.source, entry);
+    });
+    var rows = Array.from(map.entries()).sort(function (a, b) { return b[1].count - a[1].count; });
+    document.getElementById('sourcesBody').innerHTML = rows.map(function (pair) {
+      var name = pair[0], info = pair[1];
+      var link = clientSourceLink(name);
+      var title = link
+        ? '<a href="' + escHtml(link) + '" target="_blank" rel="noopener noreferrer">' + escHtml(name) + '</a>'
+        : escHtml(name);
+      return '<tr><td>' + title + '</td><td class="num">' + info.count +
+        '</td><td class="num muted">' + fmtChecked(info.checked) + '</td></tr>';
+    }).join('') || '<tr><td colspan="3" class="muted">Пока пусто.</td></tr>';
+    status.textContent = 'Обновлено в ' + new Date().toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' }) +
+      ' · источников: ' + rows.length;
+  } catch (error) {
+    status.textContent = 'Не удалось обновить: ' + error.message + '. Попробуйте ещё раз.';
+  } finally {
+    button.disabled = false;
+    button.textContent = '↻ Обновить';
+  }
+}
+
+document.getElementById('refreshSources').addEventListener('click', refreshSources);
+</script>
 </body>
 </html>
