@@ -4,11 +4,11 @@ import { readFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { uploadImage, sendMessage, whoAmI } from './lib/max.mjs';
 import { markShown } from './lib/db.mjs';
+import { parseArgs } from './lib/publish-args.mjs';
 
-const args = process.argv.slice(2);
-const imageIndex = args.indexOf('--image');
-const imagePath = imageIndex >= 0 ? args[imageIndex + 1] : null;
-const textPaths = args.filter((arg, index) => !arg.startsWith('--') && index !== imageIndex + 1);
+const { textPaths, imagePath, retryUnknown, dryRun } = parseArgs(process.argv);
+void retryUnknown;
+void dryRun;
 const chatId = process.env.MAX_CHAT_ID || '-81885537267920';
 
 const token = process.env.MAX_BOT_TOKEN || readDpapiToken();
