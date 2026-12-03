@@ -1,5 +1,5 @@
 #requires -Version 7.0
-param([switch] $Login)
+param([switch] $Login, [switch] $Qr)
 $ErrorActionPreference = 'Stop'
 $directory = Join-Path $env:LOCALAPPDATA 'MaxChatPublisher'
 $python = Join-Path $directory 'telegram-venv/Scripts/python.exe'
@@ -12,6 +12,7 @@ try {
     try {
         $arguments = @('tools/telegram-user.py')
         if ($Login) { $arguments += '--login' }
+        if ($Qr) { $arguments += '--qr' }
         if (Get-NetTCPConnection -LocalAddress 127.0.0.1 -LocalPort 10808 -State Listen -ErrorAction SilentlyContinue) {
             $arguments += @('--socks-port', '10808')
         }

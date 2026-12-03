@@ -3,11 +3,12 @@ import argparse
 import asyncio
 import json
 import os
+from getpass import getpass
 from pathlib import Path
 
 
 async def run(args):
-    from telethon import TelegramClient, functions, types
+    from telethon import TelegramClient, errors, functions, types
 
     api_id = os.environ.get("TG_API_ID")
     api_hash = os.environ.get("TG_API_HASH")
@@ -22,8 +23,27 @@ async def run(args):
     try:
         if args.login:
             await client.start()
+        if args.qr and not await client.is_user_authorized():
+            import qrcode
+
+            print("Telegram → Настройки → Устройства → Подключить устройство.")
+            login = await client.qr_login()
+            for attempt in range(3):
+                if attempt:
+                    await login.recreate()
+                code = qrcode.QRCode(border=2)
+                code.add_data(login.url)
+                code.print_ascii(invert=True)
+                try:
+                    await login.wait()
+                    break
+                except asyncio.TimeoutError:
+                    continue
+                except errors.SessionPasswordNeededError:
+                    await client.sign_in(password=getpass("Пароль двухэтапной проверки Telegram: "))
+                    break
         if not await client.is_user_authorized():
-            raise SystemExit("Run once with --login in your terminal.")
+            raise SystemExit("Вход не завершён. Запустите скрипт с параметром -Qr ещё раз.")
         filters = (await client(functions.messages.GetDialogFiltersRequest())).filters
         folder = next((item for item in filters
                        if getattr(getattr(item, "title", None), "text", getattr(item, "title", None)) == args.folder), None)
@@ -58,7 +78,9 @@ async def run(args):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--folder", default="Афиша СПб")
-    parser.add_argument("--login", action="store_true")
+    authentication = parser.add_mutually_exclusive_group()
+    authentication.add_argument("--login", action="store_true")
+    authentication.add_argument("--qr", action="store_true")
     parser.add_argument("--socks-port", type=int)
     parser.add_argument("--output", type=Path, default=Path(os.environ.get("PIPELINE_DATA", ".data")) / "telegram-user/result.json")
     asyncio.run(run(parser.parse_args()))
