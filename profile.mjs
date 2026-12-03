@@ -52,16 +52,20 @@ function setValue(path, value) {
 
 function toggleKeyword(action) {
     const profile = loadProfile();
-    const current = new Set(profile.filters?.excludeKeywords || []);
-    if (action === 'exclude') current.add(rawValue); else current.delete(rawValue);
+    const current = new Set((profile.filters?.excludeKeywords || []).filter(Boolean));
+    const word = key || rawValue;
+    if (!word) { console.error('Укажите слово: node profile.mjs exclude стендап'); process.exit(1); }
+    if (action === 'exclude') current.add(word); else current.delete(word);
     saveLocal({ filters: { excludeKeywords: [...current] } });
     console.log('Исключённые слова:', [...current].join(', ') || 'нет');
 }
 
 function toggleCategory(action) {
     const profile = loadProfile();
-    const current = new Set(profile.filters?.excludeCategories || []);
-    if (action === 'exclude') current.add(rawValue); else current.delete(rawValue);
+    const current = new Set((profile.filters?.excludeCategories || []).filter(Boolean));
+    const category = key || rawValue;
+    if (!category) { console.error('Укажите категорию: node profile.mjs excludeCategory craft'); process.exit(1); }
+    if (action === 'exclude') current.add(category); else current.delete(category);
     saveLocal({ filters: { excludeCategories: [...current] } });
     console.log('Исключённые категории:', [...current].join(', ') || 'нет');
 }
