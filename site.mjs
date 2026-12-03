@@ -285,7 +285,27 @@ function page(items) {
                      font:14px "Inter",sans-serif; color:var(--ink); }
   .reset-filters { width:100%; margin-top:8px; }
 
-  #activeChips { display:none; flex-wrap:wrap; gap:8px; margin:0 0 18px; }
+  .toolbar { display:flex; align-items:flex-start; justify-content:space-between; gap:12px; margin:0 0 18px; }
+  #activeChips { display:none; flex-wrap:wrap; gap:8px; }
+  .view-toggle { display:flex; gap:2px; border:1px solid var(--line); background:#fff; border-radius:10px; padding:3px; flex:0 0 auto; }
+  .view-btn { border:0; background:transparent; color:var(--soft); width:34px; height:28px; border-radius:7px;
+              font-size:15px; line-height:1; cursor:pointer; transition:background .2s,color .2s; }
+  .view-btn:hover { background:var(--chip); color:var(--ink); }
+  .view-btn[aria-pressed="true"] { background:var(--ink); color:#fff; }
+
+  /* Список: обложка слева, текст справа */
+  .list-view .grid { display:flex; flex-direction:column; gap:12px; }
+  .list-view .card { flex-direction:row; align-items:stretch; }
+  .list-view .card .cover { flex:0 0 220px; aspect-ratio:auto; min-height:170px; }
+  .list-view .card .body { flex:1; min-width:0; }
+  .list-view .card h2 { -webkit-line-clamp:1; }
+  .list-view .desc { -webkit-line-clamp:2; }
+  @media (max-width:768px) {
+    .list-view .card .cover { flex-basis:120px; min-height:140px; }
+    .list-view .card h2 { -webkit-line-clamp:2; }
+    .list-view .desc { display:none; }
+  }
+
   #activeChips.on { display:flex; }
   #activeChips .chip { font-size:13px; padding:5px 10px; background:var(--accent-soft); border-color:transparent; color:var(--accent); }
 
@@ -438,7 +458,11 @@ function page(items) {
     </div>
   </div>
 </details>
-</aside><main><div id="activeChips" aria-live="polite"></div><div id="list"></div></main></div>
+</aside><main><div class="toolbar"><div id="activeChips" aria-live="polite"></div>
+<div class="view-toggle" role="group" aria-label="Вид списка">
+  <button type="button" class="view-btn" data-view="grid" aria-pressed="true" title="Сетка" aria-label="Показать сеткой">▦</button>
+  <button type="button" class="view-btn" data-view="list" aria-pressed="false" title="Список" aria-label="Показать списком">☰</button>
+</div></div><div id="list"></div></main></div>
 <dialog id="pairDialog" aria-labelledby="pairTitle">
   <form id="pairForm">
     <h2 id="pairTitle">Планы на двоих сегодня</h2>
@@ -462,9 +486,27 @@ const PROFILE = ${JSON.stringify(profile)};
 const CAT_LABELS = ${JSON.stringify(CATEGORY_LABELS)};
 const list = document.getElementById('list');
 const q = document.getElementById('q');
-const state = { range: 'week', cats: new Set(), text: '', byTaste: false, freeOnly: false, sort: 'date', favOnly: false };
+const state = { range: 'week', cats: new Set(), text: '', byTaste: false, freeOnly: false, sort: 'date', favOnly: false, view: 'grid' };
 const FAV_KEY = 'afisha-favorites';
+const VIEW_KEY = 'afisha-view';
 let favorites = readFavorites();
+
+function applyView(view) {
+  state.view = view === 'list' ? 'list' : 'grid';
+  list.classList.toggle('list-view', state.view === 'list');
+  document.querySelectorAll('.view-btn').forEach(button =>
+    button.setAttribute('aria-pressed', String(button.dataset.view === state.view)));
+  try { localStorage.setItem(VIEW_KEY, state.view); } catch (error) { /* приватный режим */ }
+}
+
+function storedView() {
+  try { return localStorage.getItem(VIEW_KEY) === 'list' ? 'list' : 'grid'; } catch (error) { return 'grid'; }
+}
+
+document.querySelectorAll('.view-btn').forEach(button => {
+  button.onclick = () => applyView(button.dataset.view);
+});
+applyView(storedView());
 
 const msk = iso => new Date(iso);
 const dayKey = d => new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Moscow' }).format(d);
