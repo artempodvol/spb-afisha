@@ -1,7 +1,6 @@
 [
-  { "name": "spb_kuda", "category": "theatre", "enabled": false, "note": "проверить: мост отдаёт 429/403" },
-  { "name": "afisha_spb", "category": "concert", "enabled": false, "note": "проверить" },
-  { "name": "piter_afisha", "category": "theatre", "enabled": false, "note": "проверить" },
-  { "name": "kudavspb", "category": "museum", "enabled": false, "note": "проверить" },
-  { "name": "teatr_spb", "category": "theatre", "enabled": false, "note": "проверить" }
+  { "name": "votkuda", "category": "museum", "enabled": true, "note": "Афиша культурных событий" },
+  { "name": "spb_muzcomedy", "category": "musical", "enabled": true, "note": "Театр музыкальной комедии" },
+  { "name": "buro_cultura", "category": "cinema", "enabled": true, "note": "Бюро Культуры" },
+  { "name": "casalatina_admin", "category": "dance", "enabled": true, "note": "Casa Latina" }
 ]
