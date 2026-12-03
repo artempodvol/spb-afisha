@@ -2,11 +2,17 @@
 // Запуск: node --test
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { mkdtempSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 
-import { dedupeEvents, isDuplicate, titleSimilarity, normalizeTitle } from '../lib/dedupe.mjs';
-import { isLowQuality, isBare, isOutOfCity } from '../lib/quality.mjs';
-import { eventFromPost, extractDetails } from '../lib/postevent.mjs';
-import { scoreEvent } from '../lib/score.mjs';
+// Своя база во временной папке: тесты не должны трогать рабочую .data.
+process.env.PIPELINE_DATA = mkdtempSync(join(tmpdir(), 'dsh-core-'));
+
+const { dedupeEvents, isDuplicate, titleSimilarity, normalizeTitle } = await import('../lib/dedupe.mjs');
+const { isLowQuality, isBare, isOutOfCity } = await import('../lib/quality.mjs');
+const { eventFromPost, extractDetails } = await import('../lib/postevent.mjs');
+const { scoreEvent } = await import('../lib/score.mjs');
 
 const at = (iso, extra = {}) => ({
     id: extra.id || iso + (extra.title || ''),

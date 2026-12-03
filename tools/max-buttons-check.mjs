@@ -10,6 +10,11 @@ const token = process.env.MAX_BOT_TOKEN;
 if (!token) throw new Error('Нужен MAX_BOT_TOKEN');
 
 const args = process.argv.slice(2);
+if (!args.includes('--yes')) {
+    console.log('Это отправит техническое сообщение в чат MAX и удалит его.');
+    console.log('Запуск: node tools/test-buttons.mjs --yes [--chat <id>] [--wait 90]');
+    process.exit(1);
+}
 const chatId = args.includes('--chat') ? args[args.indexOf('--chat') + 1] : (process.env.MAX_CHAT_ID || '-81885537267920');
 const waitSeconds = Number(args.includes('--wait') ? args[args.indexOf('--wait') + 1] : 90);
 
