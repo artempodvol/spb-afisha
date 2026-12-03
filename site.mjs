@@ -7,6 +7,7 @@ import { CATEGORY_LABELS } from './lib/candidate.mjs';
 import { dedupeEvents } from './lib/dedupe.mjs';
 import { isLowQuality, isBare, isOutOfCity } from './lib/quality.mjs';
 import { rateEvent } from './lib/event-rating.mjs';
+import { detectGenres, genreLabel, GENRES } from './lib/genres.mjs';
 
 const SOURCE_LINKS = {
     'Timepad': 'https://spb.timepad.ru/',
@@ -56,7 +57,10 @@ const fresh = rows.map(row => ({
 const merged = fresh.length >= 20 ? fresh : mergeWithPrevious(fresh, from, to);
 const clean = merged.filter(event => !isLowQuality(event) && !isBare(event) && !isOutOfCity(event));
 const { events, merged: duplicates } = dedupeEvents(clean);
-for (const event of events) event.rating = rateEvent(event);
+for (const event of events) {
+    event.rating = rateEvent(event);
+    event.genres = event.category === 'concert' ? detectGenres(event) : [];
+}
 if (duplicates) console.log(`Дублей склеено: ${duplicates}`);
 if (fresh.length < 20) console.log(`Свежих событий мало (${fresh.length}) — подмешиваю прошлый снимок.`);
 
@@ -427,6 +431,10 @@ function page(items) {
   .cat-check:hover { background:var(--chip); }
   .cat-check input { width:18px; height:18px; accent-color:var(--accent); }
   .cat-check .count { margin-left:auto; color:var(--soft); font:12px "Inter",sans-serif; }
+  .genre-block { display:flex; flex-direction:column; gap:8px; }
+  .genre-bar { display:flex; flex-wrap:wrap; gap:6px; }
+  .genre-bar .chip { font-size:13px; padding:5px 10px; }
+  .badge.genre { background:var(--accent-soft); color:var(--accent); }
   .filter-title { font:600 13px/1.2 "Inter",sans-serif; text-transform:uppercase; letter-spacing:.06em; color:var(--soft); margin:2px 0; }
   .sort-row { display:flex; flex-direction:column; gap:6px; }
   .sort-row select { padding:9px 12px; border-radius:10px; border:1px solid var(--line); background:#fff;
@@ -575,6 +583,10 @@ function page(items) {
     <button class="chip" data-range="all">Всё</button>
     <button class="chip" id="freeOnly" aria-pressed="false">Бесплатно</button>
     <div id="catBar" class="cat-bar" role="group" aria-label="Категории"></div>
+    <div class="genre-block" id="genreBlock" hidden>
+      <span class="filter-title">Жанр музыки</span>
+      <div class="genre-bar" id="genreBar" role="group" aria-label="Жанры музыки"></div>
+    </div>
     <div class="sort-row">
       <label class="filter-title" for="sortBy">Сортировка</label>
       <select id="sortBy">
@@ -632,9 +644,10 @@ const EVENTS = ${data};
 const GENERATED = ${JSON.stringify(generated)};
 const PROFILE = ${JSON.stringify(profile)};
 const CAT_LABELS = ${JSON.stringify(CATEGORY_LABELS)};
+const GENRES = ${JSON.stringify(GENRES)};
 const list = document.getElementById('list');
 const q = document.getElementById('q');
-const state = { range: 'week', cats: new Set(), text: '', byTaste: false, freeOnly: false, sort: 'date', favOnly: false, view: 'grid' };
+const state = { range: 'week', cats: new Set(), text: '', byTaste: false, freeOnly: false, sort: 'date', favOnly: false, view: 'grid', genre: null };
 const FAV_KEY = 'afisha-favorites';
 const VIEW_KEY = 'afisha-view';
 let favorites = readFavorites();
@@ -698,6 +711,7 @@ function visible() {
     if (state.range === 'weekend' && !isWeekend(start)) return false;
     if (state.freeOnly && !e.free) return false;
     if (state.cats.size && !state.cats.has(e.category)) return false;
+    if (state.genre && (e.category !== 'concert' || !(e.genres || []).includes(state.genre))) return false;
     if (state.favOnly && !favorites.has(e.id)) return false;
     // «Выключено» ползунком — категория исчезает со страницы
     if (weightOf(e.category) <= 1) return false;
@@ -759,8 +773,11 @@ function cardFor(event) {
     if (!key || seenTags.has(key)) return false;
     seenTags.add(key);
     return true;
-  }).slice(0, 2);
+  }).filter(tag => !/^(концерт|concert|kassir|timepad|vk|telegram|билеты|tickets)$/i.test(tag)).slice(0, 2);
+  const genreTags = (event.genres || []).map(genre =>
+    '<span class="badge genre">' + esc(GENRES[genre] || genre) + '</span>').join('');
   const tags = '<span class="badge">' + esc(event.categoryLabel) + '</span>' +
+    genreTags +
     (event.source ? '<span class="badge">' + esc(event.source) + '</span>' : '') +
     extraTags.map(tag => '<span class="badge">' + esc(tag) + '</span>').join('');
 
@@ -827,6 +844,7 @@ function activeFilterChips() {
   if (state.freeOnly) chips.push(['free', 'Бесплатно']);
   for (const category of state.cats) chips.push(['cat:' + category, CAT_LABELS[category] || category]);
   if (state.text) chips.push(['text', '«' + state.text + '»']);
+  if (state.genre) chips.push(['genre', 'Жанр: ' + (GENRES[state.genre] || state.genre)]);
   if (state.favOnly) chips.push(['fav', 'Избранное']);
   host.innerHTML = chips.map(([key, label]) =>
     '<button type="button" class="chip" data-clear="' + esc(key) + '" aria-label="Убрать фильтр ' + esc(label) + '">' +
@@ -913,6 +931,37 @@ function buildCategories() {
 }
 buildCategories();
 
+const genreBlock = document.getElementById('genreBlock');
+const genreBar = document.getElementById('genreBar');
+const genreCounts = new Map();
+for (const event of EVENTS) {
+  for (const genre of event.genres || []) genreCounts.set(genre, (genreCounts.get(genre) || 0) + 1);
+}
+
+function buildGenres() {
+  genreBar.innerHTML = '';
+  if (!genreCounts.size) { genreBlock.hidden = true; return; }
+  genreBlock.hidden = false;
+  const all = document.createElement('button');
+  all.type = 'button';
+  all.className = 'chip';
+  all.textContent = 'Все';
+  all.setAttribute('aria-pressed', String(state.genre === null));
+  all.onclick = () => { state.genre = null; buildGenres(); render(); };
+  genreBar.append(all);
+  for (const [genre, count] of [...genreCounts.entries()].sort((a, b) => b[1] - a[1])) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'chip';
+    button.dataset.genre = genre;
+    button.textContent = (GENRES[genre] || genre) + ' · ' + count;
+    button.setAttribute('aria-pressed', String(state.genre === genre));
+    button.onclick = () => { state.genre = state.genre === genre ? null : genre; buildGenres(); render(); };
+    genreBar.append(button);
+  }
+}
+buildGenres();
+
 const qTop = document.getElementById('qTop');
 function applySearch(value) {
   q.value = value;
@@ -934,6 +983,7 @@ document.getElementById('sortBy').onchange = (event) => { state.sort = event.tar
 document.getElementById('resetFilters').onclick = () => {
   state.range = 'week';
   state.cats.clear();
+  state.genre = null;
   state.freeOnly = false;
   state.favOnly = false;
   state.text = '';
@@ -945,6 +995,7 @@ document.getElementById('resetFilters').onclick = () => {
   document.getElementById('sortBy').value = 'date';
   applySearch('');
   buildCategories();
+  buildGenres();
   render();
 };
 
