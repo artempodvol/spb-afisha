@@ -69,6 +69,7 @@ pwsh -File run-daily.ps1 -Publish   # весь цикл с публикацие�
 | `WORKLOG.md` | хронология решений по раундам |
 | `handoff/CONNECT-SOCIAL.md` | как подключить VK и Telegram |
 | `handoff/PREFERENCES.md` | профиль вкусов, лайки, обучение скоринга |
+| `handoff/MVP.md` | состояние MVP: готово / осталось / критерии поломки |
 | `API-RESEARCH.md` | разбор API площадок: что доступно, что нет |
 
 ## Чего в проекте нет (чтобы не искать)

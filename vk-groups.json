@@ -1,7 +1,122 @@
 {
   "comment": "Стены сообществ VK для wall.get. domain — короткое имя из ссылки vk.com/<domain>.",
   "groups": [
-    { "domain": "casaspb", "category": "dance", "venue": "Casa Latina", "enabled": true },
-    { "domain": "spb_muzcomedy", "category": "musical", "venue": "Театр музыкальной комедии", "enabled": true }
+    {
+      "domain": "casaspb",
+      "category": "dance",
+      "venue": "Casa Latina",
+      "enabled": true
+    },
+    {
+      "domain": "spb_muzcomedy",
+      "category": "musical",
+      "venue": "Театр музыкальной комедии",
+      "enabled": true
+    },
+    {
+      "domain": "afichaspb",
+      "category": "dance",
+      "venue": null,
+      "enabled": true,
+      "discovered": "2026-12-03T07:54:18.606Z"
+    },
+    {
+      "domain": "piter_events",
+      "category": "theatre",
+      "venue": null,
+      "enabled": true,
+      "discovered": "2026-12-03T07:54:18.607Z"
+    },
+    {
+      "domain": "piter_tomorrow",
+      "category": "theatre",
+      "venue": null,
+      "enabled": true,
+      "discovered": "2026-12-03T07:54:18.607Z"
+    },
+    {
+      "domain": "piter_info",
+      "category": "theatre",
+      "venue": null,
+      "enabled": true,
+      "discovered": "2026-12-03T07:54:18.607Z"
+    },
+    {
+      "domain": "nbrod",
+      "category": "dance",
+      "venue": null,
+      "enabled": true,
+      "discovered": "2026-12-03T07:54:18.607Z"
+    },
+    {
+      "domain": "afishaspbfree",
+      "category": "theatre",
+      "venue": null,
+      "enabled": true,
+      "discovered": "2026-12-03T07:54:18.607Z"
+    },
+    {
+      "domain": "clubshtang",
+      "category": "museum",
+      "venue": null,
+      "enabled": true,
+      "discovered": "2026-12-03T07:54:18.607Z"
+    },
+    {
+      "domain": "ldm.newstage",
+      "category": "musical",
+      "venue": null,
+      "enabled": true,
+      "discovered": "2026-12-03T07:54:18.607Z"
+    },
+    {
+      "domain": "visitpetersburg",
+      "category": "theatre",
+      "venue": null,
+      "enabled": true,
+      "discovered": "2026-12-03T07:54:18.607Z"
+    },
+    {
+      "domain": "1spbgmuofficial",
+      "category": "lecture",
+      "venue": null,
+      "enabled": true,
+      "discovered": "2026-12-03T07:54:18.607Z"
+    },
+    {
+      "domain": "1afishaspb",
+      "category": "theatre",
+      "venue": null,
+      "enabled": true,
+      "discovered": "2026-12-03T07:54:18.607Z"
+    },
+    {
+      "domain": "gorod_petergof",
+      "category": "theatre",
+      "venue": null,
+      "enabled": true,
+      "discovered": "2026-12-03T07:54:18.607Z"
+    },
+    {
+      "domain": "peterburgvsem",
+      "category": "theatre",
+      "venue": null,
+      "enabled": true,
+      "discovered": "2026-12-03T07:54:18.607Z"
+    },
+    {
+      "domain": "mk_spb",
+      "category": "lecture",
+      "venue": null,
+      "enabled": true,
+      "discovered": "2026-12-03T07:54:18.607Z"
+    },
+    {
+      "domain": "umnpiter",
+      "category": "museum",
+      "venue": null,
+      "enabled": true,
+      "discovered": "2026-12-03T07:54:18.607Z"
+    }
   ]
 }

@@ -17,18 +17,18 @@
   "budget": {
     "preferred": 2000,
     "max": 3000,
-    "freeBoost": 1.0
+    "freeBoost": 1
   },
   "travel": {
     "comfort": 45,
     "max": 90
   },
   "sources": {
-    "Яндекс Афиша": 1.0,
-    "Timepad": 1.0,
-    "Театр музыкальной комедии": 1.0,
-    "Аврора": 1.0,
-    "Casa Latina": 1.0,
+    "Яндекс Афиша": 1,
+    "Timepad": 1,
+    "Театр музыкальной комедии": 1,
+    "Аврора": 1,
+    "Casa Latina": 1,
     "АРТМУЗА": 0.8,
     "KudaGo": 0.7,
     "VK": 0.2,
@@ -38,8 +38,12 @@
   "diversity": 0.6,
   "learned": {
     "enabled": true,
-    "weight": 1.0,
-    "halfLifeDays": 45
+    "weight": 1,
+    "fastDays": 7,
+    "slowDays": 90,
+    "fastWeight": 0.6,
+    "slowWeight": 0.4,
+    "note": "Быстрая половина отражает «что нравится сейчас», медленная — общий вкус."
   },
   "filters": {
     "excludeCategories": [],
