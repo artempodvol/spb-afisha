@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-03T10:25:32.870Z",
+ "generated": "2026-12-03T10:59:45.469Z",
  "events": [
   {
    "id": "a38b0736cf1f2c3b",
@@ -2618,6 +2618,58 @@
    }
   },
   {
+   "id": "79c108197854f860",
+   "title": "Адаптивность и эмпатия: почему полезно узнать, как люди с инвалидностью занимаются…",
+   "category": "games",
+   "categoryLabel": "Игры",
+   "venue": null,
+   "address": "Наб. реки Фонтанки, 44, 1 этаж, Медиа",
+   "start": "2026-12-03T16:00:00.000Z",
+   "finish": null,
+   "priceMin": null,
+   "priceMax": null,
+   "free": false,
+   "url": "https://t.me/mayakovka/2177",
+   "booking": null,
+   "source": "Telegram @Маяковка. События",
+   "image": null,
+   "summary": "Адаптивность и эмпатия: почему полезно узнать, как люди с инвалидностью занимаются спортом На встрече участники поговорят о спорте как об инструменте для выстраивания диалога между людьми с разным жизненным опытом. Спикеры поделятся мнением",
+   "tags": [
+    "telegram"
+   ],
+   "openNow": false,
+   "rating": {
+    "score": 5.2,
+    "criteria": {
+     "interests": {
+      "points": 1.35,
+      "max": 3,
+      "note": "games"
+     },
+     "budget": {
+      "points": 1,
+      "max": 2,
+      "note": "цена не указана"
+     },
+     "completeness": {
+      "points": 1.25,
+      "max": 2,
+      "note": "адрес, ссылка, описание, источник Telegram @Маяковка. События"
+     },
+     "timing": {
+      "points": 1.6,
+      "max": 2,
+      "note": "будний день"
+     },
+     "promo": {
+      "points": 0,
+      "max": 1,
+      "note": "акция не подтверждена"
+     }
+    }
+   }
+  },
+  {
    "id": "2abf228ddf32d70b",
    "title": "Золотые хиты из кинофильмов & анимация",
    "category": "concert",
@@ -3582,6 +3634,110 @@
    }
   },
   {
+   "id": "84f6b5057f94d150",
+   "title": "Язык и мышление: когда язык важен для мышления?",
+   "category": "theatre",
+   "categoryLabel": "Театр",
+   "venue": null,
+   "address": "Наб. реки Фонтанки, 44, 1 этаж, Медиа",
+   "start": "2026-12-05T11:00:00.000Z",
+   "finish": null,
+   "priceMin": 0,
+   "priceMax": 0,
+   "free": true,
+   "url": "https://t.me/mayakovka/2179",
+   "booking": null,
+   "source": "Telegram @Маяковка. События",
+   "image": null,
+   "summary": "Язык и мышление: когда язык важен для мышления? Часть 3 Если не язык определяет наше мышление, то что? Разберёмся, почему об одних вещах мы легко можем рассуждать словами, а о других — не можем или можем с трудом. А главное — обсудим парадо",
+   "tags": [
+    "telegram"
+   ],
+   "openNow": false,
+   "rating": {
+    "score": 7.1,
+    "criteria": {
+     "interests": {
+      "points": 2.25,
+      "max": 3,
+      "note": "theatre"
+     },
+     "budget": {
+      "points": 2,
+      "max": 2,
+      "note": "бесплатно"
+     },
+     "completeness": {
+      "points": 1.25,
+      "max": 2,
+      "note": "адрес, ссылка, описание, источник Telegram @Маяковка. События"
+     },
+     "timing": {
+      "points": 1.6,
+      "max": 2,
+      "note": "выходной"
+     },
+     "promo": {
+      "points": 0,
+      "max": 1,
+      "note": "акция не подтверждена"
+     }
+    }
+   }
+  },
+  {
+   "id": "ee67a16393ce4f2d",
+   "title": "Счастливое детство никогда не вернётся: ностальгия и хоррор Почему прошлое в хорроре…",
+   "category": "theatre",
+   "categoryLabel": "Театр",
+   "venue": null,
+   "address": "Наб. реки Фонтанки, 44, 1 этаж, Медиа",
+   "start": "2026-12-05T13:00:00.000Z",
+   "finish": null,
+   "priceMin": null,
+   "priceMax": null,
+   "free": false,
+   "url": "https://t.me/mayakovka/2182",
+   "booking": null,
+   "source": "Telegram @Маяковка. События",
+   "image": null,
+   "summary": "Счастливое детство никогда не вернётся: ностальгия и хоррор Почему прошлое в хорроре почти всегда оказывается опасным местом? В последние годы ностальгия стала одним из самых востребованных приёмов жанра. Тёплые образы детских телешоу, VHS-",
+   "tags": [
+    "telegram"
+   ],
+   "openNow": false,
+   "rating": {
+    "score": 6.1,
+    "criteria": {
+     "interests": {
+      "points": 2.25,
+      "max": 3,
+      "note": "theatre"
+     },
+     "budget": {
+      "points": 1,
+      "max": 2,
+      "note": "цена не указана"
+     },
+     "completeness": {
+      "points": 1.25,
+      "max": 2,
+      "note": "адрес, ссылка, описание, источник Telegram @Маяковка. События"
+     },
+     "timing": {
+      "points": 1.6,
+      "max": 2,
+      "note": "выходной"
+     },
+     "promo": {
+      "points": 0,
+      "max": 1,
+      "note": "акция не подтверждена"
+     }
+    }
+   }
+  },
+  {
    "id": "123a8839b4776226",
    "title": "О, Моцарт, Моцарт!",
    "category": "concert",
@@ -4295,6 +4451,58 @@
    }
   },
   {
+   "id": "f9b370c0d954d5f9",
+   "title": "Как Петербург стал центром благотворительности: история частной помощи и меценатства…",
+   "category": "lecture",
+   "categoryLabel": "Лекция",
+   "venue": null,
+   "address": "Наб. реки Фонтанки, 44, 1 этаж, Медиа",
+   "start": "2026-12-06T14:00:00.000Z",
+   "finish": null,
+   "priceMin": null,
+   "priceMax": null,
+   "free": false,
+   "url": "https://t.me/mayakovka/2190",
+   "booking": null,
+   "source": "Telegram @Маяковка. События",
+   "image": null,
+   "summary": "Как Петербург стал центром благотворительности: история частной помощи и меценатства Благотворительность не всегда была делом государства или специальных организаций. Во многом её история складывалась из личных решений: кто-то жертвовал ден",
+   "tags": [
+    "telegram"
+   ],
+   "openNow": false,
+   "rating": {
+    "score": 4.9,
+    "criteria": {
+     "interests": {
+      "points": 1.05,
+      "max": 3,
+      "note": "lecture"
+     },
+     "budget": {
+      "points": 1,
+      "max": 2,
+      "note": "цена не указана"
+     },
+     "completeness": {
+      "points": 1.25,
+      "max": 2,
+      "note": "адрес, ссылка, описание, источник Telegram @Маяковка. События"
+     },
+     "timing": {
+      "points": 1.6,
+      "max": 2,
+      "note": "выходной"
+     },
+     "promo": {
+      "points": 0,
+      "max": 1,
+      "note": "акция не подтверждена"
+     }
+    }
+   }
+  },
+  {
    "id": "3b6ef4782b39c6f9",
    "title": "1–6 декабря КОНТУР | Персональная выставка Антона Кмина 1 декабря в 18:00 —…",
    "category": "museum",
@@ -4536,6 +4744,58 @@
       "points": 2,
       "max": 2,
       "note": "адрес, площадка, ссылка, описание, фото, источник Kassir.ru"
+     },
+     "timing": {
+      "points": 1.6,
+      "max": 2,
+      "note": "выходной"
+     },
+     "promo": {
+      "points": 0,
+      "max": 1,
+      "note": "акция не подтверждена"
+     }
+    }
+   }
+  },
+  {
+   "id": "e7e1168bcdf7d79d",
+   "title": "Нашла интересное мероприятие на ближайшие выходные В Петербурге пройдет фестиваль…",
+   "category": "theatre",
+   "categoryLabel": "Театр",
+   "venue": null,
+   "address": null,
+   "start": "2026-12-06T16:00:00.000Z",
+   "finish": null,
+   "priceMin": 0,
+   "priceMax": 0,
+   "free": true,
+   "url": "https://t.me/spbporebrik/16034",
+   "booking": null,
+   "source": "Telegram @По поребрику в парадную",
+   "image": null,
+   "summary": "🤩 Нашла интересное мероприятие на ближайшие выходные В Петербурге пройдет фестиваль креативных индустрий. Молодые авторы вместе с опытными наставниками подготовили проекты о Северной столице. В программе — художественные мастерские, выстав",
+   "tags": [
+    "telegram"
+   ],
+   "openNow": false,
+   "rating": {
+    "score": 6.6,
+    "criteria": {
+     "interests": {
+      "points": 2.25,
+      "max": 3,
+      "note": "theatre"
+     },
+     "budget": {
+      "points": 2,
+      "max": 2,
+      "note": "бесплатно"
+     },
+     "completeness": {
+      "points": 0.75,
+      "max": 2,
+      "note": "ссылка, описание, источник Telegram @По поребрику в парадную"
      },
      "timing": {
       "points": 1.6,
@@ -5733,6 +5993,58 @@
    }
   },
   {
+   "id": "f99d117e0cd1971c",
+   "title": "Дни Эрмитажа – 2026 В начале декабря жители и гости Санкт-Петербурга окунаются в…",
+   "category": "concert",
+   "categoryLabel": "Живая музыка",
+   "venue": null,
+   "address": null,
+   "start": "2026-12-13T16:00:00.000Z",
+   "finish": null,
+   "priceMin": 0,
+   "priceMax": 0,
+   "free": true,
+   "url": "https://t.me/hermitage_museum/11946",
+   "booking": null,
+   "source": "Telegram @Эрмитаж",
+   "image": null,
+   "summary": "Дни Эрмитажа – 2026 В начале декабря жители и гости Санкт-Петербурга окунаются в праздничную атмосферу Дней Эрмитажа, ставших неотъемлемой частью культурной жизни города. Насыщенная программа включает открытие новых выставок и постоянных эк",
+   "tags": [
+    "telegram"
+   ],
+   "openNow": false,
+   "rating": {
+    "score": 6.6,
+    "criteria": {
+     "interests": {
+      "points": 2.25,
+      "max": 3,
+      "note": "concert"
+     },
+     "budget": {
+      "points": 2,
+      "max": 2,
+      "note": "бесплатно"
+     },
+     "completeness": {
+      "points": 0.75,
+      "max": 2,
+      "note": "ссылка, описание, источник Telegram @Эрмитаж"
+     },
+     "timing": {
+      "points": 1.6,
+      "max": 2,
+      "note": "выходной"
+     },
+     "promo": {
+      "points": 0,
+      "max": 1,
+      "note": "акция не подтверждена"
+     }
+    }
+   }
+  },
+  {
    "id": "010c5d333ba5a5c3",
    "title": "ХАСКИ",
    "category": "concert",
@@ -6027,6 +6339,58 @@
       "points": 0.85,
       "max": 2,
       "note": "ссылка, описание, источник Горбилет · Telegram"
+     },
+     "timing": {
+      "points": 1.6,
+      "max": 2,
+      "note": "будний день"
+     },
+     "promo": {
+      "points": 0,
+      "max": 1,
+      "note": "акция не подтверждена"
+     }
+    }
+   }
+  },
+  {
+   "id": "8da2564b417cc5b0",
+   "title": "Кинофорум «Сделано в Санкт-Петербурге» стартует на следующей неделе Зрители с 10 по 18…",
+   "category": "theatre",
+   "categoryLabel": "Театр",
+   "venue": null,
+   "address": null,
+   "start": "2026-12-18T16:00:00.000Z",
+   "finish": null,
+   "priceMin": 0,
+   "priceMax": 0,
+   "free": true,
+   "url": "https://t.me/spbporebrik/16035",
+   "booking": null,
+   "source": "Telegram @По поребрику в парадную",
+   "image": null,
+   "summary": "🍿Кинофорум «Сделано в Санкт-Петербурге» стартует на следующей неделе Зрители с 10 по 18 декабря смогут познакомиться с работами начинающих и уже известных режиссеров. В конкурсную программу вошли 16 полнометражных и короткометражных фильмо",
+   "tags": [
+    "telegram"
+   ],
+   "openNow": false,
+   "rating": {
+    "score": 6.6,
+    "criteria": {
+     "interests": {
+      "points": 2.25,
+      "max": 3,
+      "note": "theatre"
+     },
+     "budget": {
+      "points": 2,
+      "max": 2,
+      "note": "бесплатно"
+     },
+     "completeness": {
+      "points": 0.75,
+      "max": 2,
+      "note": "ссылка, описание, источник Telegram @По поребрику в парадную"
      },
      "timing": {
       "points": 1.6,

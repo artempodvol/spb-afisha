@@ -72,6 +72,22 @@ console.log(`docs/index.html: ${events.length} событий`);
 function page(items) {
     const data = JSON.stringify(items).replace(/</g, '\\u003c');
     const generated = now.toISOString();
+    const ld = JSON.stringify({
+        '@context': 'https://schema.org',
+        '@type': 'ItemList',
+        itemListElement: items.slice(0, 20).map((event, index) => ({
+            '@type': 'ListItem',
+            position: index + 1,
+            item: {
+                '@type': 'Event',
+                name: event.title,
+                startDate: event.start,
+                ...(event.finish ? { endDate: event.finish } : {}),
+                ...(event.venue ? { location: { '@type': 'Place', name: event.venue, ...(event.address ? { address: event.address } : {}) } } : {}),
+                ...(event.url ? { url: event.url } : {}),
+            },
+        })),
+    }).replace(/</g, '\\u003c');
     return `<!doctype html>
 <html lang="ru">
 <head>
@@ -83,6 +99,8 @@ function page(items) {
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232e8f7d'/%3E%3Ctext x='50%25' y='58%25' font-size='36' text-anchor='middle' fill='%23f4e9d8' font-family='Segoe UI,Arial'%3EА%3C/text%3E%3C/svg%3E">
 <title>Афиша · Санкт-Петербург</title>
+<meta property="og:url" content="https://artempodvol.github.io/spb-afisha/">
+<meta name="twitter:card" content="summary_large_image">
 <style>
   :root { color-scheme:light; --bg:#f7f5ef; --card:#fff; --ink:#16332d; --muted:#52645d; --accent:#176b59; }
   * { box-sizing: border-box; }
@@ -197,30 +215,181 @@ function page(items) {
   }
 </style>
 </head>
-<body>
+<body><style id="tz-design">
+  :root {
+    color-scheme: light;
+    --bg:#FAFAFA; --card:#FFFFFF; --ink:#1A1A1A; --muted:#6B7280; --soft:#9CA3AF;
+    --line:#E5E7EB; --accent:#2D5A3D; --accent-soft:#ECFDF5; --chip:#F3F4F6;
+    --shadow:0 2px 8px rgba(0,0,0,.06); --shadow-hover:0 8px 24px rgba(0,0,0,.10);
+  }
+  html { scroll-behavior:smooth; }
+  body { background:var(--bg); color:var(--ink); font:15px/1.6 "Inter","Manrope",-apple-system,"Segoe UI",system-ui,sans-serif;
+         margin:0; padding:0; }
+  header { position:sticky; top:0; z-index:40; background:rgba(250,250,250,.92); backdrop-filter:blur(10px);
+           border-bottom:1px solid var(--line); padding:14px 28px 12px; display:flex; flex-wrap:wrap;
+           align-items:center; gap:12px 20px; }
+  .brand { display:flex; flex-direction:column; gap:2px; margin-right:auto; }
+  .brand h1, header h1 { font:700 30px/1.15 "Inter","Manrope",sans-serif; letter-spacing:-.02em;
+           margin:0; color:var(--ink); }
+  .sub, header .sub { font:13px/1.4 "Inter",sans-serif; color:var(--soft); }
+  .header-search { flex:1 1 320px; max-width:460px; position:relative; }
+  .header-search input { width:100%; box-sizing:border-box; padding:10px 14px 10px 38px; border-radius:10px;
+           border:1px solid var(--line); background:#fff; font:15px "Inter",sans-serif; color:var(--ink); }
+  .header-search input:focus { outline:2px solid var(--accent); outline-offset:1px; border-color:transparent; }
+  .header-search .icon { position:absolute; left:12px; top:50%; transform:translateY(-50%); color:var(--soft); font-size:14px; }
+  .header-actions { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+
+  .chip { border:1px solid var(--line); background:#fff; color:var(--ink); border-radius:999px;
+          padding:8px 14px; font:500 14px "Inter",sans-serif; cursor:pointer; transition:background .2s, color .2s, border-color .2s; }
+  .chip:hover { background:var(--chip); }
+  .chip[aria-pressed="true"] { background:var(--accent); border-color:var(--accent); color:#fff; }
+  .chip.primary { background:var(--ink); color:#fff; border-color:var(--ink); }
+  .chip.primary:hover { opacity:.9; }
+
+  .layout { display:grid; grid-template-columns:300px minmax(0,1fr); gap:28px;
+            max-width:1400px; margin:0 auto; padding:28px 28px 64px; align-items:start; }
+  .sidebar { position:sticky; top:96px; background:var(--card); border:1px solid var(--line);
+             border-radius:14px; padding:20px; box-shadow:var(--shadow); max-height:calc(100vh - 120px); overflow:auto; }
+  .sidebar h2 { font:600 16px/1.3 "Inter",sans-serif; margin:0 0 12px; letter-spacing:-.01em; }
+
+  #settings { border-top:1px solid var(--line); margin-top:14px; padding-top:14px; }
+  #settings summary { cursor:pointer; font:600 14px "Inter",sans-serif; color:var(--ink); list-style:none; }
+  #settings summary::-webkit-details-marker { display:none; }
+  #settings summary::before { content:"▸ "; color:var(--soft); }
+  #settings[open] summary::before { content:"▾ "; }
+  #settings[open] summary { margin-bottom:10px; }
+  .filters { display:flex; flex-direction:column; gap:14px; }
+  .filters > div { display:flex; flex-wrap:wrap; gap:8px; }
+  .cat-bar { display:flex; flex-direction:column; gap:2px; width:100%; }
+  .cat-check { display:flex; align-items:center; gap:10px; padding:7px 8px; border-radius:8px;
+               font:14px "Inter",sans-serif; color:var(--ink); cursor:pointer; }
+  .cat-check:hover { background:var(--chip); }
+  .cat-check input { width:18px; height:18px; accent-color:var(--accent); }
+  .cat-check .count { margin-left:auto; color:var(--soft); font:12px "Inter",sans-serif; }
+  .filter-title { font:600 13px/1.2 "Inter",sans-serif; text-transform:uppercase; letter-spacing:.06em; color:var(--soft); margin:2px 0; }
+  .sort-row { display:flex; flex-direction:column; gap:6px; }
+  .sort-row select { padding:9px 12px; border-radius:10px; border:1px solid var(--line); background:#fff;
+                     font:14px "Inter",sans-serif; color:var(--ink); }
+  .reset-filters { width:100%; margin-top:8px; }
+
+  #activeChips { display:none; flex-wrap:wrap; gap:8px; margin:0 0 18px; }
+  #activeChips.on { display:flex; }
+  #activeChips .chip { font-size:13px; padding:5px 10px; background:var(--accent-soft); border-color:transparent; color:var(--accent); }
+
+  main { min-width:0; }
+  .day { font:600 13px/1.2 "Inter",sans-serif; text-transform:uppercase; letter-spacing:.08em;
+         color:var(--soft); margin:8px 0 14px; }
+  .grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:24px; margin-bottom:44px; }
+  @media (max-width:1200px) { .grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+  @media (max-width:768px) { .grid { grid-template-columns:1fr; gap:16px; } }
+
+  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; overflow:hidden;
+          display:flex; flex-direction:column; box-shadow:var(--shadow); transition:transform .2s ease, box-shadow .2s ease; }
+  .card:hover { transform:translateY(-4px); box-shadow:var(--shadow-hover); }
+  .card .cover { aspect-ratio:16/9; flex:0 0 auto; }
+  .cover { position:relative; display:block; background:linear-gradient(135deg,#EFEDE6,#E3E7E2); overflow:hidden; }
+  .cover img { width:100%; height:100%; object-fit:cover; display:block; }
+  .cover .fallback { position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
+                     font:700 46px/1 "Inter",sans-serif; color:#C7CEC8; background:linear-gradient(135deg,#F3F1EA,#E7EBE6); }
+  .cover.no-image { aspect-ratio:16/6; }
+  .card .body { padding:20px; display:flex; flex-direction:column; gap:8px; flex:1; min-height:0; }
+  .when { font:500 13px/1.2 "Inter",sans-serif; color:var(--accent); }
+  .card h2 { font:600 19px/1.32 "Inter",sans-serif; letter-spacing:-.01em; margin:0;
+             display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+  .desc { margin:0; color:var(--muted); font:14px/1.5 "Inter",sans-serif;
+          display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; }
+  .place { color:var(--soft); font:13px/1.4 "Inter",sans-serif; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .tags { display:flex; flex-wrap:wrap; gap:6px; }
+  .badge { background:var(--chip); color:#4B5563; border:0; border-radius:6px; padding:4px 10px;
+           font:500 12px/1.3 "Inter",sans-serif; }
+  .rating-badge { display:inline-flex; align-items:center; gap:6px; font:600 14px/1 "Inter",sans-serif; color:var(--ink); }
+  .rating-badge .star { color:#D97706; }
+  .card details { font:12px/1.5 "Inter",sans-serif; color:var(--muted); }
+  .card details summary { cursor:pointer; color:var(--soft); }
+  .foot { margin-top:auto; display:flex; align-items:center; justify-content:space-between; gap:10px; padding-top:8px; }
+  .price { font:600 15px/1.2 "Inter",sans-serif; color:var(--ink); }
+  .cta { background:var(--ink); color:#fff; border-radius:9px; padding:10px 16px; font:600 14px/1 "Inter",sans-serif;
+         white-space:nowrap; text-decoration:none; transition:opacity .2s, transform .15s; }
+  .cta:hover { opacity:.9; }
+  .cta:active { transform:scale(.98); }
+  .card-actions { display:flex; gap:6px; align-items:center; }
+  .icon-btn { border:1px solid var(--line); background:#fff; border-radius:9px; width:36px; height:36px;
+              display:inline-flex; align-items:center; justify-content:center; cursor:pointer; font-size:15px;
+              color:var(--muted); transition:background .2s,color .2s; }
+  .icon-btn:hover { background:var(--chip); }
+  .icon-btn[aria-pressed="true"] { color:#DC2626; border-color:#FCA5A5; background:#FEF2F2; }
+  .hidden-toggle { align-self:flex-start; border:0; background:none; color:var(--soft); font:12px "Inter",sans-serif;
+                   cursor:pointer; padding:0; text-decoration:underline; }
+
+  .empty { color:var(--muted); padding:60px 0; text-align:center; }
+  dialog { border:0; border-radius:16px; padding:24px; box-shadow:0 20px 60px rgba(0,0,0,.18); max-width:560px; width:92vw; }
+  dialog h2 { font:600 22px/1.3 "Inter",sans-serif; margin:0 0 16px; }
+  footer { color:var(--soft); font:13px/1.6 "Inter",sans-serif; text-align:center; padding:32px 20px 48px; border-top:1px solid var(--line); }
+  a { color:var(--accent); }
+  :focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+
+  /* появление карточек */
+  @keyframes riseIn { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:none; } }
+  .card { animation:riseIn .28s cubic-bezier(.4,0,.2,1) both; }
+  @media (prefers-reduced-motion: reduce) { .card { animation:none; } html { scroll-behavior:auto; } }
+
+  #openFilters { display:none; }
+  #closeFilters { display:none; margin-left:auto; }
+  @media (max-width:768px) {
+    header { padding:12px 16px; }
+    .brand h1, header h1 { font-size:26px; }
+    .layout { grid-template-columns:1fr; padding:16px 16px 96px; }
+    .sidebar { position:fixed; left:0; right:0; bottom:0; top:auto; z-index:60; margin:0;
+               border-radius:18px 18px 0 0; max-height:86vh; transform:translateY(105%);
+               transition:transform .25s cubic-bezier(.4,0,.2,1); box-shadow:0 -10px 40px rgba(0,0,0,.18); }
+    body.drawer-open .sidebar { transform:none; }
+    body.drawer-open::after { content:""; position:fixed; inset:0; background:rgba(0,0,0,.35); z-index:55; }
+    #openFilters { display:inline-flex; }
+    .header-search { order:3; flex-basis:100%; }
+    #closeFilters { display:inline-flex; margin-left:auto; }
+  }
+</style>
 <header>
-  <h1>Афиша Петербурга</h1>
-  <div class="sub" id="sub"></div>
-  <button class="chip pair-button" id="pairOpen">Подобрать на двоих сегодня</button>
-  <button class="chip settings-toggle" id="settingsToggle" aria-expanded="true" aria-controls="settings">Настройки вкусов</button>
-  <button class="chip settings-toggle" id="hiddenToggle" aria-pressed="false">Скрытые события</button>
+  <div class="brand">
+    <h1>Афиша Петербурга</h1>
+    <div class="sub" id="sub"></div>
+  </div>
+  <div class="header-search">
+    <span class="icon" aria-hidden="true">⌕</span>
+    <input type="search" id="qTop" aria-label="Поиск событий" placeholder="Найти событие, место или адрес">
+  </div>
+  <div class="header-actions">
+    <button class="chip" id="favToggle" aria-pressed="false" aria-label="Только избранное">♥ Избранное</button>
+    <button class="chip" id="pairOpen">Подобрать на двоих</button>
+    <button class="chip" id="settingsToggle" aria-expanded="false" aria-controls="settings">Настройки</button>
+    <button class="chip" id="hiddenToggle" aria-pressed="false">Скрытые</button>
+    <button class="chip" id="openFilters" aria-controls="sidebar" aria-expanded="false">Фильтры</button>
+  </div>
 </header>
-<div class="layout"><aside class="sidebar" aria-label="Фильтры афиши">
+<div class="layout"><aside class="sidebar" id="sidebar" aria-label="Фильтры афиши">
+<button class="chip" id="closeFilters" aria-label="Закрыть фильтры">Закрыть</button>
 <h2>Фильтры</h2>
 <div class="filters">
-  <div style="display:block">
-    <input type="search" id="q" aria-label="Поиск событий" placeholder="Название, место, адрес">
-  </div>
+  <input type="search" id="q" hidden aria-hidden="true" tabindex="-1">
   <div>
     <button class="chip" data-range="today">Сегодня</button>
     <button class="chip" data-range="weekend">Выходные</button>
     <button class="chip" data-range="week" aria-pressed="true">7 дней</button>
     <button class="chip" data-range="all">Всё</button>
     <button class="chip" id="freeOnly" aria-pressed="false">Бесплатно</button>
-    <div id="catBar" class="cat-bar"></div>
+    <div id="catBar" class="cat-bar" role="group" aria-label="Категории"></div>
+    <div class="sort-row">
+      <label class="filter-title" for="sortBy">Сортировка</label>
+      <select id="sortBy">
+        <option value="date">По дате</option>
+        <option value="rating">По оценке</option>
+        <option value="price">По цене</option>
+      </select>
+    </div>
+    <button class="chip reset-filters" id="resetFilters">Сбросить фильтры</button>
   </div>
 </div>
-<section id="settings">
+<details id="settings"><summary>Настройки вкусов</summary>
   <div class="settings-inner">
     <p class="settings-hint">Ползунки меняют порядок и фильтрацию на этой странице.
       Чтобы выпуск в MAX учитывал вкусы — скачайте файл и положите его в папку проекта.</p>
@@ -236,8 +405,8 @@ function page(items) {
       <button class="chip" id="resetProfile">Сбросить</button>
     </div>
   </div>
-</section>
-</aside><main id="list"></main></div>
+</details>
+</aside><main><div id="activeChips" aria-live="polite"></div><div id="list"></div></main></div>
 <dialog id="pairDialog" aria-labelledby="pairTitle">
   <form id="pairForm">
     <h2 id="pairTitle">Планы на двоих сегодня</h2>
@@ -261,7 +430,9 @@ const PROFILE = ${JSON.stringify(profile)};
 const CAT_LABELS = ${JSON.stringify(CATEGORY_LABELS)};
 const list = document.getElementById('list');
 const q = document.getElementById('q');
-const state = { range: 'week', cat: 'all', text: '', byTaste: false, freeOnly: false };
+const state = { range: 'week', cats: new Set(), text: '', byTaste: false, freeOnly: false, sort: 'date', favOnly: false };
+const FAV_KEY = 'afisha-favorites';
+let favorites = readFavorites();
 
 const msk = iso => new Date(iso);
 const dayKey = d => new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Moscow' }).format(d);
@@ -298,7 +469,8 @@ function visible() {
     if (state.range === 'week' && start > week) return false;
     if (state.range === 'weekend' && !isWeekend(start)) return false;
     if (state.freeOnly && !e.free) return false;
-    if (state.cat !== 'all' && e.category !== state.cat) return false;
+    if (state.cats.size && !state.cats.has(e.category)) return false;
+    if (state.favOnly && !favorites.has(e.id)) return false;
     // «Выключено» ползунком — категория исчезает со страницы
     if (weightOf(e.category) <= 1) return false;
     if (state.text) {
@@ -319,14 +491,13 @@ function safeUrl(value) {
 function coverFor(event) {
   const image = safeUrl(event.image);
   const target = safeUrl(event.url) || safeUrl(event.booking);
-  if (!image) return '';
   const letter = esc((event.categoryLabel || '•').slice(0, 1));
-  const inner = '<span class="fallback">' + letter + '</span>' +
+  const inner = '<span class="fallback" aria-hidden="true">' + letter + '</span>' +
     (image ? '<img src="' + esc(image) + '" alt="" loading="lazy" decoding="async" ' +
-      'referrerpolicy="no-referrer" onerror="this.parentElement.remove()">' : '');
+      'referrerpolicy="no-referrer" onerror="this.remove()">' : '');
   const className = image ? 'cover' : 'cover no-image';
   return target
-    ? '<a class="' + className + '" href="' + esc(target) + '" target="_blank" rel="noopener noreferrer">' + inner + '</a>'
+    ? '<a class="' + className + '" href="' + esc(target) + '" target="_blank" rel="noopener noreferrer" aria-label="' + esc(event.title) + '">' + inner + '</a>'
     : '<div class="' + className + '">' + inner + '</div>';
 }
 
@@ -350,45 +521,87 @@ function cardFor(event) {
 
   const labels = { interests:'Интересы', budget:'Бюджет', completeness:'Данные', timing:'Время', promo:'Акция' };
   const rating = event.rating;
-  const breakdown = rating ? '<details><summary>Оценка ' + esc(rating.score) + '/10</summary>' +
+  const breakdown = rating ? '<details><summary>Из чего оценка</summary>' +
     Object.entries(rating.criteria).map(([key, part]) =>
-      '<div class="place">' + esc(labels[key]) + ' · ' + esc(part.points) + '/' + esc(part.max) +
+      '<div>' + esc(labels[key]) + ' · ' + esc(part.points) + '/' + esc(part.max) +
       ' · ' + esc(part.note) + '</div>').join('') + '</details>' : '';
-  return '<article class="card">' + coverFor(event) +
+  const isFav = favorites.has(event.id);
+  return '<article class="card" id="' + esc(event.id) + '">' + coverFor(event) +
     '<div class="body">' +
       '<div class="when">' + esc(when) + '</div>' +
       '<h2>' + esc(event.title) + '</h2>' +
       (event.summary ? '<p class="desc">' + esc(event.summary) + '</p>' : '') +
-      (place ? '<div class="place">· ' + esc(place) + '</div>' : '') +
+      (place ? '<div class="place">' + esc(place) + '</div>' : '') +
       '<div class="tags">' + tags + '</div>' +
+      (rating ? '<div class="rating-badge"><span class="star" aria-hidden="true">★</span>' +
+        esc(rating.score) + '/10</div>' : '') +
       breakdown +
       '<div class="foot"><span class="price">' + esc(priceText(event)) + '</span>' +
-        (link ? '<a class="cta" href="' + esc(link) + '" target="_blank" rel="noopener noreferrer">Подробнее</a>'
-              : booking ? '<a class="cta" href="' + esc(booking) + '" target="_blank" rel="noopener noreferrer">Билеты</a>' : '') +
-      '</div><button type="button" class="chip" data-hide="' + esc(event.id) + '">' +
+        '<div class="card-actions">' +
+          '<button type="button" class="icon-btn" data-fav="' + esc(event.id) + '" aria-pressed="' + String(isFav) +
+            '" aria-label="' + (isFav ? 'Убрать из избранного' : 'В избранное') + '">♥</button>' +
+          '<button type="button" class="icon-btn" data-share="' + esc(event.id) + '" aria-label="Поделиться событием">↗</button>' +
+          (link ? '<a class="cta" href="' + esc(link) + '" target="_blank" rel="noopener noreferrer">Подробнее →</a>'
+                : booking ? '<a class="cta" href="' + esc(booking) + '" target="_blank" rel="noopener noreferrer">Билеты →</a>' : '') +
+        '</div>' +
+      '</div>' +
+      '<button type="button" class="hidden-toggle" data-hide="' + esc(event.id) + '">' +
         (showHidden ? 'Восстановить' : 'Скрыть событие') + '</button>' +
     '</div></article>';
 }
 
-function render() {
-  const items = visible();
-  const groups = new Map();
-  for (const e of items) {
-    const key = dayKey(msk(e.start));
-    if (!groups.has(key)) groups.set(key, []);
-    groups.get(key).push(e);
+function sortEvents(items) {
+  const byDate = (a, b) => Date.parse(a.start) - Date.parse(b.start);
+  if (state.byTaste) return [...items].sort((a, b) => tasteScore(b) - tasteScore(a) || byDate(a, b));
+  if (state.sort === 'rating') {
+    return [...items].sort((a, b) => (b.rating?.score || 0) - (a.rating?.score || 0) || byDate(a, b));
   }
+  if (state.sort === 'price') {
+    const priceOf = event => event.free ? 0 : event.priceMin == null ? Infinity : event.priceMin * 2;
+    return [...items].sort((a, b) => priceOf(a) - priceOf(b) || byDate(a, b));
+  }
+  return [...items].sort(byDate);
+}
+
+function activeFilterChips() {
+  const host = document.getElementById('activeChips');
+  const period = { today: 'Сегодня', weekend: 'Выходные', week: '7 дней', all: 'Всё' };
+  const chips = [];
+  if (state.range !== 'all') chips.push(['range', period[state.range] || state.range]);
+  if (state.freeOnly) chips.push(['free', 'Бесплатно']);
+  for (const category of state.cats) chips.push(['cat:' + category, CAT_LABELS[category] || category]);
+  if (state.text) chips.push(['text', '«' + state.text + '»']);
+  if (state.favOnly) chips.push(['fav', 'Избранное']);
+  host.innerHTML = chips.map(([key, label]) =>
+    '<button type="button" class="chip" data-clear="' + esc(key) + '" aria-label="Убрать фильтр ' + esc(label) + '">' +
+    esc(label) + ' ✕</button>').join('');
+  host.classList.toggle('on', chips.length > 0);
+}
+
+function render() {
+  const items = sortEvents(visible());
+  activeFilterChips();
   document.getElementById('sub').textContent =
-    items.length + ' событий · обновлено ' + new Date(GENERATED).toLocaleString('ru-RU');
+    items.length + (items.length % 10 === 1 && items.length % 100 !== 11 ? ' событие' : ' событий') +
+    ' · обновлено ' + new Date(GENERATED).toLocaleString('ru-RU', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' });
   if (!items.length) {
-    list.innerHTML = '<div class="empty">Ничего не нашлось. Сбросьте фильтры.</div>';
+    list.innerHTML = '<div class="empty">Ничего не нашлось. Ослабьте фильтры или сбросьте их.</div>';
     return;
   }
-  list.innerHTML = [...groups].map(([key, dayEvents]) => {
-    const ordered = state.byTaste ? [...dayEvents].sort((a, b) => tasteScore(b) - tasteScore(a)) : dayEvents;
-    return '<div class="day">' + dayLabel(msk(dayEvents[0].start)) + '</div>' +
-      '<div class="grid">' + ordered.map(cardFor).join('') + '</div>';
-  }).join('');
+  // По дате — с заголовками дней; другие сортировки — единой сеткой.
+  if (state.sort !== 'date' || state.byTaste) {
+    list.innerHTML = '<div class="grid">' + items.map(cardFor).join('') + '</div>';
+    return;
+  }
+  const groups = new Map();
+  for (const event of items) {
+    const key = dayKey(msk(event.start));
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key).push(event);
+  }
+  list.innerHTML = [...groups].map(([, dayEvents]) =>
+    '<div class="day">' + dayLabel(msk(dayEvents[0].start)) + '</div>' +
+    '<div class="grid">' + dayEvents.map(cardFor).join('') + '</div>').join('');
 }
 
 function esc(value) {
@@ -401,29 +614,93 @@ document.querySelectorAll('[data-range]').forEach(button => button.onclick = () 
   button.setAttribute('aria-pressed', 'true');
   state.range = button.dataset.range; render();
 });
-const cats = ['all', ...new Set(EVENTS.map(e => e.category))];
+const cats = [...new Set(EVENTS.map(e => e.category))]
+  .sort((a, b) => (CAT_LABELS[a] || a).localeCompare(CAT_LABELS[b] || b, 'ru'));
 const catBar = document.getElementById('catBar');
-catBar.innerHTML = '';
-for (const cat of cats) {
-  const button = document.createElement('button');
-  button.className = 'chip';
-  button.dataset.cat = cat;
-  button.textContent = cat === 'all' ? 'Все категории' : (CAT_LABELS[cat] || cat);
-  button.setAttribute('aria-pressed', String(cat === state.cat));
-  button.onclick = () => {
-    state.cat = cat;
-    [...catBar.children].forEach(child => child.setAttribute('aria-pressed', 'false'));
-    button.setAttribute('aria-pressed', 'true');
-    render();
-  };
-  catBar.append(button);
+
+function buildCategories() {
+  catBar.innerHTML = '';
+  for (const category of cats) {
+    const count = EVENTS.filter(event => event.category === category).length;
+    const row = document.createElement('label');
+    row.className = 'cat-check';
+    const box = document.createElement('input');
+    box.type = 'checkbox';
+    box.value = category;
+    box.checked = state.cats.has(category);
+    box.onchange = () => {
+      if (box.checked) state.cats.add(category); else state.cats.delete(category);
+      render();
+    };
+    const name = document.createElement('span');
+    name.textContent = CAT_LABELS[category] || category;
+    const badge = document.createElement('span');
+    badge.className = 'count';
+    badge.textContent = String(count);
+    row.append(box, name, badge);
+    catBar.append(row);
+  }
 }
-q.oninput = () => { state.text = q.value.trim().toLowerCase(); render(); };
+buildCategories();
+
+const qTop = document.getElementById('qTop');
+function applySearch(value) {
+  q.value = value;
+  qTop.value = value;
+  state.text = value.trim().toLowerCase();
+  render();
+}
+q.oninput = () => applySearch(q.value);
+qTop.oninput = () => applySearch(qTop.value);
+
 document.getElementById('freeOnly').onclick = (event) => {
   state.freeOnly = !state.freeOnly;
-  event.target.setAttribute('aria-pressed', String(state.freeOnly));
+  event.currentTarget.setAttribute('aria-pressed', String(state.freeOnly));
   render();
 };
+
+document.getElementById('sortBy').onchange = (event) => { state.sort = event.target.value; render(); };
+
+document.getElementById('resetFilters').onclick = () => {
+  state.range = 'week';
+  state.cats.clear();
+  state.freeOnly = false;
+  state.favOnly = false;
+  state.text = '';
+  state.sort = 'date';
+  document.querySelectorAll('[data-range]').forEach(button =>
+    button.setAttribute('aria-pressed', String(button.dataset.range === 'week')));
+  document.getElementById('freeOnly').setAttribute('aria-pressed', 'false');
+  document.getElementById('favToggle').setAttribute('aria-pressed', 'false');
+  document.getElementById('sortBy').value = 'date';
+  applySearch('');
+  buildCategories();
+  render();
+};
+
+document.getElementById('favToggle').onclick = (event) => {
+  state.favOnly = !state.favOnly;
+  event.currentTarget.setAttribute('aria-pressed', String(state.favOnly));
+  render();
+};
+
+document.getElementById('openFilters').onclick = () => document.body.classList.add('drawer-open');
+document.getElementById('closeFilters').onclick = () => document.body.classList.remove('drawer-open');
+
+document.getElementById('activeChips').addEventListener('click', (event) => {
+  const button = event.target.closest('[data-clear]');
+  if (!button) return;
+  const key = button.dataset.clear;
+  if (key === 'free') state.freeOnly = false;
+  else if (key === 'fav') state.favOnly = false;
+  else if (key === 'text') { state.text = ''; q.value = ''; qTop.value = ''; }
+  else if (key === 'range') {
+    state.range = 'all';
+    document.querySelectorAll('[data-range]').forEach(item =>
+      item.setAttribute('aria-pressed', String(item.dataset.range === 'all')));
+  } else if (key.startsWith('cat:')) state.cats.delete(key.slice(4));
+  render();
+});
 
 // --- настройки вкусов: ползунки, импорт/экспорт профиля ---
 const DEFAULT_PROFILE = PROFILE;
@@ -436,6 +713,18 @@ document.getElementById('hiddenToggle').onclick = event => {
   render();
 };
 list.addEventListener('click', event => {
+  const favButton = event.target.closest('button[data-fav]');
+  if (favButton) {
+    const id = favButton.dataset.fav;
+    if (favorites.has(id)) favorites.delete(id); else favorites.add(id);
+    writeFavorites();
+    render();
+    return;
+  }
+
+  const shareButton = event.target.closest('button[data-share]');
+  if (shareButton) { shareEvent(shareButton.dataset.share); return; }
+
   const button = event.target.closest('button[data-hide]');
   if (!button) return;
   const ids = new Set(Array.isArray(profile.ignoredEventIds) ? profile.ignoredEventIds : []);
@@ -445,6 +734,30 @@ list.addEventListener('click', event => {
   writeProfile();
   render();
 });
+
+function readFavorites() {
+  try {
+    const raw = localStorage.getItem(FAV_KEY);
+    const list = raw ? JSON.parse(raw) : [];
+    return new Set(Array.isArray(list) ? list : []);
+  } catch (error) { return new Set(); }
+}
+
+function writeFavorites() {
+  try { localStorage.setItem(FAV_KEY, JSON.stringify([...favorites])); } catch (error) { /* приватный режим */ }
+}
+
+async function shareEvent(id) {
+  const event = EVENTS.find(item => item.id === id);
+  if (!event) return;
+  const url = safeUrl(event.url) || safeUrl(event.booking) ||
+    location.href.split('#')[0] + '#' + encodeURIComponent(id);
+  const data = { title: event.title, text: event.title + ' · ' + dayLabel(msk(event.start)), url };
+  try {
+    if (navigator.share) { await navigator.share(data); return; }
+  } catch (error) { /* пользователь отменил */ }
+  try { await navigator.clipboard.writeText(url); } catch (error) { /* нет доступа */ }
+}
 
 function readProfile() {
   try {
@@ -610,7 +923,7 @@ if (location.hash === '#settings') {
 }
 render();
 </script>
-</body>
+<script type="application/ld+json">${ld}</script>\n</body>
 </html>`;
 }
 
