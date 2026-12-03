@@ -76,6 +76,18 @@ try {
         Write-Log "Реакции не синхронизированы: $($_.Exception.Message)"
     }
 
+    if ($env:TELEGRAM -ne 'off' -and (Test-Path -LiteralPath (Join-Path $env:LOCALAPPDATA 'MaxChatPublisher/telegram-api.json'))) {
+        try {
+            $pwsh = Join-Path $PSHOME 'pwsh.exe'
+            $telegramLog = Join-Path $logDirectory "$stamp-telegram-user.log"
+            & $pwsh -NoLogo -NoProfile -File (Join-Path $PSScriptRoot 'Connect-TelegramUser.ps1') -ExportOnly *> $telegramLog
+            if ($LASTEXITCODE -eq 0) { Write-Log 'Пользовательская афиша Telegram обновлена.' }
+            else { Write-Log "Telegram API не обновился. Подробности: $telegramLog" }
+        } catch {
+            Write-Log "Telegram API не обновился: $($_.Exception.Message)"
+        }
+    }
+
     Write-Log 'Сбор событий'
     node collect.mjs 2>&1 | Out-File -LiteralPath (Join-Path $logDirectory "$stamp-collect.json") -Encoding utf8
     if ($LASTEXITCODE -ne 0) { throw "collect.mjs завершился с кодом $LASTEXITCODE" }

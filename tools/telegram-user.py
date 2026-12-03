@@ -45,6 +45,12 @@ async def run(args):
         if not await client.is_user_authorized():
             raise SystemExit("Вход не завершён. Запустите скрипт с параметром -Qr ещё раз.")
         filters = (await client(functions.messages.GetDialogFiltersRequest())).filters
+        if args.list_folders:
+            for item in filters:
+                title = getattr(item, "title", None)
+                if title:
+                    print(getattr(title, "text", title))
+            return
         folder = next((item for item in filters
                        if getattr(getattr(item, "title", None), "text", getattr(item, "title", None)) == args.folder), None)
         if folder is None:
@@ -77,10 +83,12 @@ async def run(args):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--folder", default="Афиша СПб")
+    parser.add_argument("--folder", default="Афиша")
+    parser.add_argument("--list-folders", action="store_true")
     authentication = parser.add_mutually_exclusive_group()
     authentication.add_argument("--login", action="store_true")
     authentication.add_argument("--qr", action="store_true")
     parser.add_argument("--socks-port", type=int)
     parser.add_argument("--output", type=Path, default=Path(os.environ.get("PIPELINE_DATA", ".data")) / "telegram-user/result.json")
-    asyncio.run(run(parser.parse_args()))
+    args = parser.parse_args()
+    asyncio.run(run(args) if args.qr or args.login else asyncio.wait_for(run(args), timeout=90))
