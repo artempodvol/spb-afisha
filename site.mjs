@@ -218,8 +218,8 @@ function page(items) {
 <body><style id="tz-design">
   :root {
     color-scheme: light;
-    --bg:#FAFAFA; --card:#FFFFFF; --ink:#1A1A1A; --muted:#6B7280; --soft:#9CA3AF;
-    --line:#E5E7EB; --accent:#2D5A3D; --accent-soft:#ECFDF5; --chip:#F3F4F6;
+    --bg:#FAFAFA; --card:#FFFFFF; --ink:#1A1A1A; --muted:#6B7280; --soft:#6B7280;
+    --line:#E5E7EB; --accent:#2D5A3D; --accent-soft:#ECFDF5; --chip:#F3F4F6; --faint:#9CA3AF;
     --shadow:0 2px 8px rgba(0,0,0,.06); --shadow-hover:0 8px 24px rgba(0,0,0,.10);
   }
   html { scroll-behavior:smooth; }
@@ -228,7 +228,19 @@ function page(items) {
   header { position:sticky; top:0; z-index:40; background:rgba(250,250,250,.92); backdrop-filter:blur(10px);
            border-bottom:1px solid var(--line); padding:14px 28px 12px; display:flex; flex-wrap:wrap;
            align-items:center; gap:12px 20px; }
-  .brand { display:flex; flex-direction:column; gap:2px; margin-right:auto; }
+  .brand { display:flex; flex-direction:column; gap:1px; margin-right:auto; text-decoration:none; color:var(--ink); }
+  .brand .logo { font:700 20px/1.2 "Inter",sans-serif; letter-spacing:-.02em; }
+  .brand .logo-sub { font:12px/1.2 "Inter",sans-serif; color:var(--soft); letter-spacing:.04em; text-transform:uppercase; }
+  .hero { max-width:1400px; margin:0 auto; padding:40px 28px 6px; }
+  .hero h1 { font:700 52px/1.04 "Inter",sans-serif; letter-spacing:-.035em; margin:0 0 10px; color:var(--ink); }
+  .hero-sub { margin:0; color:var(--muted); font:16px/1.5 "Inter",sans-serif; }
+  @media (max-width:768px) { .hero { padding:26px 16px 4px; } .hero h1 { font-size:34px; } }
+
+  /* Заглушка обложки: буква + категория */
+  .cover .fallback { flex-direction:column; gap:6px; }
+  .cover .fallback .letter { font:700 42px/1 "Inter",sans-serif; color:#B9C2BC; }
+  .cover .fallback .cat-label { font:500 11px/1 "Inter",sans-serif; text-transform:uppercase;
+                                letter-spacing:.1em; color:#A8B2AC; }
   .brand h1, header h1 { font:700 30px/1.15 "Inter","Manrope",sans-serif; letter-spacing:-.02em;
            margin:0; color:var(--ink); }
   .sub, header .sub { font:13px/1.4 "Inter",sans-serif; color:var(--soft); }
@@ -334,6 +346,7 @@ function page(items) {
   @media (prefers-reduced-motion: reduce) { .card { animation:none; } html { scroll-behavior:auto; } }
 
   #openFilters { display:none; }
+  .mobile-bar { display:none; }
   #closeFilters { display:none; margin-left:auto; }
   @media (max-width:768px) {
     header { padding:12px 16px; }
@@ -343,17 +356,22 @@ function page(items) {
                border-radius:18px 18px 0 0; max-height:86vh; transform:translateY(105%);
                transition:transform .25s cubic-bezier(.4,0,.2,1); box-shadow:0 -10px 40px rgba(0,0,0,.18); }
     body.drawer-open .sidebar { transform:none; }
+    body.drawer-open .mobile-bar { display:none; }
     body.drawer-open::after { content:""; position:fixed; inset:0; background:rgba(0,0,0,.35); z-index:55; }
     #openFilters { display:inline-flex; }
     .header-search { order:3; flex-basis:100%; }
     #closeFilters { display:inline-flex; margin-left:auto; }
+
+    .mobile-bar { display:block; position:fixed; left:16px; right:16px; bottom:16px; z-index:70; }
+    .mobile-bar .chip { width:100%; justify-content:center; padding:14px; background:var(--ink);
+                        color:#fff; border-color:var(--ink); box-shadow:0 8px 24px rgba(0,0,0,.18); }
   }
 </style>
 <header>
-  <div class="brand">
-    <h1>Афиша Петербурга</h1>
-    <div class="sub" id="sub"></div>
-  </div>
+  <a class="brand" href="#top" aria-label="Афиша Петербурга — на главную">
+    <span class="logo">Афиша</span>
+    <span class="logo-sub">Санкт-Петербург</span>
+  </a>
   <div class="header-search">
     <span class="icon" aria-hidden="true">⌕</span>
     <input type="search" id="qTop" aria-label="Поиск событий" placeholder="Найти событие, место или адрес">
@@ -363,9 +381,13 @@ function page(items) {
     <button class="chip" id="pairOpen">Подобрать на двоих</button>
     <button class="chip" id="settingsToggle" aria-expanded="false" aria-controls="settings">Настройки</button>
     <button class="chip" id="hiddenToggle" aria-pressed="false">Скрытые</button>
-    <button class="chip" id="openFilters" aria-controls="sidebar" aria-expanded="false">Фильтры</button>
   </div>
 </header>
+<section class="hero" id="top">
+  <h1>Что поделать на этой неделе</h1>
+  <p class="hero-sub" id="sub"></p>
+</section>
+<div class="mobile-bar"><button class="chip" id="openFilters" aria-controls="sidebar" aria-expanded="false">Фильтры</button></div>
 <div class="layout"><aside class="sidebar" id="sidebar" aria-label="Фильтры афиши">
 <button class="chip" id="closeFilters" aria-label="Закрыть фильтры">Закрыть</button>
 <h2>Фильтры</h2>
@@ -492,7 +514,9 @@ function coverFor(event) {
   const image = safeUrl(event.image);
   const target = safeUrl(event.url) || safeUrl(event.booking);
   const letter = esc((event.categoryLabel || '•').slice(0, 1));
-  const inner = '<span class="fallback" aria-hidden="true">' + letter + '</span>' +
+  const category = esc(event.categoryLabel || '');
+  const inner = '<span class="fallback" aria-hidden="true"><span class="letter">' + letter +
+    '</span><span class="cat-label">' + category + '</span></span>' +
     (image ? '<img src="' + esc(image) + '" alt="" loading="lazy" decoding="async" ' +
       'referrerpolicy="no-referrer" onerror="this.remove()">' : '');
   const className = image ? 'cover' : 'cover no-image';

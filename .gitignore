@@ -19,3 +19,4 @@ config.local.mjs
 
 # личный профиль вкусов
 profile.local.json
+tools/__pycache__/
